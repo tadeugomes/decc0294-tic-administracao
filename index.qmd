@@ -1,0 +1,20 @@
+# Sobre este livro {.unnumbered}
+
+Este livro trata de tecnologia, dados e inteligência artificial no trabalho de quem administra. O mesmo texto serve para ler e para apresentar: cada capítulo tem uma versão em telas, com o mesmo conteúdo.
+
+## Como usar
+
+- **Ler:** siga o capítulo na ordem. Cada um começa por um caso, pede uma aposta antes da explicação e termina num desafio que se confere.
+- **Apresentar:** use o botão no alto do capítulo. As setas avançam e a tecla `F` abre em tela cheia.
+- **Cores:** [azul]{.maquina} é o que a máquina faz, [âmbar]{.pessoa} é o que a pessoa decide, [coral]{.risco} é risco e [verde]{.ok} é o que foi conferido.
+
+## Capítulos
+
+| Parte | Capítulos |
+|---|---|
+| Entender a máquina | Trabalho, tarefas e agentes · Como um modelo de linguagem funciona · [Do chat ao agente](capitulos/do-chat-ao-agente.qmd) |
+| Trabalhar com agentes | Delegar · Conferir · Conectar e automatizar · Proteger |
+| Dados como evidência | Do registro à consulta · Explorar e mostrar · Prever, e até onde · Ler em escala |
+| Decidir e construir | Decidir com critério e assinar · Do processo ao produto · Integrar e apresentar |
+
+Os capítulos sem link estão em preparação.

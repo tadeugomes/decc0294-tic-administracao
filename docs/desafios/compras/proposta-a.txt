@@ -1,0 +1,9 @@
+Fornecedor: Delta Informática (fictício)
+Proposta de preços
+
+Quantidade | Item | Preço unitário (R$)
+20 | Monitor 24 polegadas | 890,00
+20 | Suporte articulado | 135,00
+
+Frete (R$): 480,00
+Total declarado (R$): 20.980,00

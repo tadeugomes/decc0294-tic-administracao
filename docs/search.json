@@ -1,0 +1,230 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Tecnologia, dados e IA na gestão",
+    "section": "",
+    "text": "Sobre este livro\nEste livro trata de tecnologia, dados e inteligência artificial no trabalho de quem administra. O mesmo texto serve para ler e para apresentar: cada capítulo tem uma versão em telas, com o mesmo conteúdo.",
+    "crumbs": [
+      "Sobre este livro"
+    ]
+  },
+  {
+    "objectID": "index.html#como-usar",
+    "href": "index.html#como-usar",
+    "title": "Tecnologia, dados e IA na gestão",
+    "section": "Como usar",
+    "text": "Como usar\n\nLer: siga o capítulo na ordem. Cada um começa por um caso, pede uma aposta antes da explicação e termina num desafio que se confere.\nApresentar: use o botão no alto do capítulo. As setas avançam e a tecla F abre em tela cheia.\nCores: azul é o que a máquina faz, âmbar é o que a pessoa decide, coral é risco e verde é o que foi conferido.",
+    "crumbs": [
+      "Sobre este livro"
+    ]
+  },
+  {
+    "objectID": "index.html#capítulos",
+    "href": "index.html#capítulos",
+    "title": "Tecnologia, dados e IA na gestão",
+    "section": "Capítulos",
+    "text": "Capítulos\n\n\n\nParte\nCapítulos\n\n\n\n\nEntender a máquina\nTrabalho, tarefas e agentes · Como um modelo de linguagem funciona · Do chat ao agente\n\n\nTrabalhar com agentes\nDelegar · Conferir · Conectar e automatizar · Proteger\n\n\nDados como evidência\nDo registro à consulta · Explorar e mostrar · Prever, e até onde · Ler em escala\n\n\nDecidir e construir\nDecidir com critério e assinar · Do processo ao produto · Integrar e apresentar\n\n\n\nOs capítulos sem link estão em preparação.",
+    "crumbs": [
+      "Sobre este livro"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html",
+    "href": "capitulos/do-chat-ao-agente.html",
+    "title": "Do chat ao agente",
+    "section": "",
+    "text": "Três propostas e uma pergunta\nApresentar este capítulo\nO setor de compras precisa mobiliar uma sala. Chegaram três propostas, cada uma num arquivo, com itens, preços, frete e um total.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#o-caso",
+    "href": "capitulos/do-chat-ao-agente.html#o-caso",
+    "title": "Do chat ao agente",
+    "section": "",
+    "text": "Fornecedor (fictício)\nTotal declarado (R$)\nArquivo\n\n\n\n\nAlfa Móveis\n18.700,00\nproposta-a.txt\n\n\nBeta Comercial\n18.450,00\nproposta-b.txt\n\n\nGama Escritórios\n19.230,00\nproposta-c.txt\n\n\n\n\nQual é a mais barata? Pelos totais declarados, a Beta. Guarde essa resposta: o capítulo vai testá-la.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#preveja-quem-faz-cada-passo",
+    "href": "capitulos/do-chat-ao-agente.html#preveja-quem-faz-cada-passo",
+    "title": "Do chat ao agente",
+    "section": "Preveja: quem faz cada passo?",
+    "text": "Preveja: quem faz cada passo?\nPara responder, alguém precisa abrir os três arquivos, somar os itens, comparar a soma com o total declarado, gravar uma tabela e decidir de quem comprar.\nNuma conversa comum com um assistente de IA, quais desses passos a máquina faz? E um agente? Aposte antes de abrir.\n\n\nAbrir a resposta\n\n\n\n\n\n\n\n\n\nPasso\nNa conversa\nCom um agente\n\n\n\n\nAbrir os arquivos\nvocê anexa\na máquina\n\n\nSomar e comparar\na máquina, no que recebeu\na máquina\n\n\nGravar a tabela\nvocê copia e salva\na máquina, com permissão\n\n\nDecidir\nvocê\nvocê",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#conversa-e-agente-lado-a-lado",
+    "href": "capitulos/do-chat-ao-agente.html#conversa-e-agente-lado-a-lado",
+    "title": "Do chat ao agente",
+    "section": "Conversa e agente, lado a lado",
+    "text": "Conversa e agente, lado a lado\n\nNa conversa, a pessoa leva o conteúdo e traz a resposta. O agente recebe um pedido, lê os arquivos, grava o resultado, e a pessoa confere.\n\nFonte: Elaboração própria.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#o-que-é-um-agente",
+    "href": "capitulos/do-chat-ao-agente.html#o-que-é-um-agente",
+    "title": "Do chat ao agente",
+    "section": "O que é um agente",
+    "text": "O que é um agente\n\nAgentes são sistemas em que o modelo de linguagem conduz o próprio processo e o uso de ferramentas, e mantém o controle sobre como cumpre a tarefa (SCHLUNTZ; ZHANG, 2024, tradução nossa).\n\nModelo de linguagem é um programa treinado em grande volume de texto, que produz texto a partir de um pedido. Sozinho, ele só escreve.\nNas compras: você não dita a ordem dos passos. O agente decide abrir os três arquivos, percebe que precisa somar e escolhe como fazer a conta.\n\nPor que isso importa? Quem escolhe os passos é a máquina. Cabe a quem administra definir o que ela pode fazer e conferir o que fez.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#o-que-muda-na-prática",
+    "href": "capitulos/do-chat-ao-agente.html#o-que-muda-na-prática",
+    "title": "Do chat ao agente",
+    "section": "O que muda na prática",
+    "text": "O que muda na prática\n\n\n\n\n\n\n\n\n\nConversa\nAgente\n\n\n\n\nQuem abre os arquivos\nA pessoa anexa o que escolher\nA máquina procura na pasta\n\n\nOnde fica o resultado\nNa tela da conversa\nNum arquivo da pasta\n\n\nO que dá para conferir\nA resposta\nA resposta, os passos e os arquivos alterados\n\n\nO que pode dar errado\nTexto errado\nTexto errado e ação errada\n\n\n\n\nFonte: Elaboração própria.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#ferramenta-como-o-modelo-age",
+    "href": "capitulos/do-chat-ao-agente.html#ferramenta-como-o-modelo-age",
+    "title": "Do chat ao agente",
+    "section": "Ferramenta: como o modelo age",
+    "text": "Ferramenta: como o modelo age\nFerramenta é uma função que o programa oferece ao modelo. O modelo não executa nada: ele escreve um pedido, o programa executa e devolve o resultado.\n\n\n1. O modelo pede\n“Leia proposta-b.txt”\n\n\n2. O programa executa\nAbre o arquivo na pasta\n\n\n3. O resultado volta\nO texto entra na conversa do modelo\n\n\nFerramentas comuns: ler arquivo, gravar arquivo, executar um programa, pesquisar na web e consultar um sistema da organização. Para este último caso há o MCP (Model Context Protocol), um padrão aberto para conectar aplicações de IA a sistemas externos (MODEL CONTEXT PROTOCOL, [s. d.]).",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#o-ciclo-ler-agir-observar",
+    "href": "capitulos/do-chat-ao-agente.html#o-ciclo-ler-agir-observar",
+    "title": "Do chat ao agente",
+    "section": "O ciclo: ler, agir, observar",
+    "text": "O ciclo: ler, agir, observar\n\nO agente repete o ciclo até terminar: pede uma ferramenta, recebe o resultado e decide o passo seguinte. Alternar raciocínio e ação é a base do método ReAct (YAO et al., 2023).\n\nFonte: Elaboração própria.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#o-que-o-agente-encontrou",
+    "href": "capitulos/do-chat-ao-agente.html#o-que-o-agente-encontrou",
+    "title": "Do chat ao agente",
+    "section": "O que o agente encontrou",
+    "text": "O que o agente encontrou\n\n\n\n\n\n\n\n\n\nFornecedor\nTotal declarado (R$)\nItens mais frete (R$)\nDiferença (R$)\n\n\n\n\nAlfa Móveis\n18.700,00\n18.700,00\n0,00\n\n\nBeta Comercial\n18.450,00\n18.950,00\n500,00\n\n\nGama Escritórios\n19.230,00\n19.230,00\n0,00\n\n\n\n\nFonte: propostas fictícias deste capítulo.\n\n\nA resposta mudou. Pelo total declarado, a Beta. Pela soma, a Alfa, R$ 250,00 abaixo da Beta.\nO agente não corrige a proposta de ninguém. Quem compra pede à Beta que confirme o valor por escrito antes de decidir.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#experimente-você-autoriza",
+    "href": "capitulos/do-chat-ao-agente.html#experimente-você-autoriza",
+    "title": "Do chat ao agente",
+    "section": "Experimente: você autoriza",
+    "text": "Experimente: você autoriza\n\n  \n     Só lê\n     Pede antes de agir\n     Age sozinho\n  \n  \n    Pasta\n    O que o agente faz\n  \n  \n\nSimulação com um roteiro fixo, sem modelo de linguagem por trás. Pedido dado ao agente: \"compare as três propostas e grave uma tabela\". Elaboração própria.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#três-níveis-de-permissão",
+    "href": "capitulos/do-chat-ao-agente.html#três-níveis-de-permissão",
+    "title": "Do chat ao agente",
+    "section": "Três níveis de permissão",
+    "text": "Três níveis de permissão\n\n\n\n\n\n\n\n\nNível\nO que o agente faz\nQuando usar\n\n\n\n\nSó lê\nLê e responde. Nada muda na pasta\nExplorar um documento desconhecido\n\n\nPede antes de agir\nCada gravação ou envio espera o seu “sim”\nPonto de partida para quase tudo\n\n\nAge sozinho\nExecuta sem parar\nTarefa repetida, já testada e fácil de desfazer\n\n\n\n\nRegra: quanto mais difícil desfazer a ação, mais ela precisa da aprovação de uma pessoa. Apagar um arquivo, enviar uma mensagem e pagar uma conta não são a mesma coisa que ler.\n\n\nFonte: Elaboração própria.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#atenção-autonomia-demais",
+    "href": "capitulos/do-chat-ao-agente.html#atenção-autonomia-demais",
+    "title": "Do chat ao agente",
+    "section": "Atenção: autonomia demais",
+    "text": "Atenção: autonomia demais\n\nAgência excessiva é a vulnerabilidade que permite ações danosas em resposta a saídas inesperadas, ambíguas ou manipuladas de um modelo (OWASP FOUNDATION, 2025, tradução nossa).\n\n\n\n\n\n\n\n\n\nCausa\nNas compras\nAntídoto\n\n\n\n\nFerramentas demais\nO agente tem acesso ao e-mail sem precisar\nSó as ferramentas da tarefa\n\n\nPermissões demais\nEle alcança todas as pastas do setor\nSó a pasta da tarefa\n\n\nAutonomia demais\nEle envia o comparativo a um fornecedor sem perguntar\nAprovação humana para o que sai da organização\n\n\n\n\nFonte das causas: OWASP Foundation (2025). Exemplos: elaboração própria.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#quando-o-agente-usa-o-computador",
+    "href": "capitulos/do-chat-ao-agente.html#quando-o-agente-usa-o-computador",
+    "title": "Do chat ao agente",
+    "section": "Quando o agente usa o computador",
+    "text": "Quando o agente usa o computador\nAlguns agentes veem a tela e controlam mouse e teclado. Serve quando o sistema não oferece outra entrada, como um programa antigo sem exportação de dados.\n\n\n\n\n\n\n\nGanho\nCusto\n\n\n\n\nAlcança sistemas que não têm ferramenta própria\nÉ mais lento que ler um arquivo\n\n\nSegue o mesmo caminho que uma pessoa seguiria\nDepende da tela: um botão que muda de lugar atrapalha\n\n\nDispensa integração programada\nCada clique pode ter efeito real\n\n\n\n\nSenha, pagamento e aceite de termos continuam com a pessoa.\n\n\nFonte: Elaboração própria.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#quando-não-usar-um-agente",
+    "href": "capitulos/do-chat-ao-agente.html#quando-não-usar-um-agente",
+    "title": "Do chat ao agente",
+    "section": "Quando não usar um agente",
+    "text": "Quando não usar um agente\nA recomendação é buscar a solução mais simples possível e só aumentar a complexidade quando necessário (SCHLUNTZ; ZHANG, 2024). O agente custa mais, e o erro de um passo pode se acumular nos seguintes.\n\n\n\n\n\n\n\nSituação\nUse\n\n\n\n\nUma pergunta, um texto, uma explicação\nConversa\n\n\nOs mesmos passos todas as vezes\nFluxo fixo: modelo e ferramentas seguem um caminho definido em programa\n\n\nOs passos dependem do que se encontra no caminho\nAgente\n\n\n\n\nFonte: adaptado de Schluntz e Zhang (2024).",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#preveja-conversa-fluxo-ou-agente",
+    "href": "capitulos/do-chat-ao-agente.html#preveja-conversa-fluxo-ou-agente",
+    "title": "Do chat ao agente",
+    "section": "Preveja: conversa, fluxo ou agente?",
+    "text": "Preveja: conversa, fluxo ou agente?\n\nDeixar mais cordial um e-mail de cobrança.\nGerar todo mês o mesmo relatório de vendas, da mesma planilha.\nExaminar 40 contratos de formatos diferentes e apontar os que não têm cláusula de reajuste.\n\n\n\nAbrir as respostas\n\n\nConversa. Um texto entra e um texto sai.\nFluxo fixo. Os passos não mudam, e o fluxo dá o mesmo resultado a cada execução.\nAgente, só com leitura. O caminho muda de contrato para contrato, e uma pessoa confere os casos apontados.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#desafio-a-segunda-compra",
+    "href": "capitulos/do-chat-ao-agente.html#desafio-a-segunda-compra",
+    "title": "Do chat ao agente",
+    "section": "Desafio: a segunda compra",
+    "text": "Desafio: a segunda compra\nAgora são monitores. Baixe a pasta do desafio, descompacte e abra num agente com acesso apenas a essa pasta. Use somente os arquivos fictícios.\n\nPeça um comparativo.csv com as colunas fornecedor, total_declarado, total_calculado e situacao (confere ou divergente).\nAntes de autorizar a gravação, leia o que ele vai gravar.\nPeça: “execute conferir.py e mostre a saída”.\nEscreva em três linhas de quem você compraria e o que perguntaria a quem apresentou divergência.\n\n\nCritério de aceite: o conferir.py responde “Confere”. As três linhas são suas e não são conferidas por programa.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#palavras-deste-capítulo",
+    "href": "capitulos/do-chat-ao-agente.html#palavras-deste-capítulo",
+    "title": "Do chat ao agente",
+    "section": "Palavras deste capítulo",
+    "text": "Palavras deste capítulo\n\n\n\n\n\n\n\nPalavra\nSignificado\n\n\n\n\nModelo de linguagem\nPrograma treinado em texto, que produz texto a partir de um pedido\n\n\nAgente\nSistema em que o modelo conduz os passos e usa ferramentas\n\n\nFerramenta\nFunção que o programa executa a pedido do modelo\n\n\nFluxo fixo\nModelo e ferramentas em caminho definido de antemão\n\n\nPermissão\nO que o agente pode fazer sem perguntar\n\n\nMCP\nPadrão aberto que conecta aplicações de IA a sistemas externos\n\n\nAgência excessiva\nFerramentas, permissões ou autonomia além do que a tarefa pede",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/do-chat-ao-agente.html#referências",
+    "href": "capitulos/do-chat-ao-agente.html#referências",
+    "title": "Do chat ao agente",
+    "section": "Referências",
+    "text": "Referências\n\nMODEL CONTEXT PROTOCOL. What is the Model Context Protocol (MCP)? [S. l.], [s. d.]. Disponível em: https://modelcontextprotocol.io/docs/getting-started/intro. Acesso em: 24 dez. 2026.\nOWASP FOUNDATION. LLM06:2025 Excessive Agency. [S. l.]: OWASP, 2025. Disponível em: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/. Acesso em: 24 dez. 2026.\nSCHLUNTZ, Erik; ZHANG, Barry. Building effective agents. [S. l.]: Anthropic, 19 Dec. 2024. Disponível em: https://www.anthropic.com/engineering/building-effective-agents. Acesso em: 24 dez. 2026.\nYAO, Shunyu et al. ReAct: synergizing reasoning and acting in language models. In: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS, 11., 2023. Proceedings […]. Disponível em: https://arxiv.org/abs/2210.03629. Acesso em: 24 dez. 2026.",
+    "crumbs": [
+      "Entender a máquina",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Do chat ao agente</span>"
+    ]
+  }
+]

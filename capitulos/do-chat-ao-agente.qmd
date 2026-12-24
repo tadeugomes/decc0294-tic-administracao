@@ -1,0 +1,250 @@
+---
+title: "Do chat ao agente"
+subtitle: "Quando a máquina deixa de só responder e passa a agir"
+---
+
+::: {.content-visible unless-format="revealjs"}
+[Apresentar este capítulo](../apresentacao/capitulos/do-chat-ao-agente.html){.botao}
+:::
+
+## Três propostas e uma pergunta {#o-caso}
+
+O setor de compras precisa mobiliar uma sala. Chegaram três propostas, cada uma num arquivo, com itens, preços, frete e um total.
+
+| Fornecedor (fictício) | Total declarado (R\$) | Arquivo |
+|---|---:|---|
+| Alfa Móveis | 18.700,00 | [proposta-a.txt](../dados/compras/proposta-a.txt) |
+| Beta Comercial | 18.450,00 | [proposta-b.txt](../dados/compras/proposta-b.txt) |
+| Gama Escritórios | 19.230,00 | [proposta-c.txt](../dados/compras/proposta-c.txt) |
+
+::: {.destaque .decisao}
+**Qual é a mais barata?** Pelos totais declarados, a Beta. Guarde essa resposta: o capítulo vai testá-la.
+:::
+
+## Preveja: quem faz cada passo?
+
+Para responder, alguém precisa **abrir** os três arquivos, **somar** os itens, **comparar** a soma com o total declarado, **gravar** uma tabela e **decidir** de quem comprar.
+
+Numa conversa comum com um assistente de IA, quais desses passos a máquina faz? E um agente? Aposte antes de abrir.
+
+<details>
+<summary>Abrir a resposta</summary>
+
+| Passo | Na conversa | Com um agente |
+|---|---|---|
+| Abrir os arquivos | [você anexa]{.pessoa} | [a máquina]{.maquina} |
+| Somar e comparar | [a máquina]{.maquina}, no que recebeu | [a máquina]{.maquina} |
+| Gravar a tabela | [você copia e salva]{.pessoa} | [a máquina]{.maquina}, com permissão |
+| Decidir | [você]{.pessoa} | [você]{.pessoa} |
+
+</details>
+
+## Conversa e agente, lado a lado
+
+```{=html}
+<video class="cena" src="../midia/conversa-e-agente.mp4" poster="../midia/conversa-e-agente.jpg" controls muted loop playsinline data-autoplay preload="metadata" aria-label="Animação. Na conversa, a pessoa leva a folha ao modelo e traz a resposta até a pasta. No modo agente, a pessoa faz um pedido, o modelo lê os arquivos da pasta, grava o resultado e a pessoa confere."></video>
+```
+
+Na **conversa**, a pessoa leva o conteúdo e traz a resposta. O **agente** recebe um pedido, lê os arquivos, grava o resultado, e a pessoa confere.
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O que é um agente
+
+::: {.destaque}
+Agentes são sistemas em que o modelo de linguagem **conduz o próprio processo e o uso de ferramentas**, e mantém o controle sobre como cumpre a tarefa (SCHLUNTZ; ZHANG, 2024, tradução nossa).
+:::
+
+**Modelo de linguagem** é um programa treinado em grande volume de texto, que produz texto a partir de um pedido. Sozinho, ele só escreve.
+
+**Nas compras:** você não dita a ordem dos passos. O agente decide abrir os três arquivos, percebe que precisa somar e escolhe como fazer a conta.
+
+::: {.destaque .decisao}
+**Por que isso importa?** Quem escolhe os passos é a máquina. Cabe a quem administra definir o que ela pode fazer e conferir o que fez.
+:::
+
+## O que muda na prática
+
+| | Conversa | Agente |
+|---|---|---|
+| Quem abre os arquivos | A pessoa anexa o que escolher | A máquina procura na pasta |
+| Onde fica o resultado | Na tela da conversa | Num arquivo da pasta |
+| O que dá para conferir | A resposta | A resposta, os passos e os arquivos alterados |
+| O que pode dar errado | Texto errado | Texto errado e **ação** errada |
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Ferramenta: como o modelo age
+
+**Ferramenta** é uma função que o programa oferece ao modelo. O modelo não executa nada: ele **escreve um pedido**, o programa executa e devolve o resultado.
+
+::: {.fluxo}
+::: {}
+**1. O modelo pede**\
+"Leia proposta-b.txt"
+:::
+::: {}
+**2. O programa executa**\
+Abre o arquivo na pasta
+:::
+::: {}
+**3. O resultado volta**\
+O texto entra na conversa do modelo
+:::
+:::
+
+Ferramentas comuns: ler arquivo, gravar arquivo, executar um programa, pesquisar na web e consultar um sistema da organização. Para este último caso há o **MCP** (*Model Context Protocol*), um padrão aberto para conectar aplicações de IA a sistemas externos (MODEL CONTEXT PROTOCOL, [s. d.]).
+
+## O ciclo: ler, agir, observar
+
+```{=html}
+<video class="cena" src="../midia/ciclo-do-agente.mp4" poster="../midia/ciclo-do-agente.jpg" controls muted loop playsinline data-autoplay preload="metadata" aria-label="Animação. O modelo lê os arquivos, roda uma soma, observa que o total declarado não bate com os itens e pede permissão antes de gravar o comparativo."></video>
+```
+
+O agente repete o ciclo até terminar: pede uma ferramenta, recebe o resultado e decide o passo seguinte. Alternar raciocínio e ação é a base do método ReAct (YAO et al., 2023).
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O que o agente encontrou
+
+| Fornecedor | Total declarado (R\$) | Itens mais frete (R\$) | Diferença (R\$) |
+|---|---:|---:|---:|
+| Alfa Móveis | 18.700,00 | **18.700,00** | 0,00 |
+| Beta Comercial | 18.450,00 | **18.950,00** | [500,00]{.risco} |
+| Gama Escritórios | 19.230,00 | **19.230,00** | 0,00 |
+
+::: {.fonte}
+Fonte: propostas fictícias deste capítulo.
+:::
+
+::: {.destaque .decisao}
+**A resposta mudou.** Pelo total declarado, a Beta. Pela soma, a Alfa, R\$ 250,00 abaixo da Beta.
+
+O agente **não corrige** a proposta de ninguém. Quem compra pede à Beta que confirme o valor por escrito antes de decidir.
+:::
+
+## Experimente: você autoriza
+
+{{< include _simulador.qmd >}}
+
+## Três níveis de permissão
+
+| Nível | O que o agente faz | Quando usar |
+|---|---|---|
+| **Só lê** | Lê e responde. Nada muda na pasta | Explorar um documento desconhecido |
+| **Pede antes de agir** | Cada gravação ou envio espera o seu "sim" | Ponto de partida para quase tudo |
+| **Age sozinho** | Executa sem parar | Tarefa repetida, já testada e fácil de desfazer |
+
+::: {.destaque .decisao}
+**Regra:** quanto mais difícil desfazer a ação, mais ela precisa da aprovação de uma pessoa. Apagar um arquivo, enviar uma mensagem e pagar uma conta não são a mesma coisa que ler.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Atenção: autonomia demais
+
+::: {.destaque .atencao}
+**Agência excessiva** é a vulnerabilidade que permite ações danosas em resposta a saídas inesperadas, ambíguas ou manipuladas de um modelo (OWASP FOUNDATION, 2025, tradução nossa).
+:::
+
+| Causa | Nas compras | Antídoto |
+|---|---|---|
+| Ferramentas demais | O agente tem acesso ao e-mail sem precisar | Só as ferramentas da tarefa |
+| Permissões demais | Ele alcança todas as pastas do setor | Só a pasta da tarefa |
+| Autonomia demais | Ele envia o comparativo a um fornecedor sem perguntar | Aprovação humana para o que sai da organização |
+
+::: {.fonte}
+Fonte das causas: OWASP Foundation (2025). Exemplos: elaboração própria.
+:::
+
+## Quando o agente usa o computador
+
+Alguns agentes **veem a tela** e **controlam mouse e teclado**. Serve quando o sistema não oferece outra entrada, como um programa antigo sem exportação de dados.
+
+| Ganho | Custo |
+|---|---|
+| Alcança sistemas que não têm ferramenta própria | É mais lento que ler um arquivo |
+| Segue o mesmo caminho que uma pessoa seguiria | Depende da tela: um botão que muda de lugar atrapalha |
+| Dispensa integração programada | Cada clique pode ter efeito real |
+
+::: {.destaque .atencao}
+Senha, pagamento e aceite de termos continuam com a pessoa.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Quando não usar um agente
+
+A recomendação é buscar a solução mais simples possível e só aumentar a complexidade quando necessário (SCHLUNTZ; ZHANG, 2024). O agente custa mais, e o erro de um passo pode se acumular nos seguintes.
+
+| Situação | Use |
+|---|---|
+| Uma pergunta, um texto, uma explicação | **Conversa** |
+| Os mesmos passos todas as vezes | **Fluxo fixo**: modelo e ferramentas seguem um caminho definido em programa |
+| Os passos dependem do que se encontra no caminho | **Agente** |
+
+::: {.fonte}
+Fonte: adaptado de Schluntz e Zhang (2024).
+:::
+
+## Preveja: conversa, fluxo ou agente?
+
+1. Deixar mais cordial um e-mail de cobrança.
+2. Gerar todo mês o mesmo relatório de vendas, da mesma planilha.
+3. Examinar 40 contratos de formatos diferentes e apontar os que não têm cláusula de reajuste.
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Conversa.** Um texto entra e um texto sai.
+2. **Fluxo fixo.** Os passos não mudam, e o fluxo dá o mesmo resultado a cada execução.
+3. **Agente**, só com leitura. O caminho muda de contrato para contrato, e uma pessoa confere os casos apontados.
+
+</details>
+
+## Desafio: a segunda compra
+
+Agora são monitores. Baixe a [pasta do desafio](../desafios/compras.zip), descompacte e abra num agente com acesso **apenas a essa pasta**. Use somente os arquivos fictícios.
+
+1. Peça um `comparativo.csv` com as colunas `fornecedor`, `total_declarado`, `total_calculado` e `situacao` (`confere` ou `divergente`).
+2. Antes de autorizar a gravação, leia o que ele vai gravar.
+3. Peça: "execute conferir.py e mostre a saída".
+4. Escreva em três linhas de quem você compraria e o que perguntaria a quem apresentou divergência.
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere". As três linhas são suas e não são conferidas por programa.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Modelo de linguagem | Programa treinado em texto, que produz texto a partir de um pedido |
+| Agente | Sistema em que o modelo conduz os passos e usa ferramentas |
+| Ferramenta | Função que o programa executa a pedido do modelo |
+| Fluxo fixo | Modelo e ferramentas em caminho definido de antemão |
+| Permissão | O que o agente pode fazer sem perguntar |
+| MCP | Padrão aberto que conecta aplicações de IA a sistemas externos |
+| Agência excessiva | Ferramentas, permissões ou autonomia além do que a tarefa pede |
+
+## Referências
+
+::: {.referencias}
+MODEL CONTEXT PROTOCOL. **What is the Model Context Protocol (MCP)?** [*S. l.*], [s. d.]. Disponível em: <https://modelcontextprotocol.io/docs/getting-started/intro>. Acesso em: 24 dez. 2026.
+
+OWASP FOUNDATION. **LLM06:2025 Excessive Agency**. [*S. l.*]: OWASP, 2025. Disponível em: <https://genai.owasp.org/llmrisk/llm062025-excessive-agency/>. Acesso em: 24 dez. 2026.
+
+SCHLUNTZ, Erik; ZHANG, Barry. **Building effective agents**. [*S. l.*]: Anthropic, 19 Dec. 2024. Disponível em: <https://www.anthropic.com/engineering/building-effective-agents>. Acesso em: 24 dez. 2026.
+
+YAO, Shunyu *et al*. ReAct: synergizing reasoning and acting in language models. *In*: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS, 11., 2023. **Proceedings** [...]. Disponível em: <https://arxiv.org/abs/2210.03629>. Acesso em: 24 dez. 2026.
+:::

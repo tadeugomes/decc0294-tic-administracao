@@ -1,0 +1,10 @@
+Fornecedor: Gama Escritórios (fictício)
+Proposta de preços
+
+Quantidade | Item | Preço unitário (R$)
+12 | Cadeira giratória | 690,00
+6 | Mesa de trabalho | 1.180,00
+3 | Armário | 1.290,00
+
+Frete (R$): 0,00
+Total declarado (R$): 19.230,00

@@ -1,0 +1,31 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - "/midia/*.mp4"
+    - "/midia/*.jpg"
+    - "/dados/**"
+    - "/desafios/**"
+
+book:
+  title: "Tecnologia, dados e IA na gestão"
+  author: "Tadeu Gomes Teixeira"
+  chapters:
+    - index.qmd
+    - part: "Entender a máquina"
+      chapters:
+        - capitulos/do-chat-ao-agente.qmd
+  search: true
+  repo-url: https://github.com/tadeugomes/decc0294-tic-administracao
+
+number-sections: false
+
+format:
+  html:
+    theme:
+      light: [cosmo, tema/comum.scss, tema/claro.scss]
+      dark: [cosmo, tema/comum.scss, tema/escuro.scss]
+    toc: true
+    link-external-newwindow: true
+    include-in-header: tema/fontes.html
+    include-after-body: tema/video.html

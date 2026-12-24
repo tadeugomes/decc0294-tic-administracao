@@ -1,0 +1,9 @@
+Fornecedor: Zeta Suprimentos (fictício)
+Proposta de preços
+
+Quantidade | Item | Preço unitário (R$)
+20 | Monitor 24 polegadas | 870,00
+20 | Suporte articulado | 160,00
+
+Frete (R$): 900,00
+Total declarado (R$): 20.600,00

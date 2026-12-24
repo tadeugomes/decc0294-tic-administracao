@@ -1,0 +1,27 @@
+project:
+  type: default
+  output-dir: docs/apresentacao
+  render:
+    - "capitulos/*.qmd"
+  resources:
+    - "/midia/*.mp4"
+    - "/midia/*.jpg"
+    - "/dados/**"
+    - "/desafios/**"
+
+author: "Tadeu Gomes Teixeira"
+
+format:
+  revealjs:
+    theme: [default, tema/comum.scss, tema/claro.scss, tema/slides.scss]
+    width: 1280
+    height: 720
+    margin: 0.04
+    center: false
+    slide-number: c/t
+    hash: true
+    controls: true
+    link-external-newwindow: true
+    footer: '<a href="../../index.html">Ler como livro</a>'
+    include-in-header: tema/fontes.html
+    include-after-body: tema/video.html

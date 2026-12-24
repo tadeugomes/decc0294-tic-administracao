@@ -1,0 +1,9 @@
+Fornecedor: Épsilon Tecnologia (fictício)
+Proposta de preços
+
+Quantidade | Item | Preço unitário (R$)
+20 | Monitor 24 polegadas | 905,00
+20 | Suporte articulado | 120,00
+
+Frete (R$): 350,00
+Total declarado (R$): 20.850,00

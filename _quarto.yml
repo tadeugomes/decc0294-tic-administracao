@@ -1,0 +1,6 @@
+# Uma fonte, duas saídas: o perfil "livro" (padrão) e o perfil "slides".
+lang: pt-BR
+profile:
+  default: livro
+  group:
+    - [livro, slides]

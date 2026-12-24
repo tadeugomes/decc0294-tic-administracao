@@ -1,0 +1,10 @@
+Fornecedor: Beta Comercial (fictício)
+Proposta de preços
+
+Quantidade | Item | Preço unitário (R$)
+12 | Cadeira giratória | 700,00
+6 | Mesa de trabalho | 1.150,00
+3 | Armário | 1.000,00
+
+Frete (R$): 650,00
+Total declarado (R$): 18.450,00

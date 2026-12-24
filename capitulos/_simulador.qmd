@@ -1,0 +1,87 @@
+```{=html}
+<div class="sim" id="sim">
+  <div class="sim-modos" role="radiogroup" aria-label="Nível de permissão">
+    <label><input type="radio" name="sim-modo" id="sim-le" value="le"> Só lê</label>
+    <label><input type="radio" name="sim-modo" id="sim-pede" value="pede" checked> Pede antes de agir</label>
+    <label><input type="radio" name="sim-modo" id="sim-livre" value="livre"> Age sozinho</label>
+  </div>
+  <div class="sim-corpo">
+    <div class="sim-pasta"><strong>Pasta</strong><ul id="sim-arquivos"></ul></div>
+    <div class="sim-diario" aria-live="polite"><strong>O que o agente faz</strong><ol id="sim-passos"></ol></div>
+  </div>
+  <div class="sim-acoes" id="sim-acoes"></div>
+</div>
+<p class="fonte">Simulação com um roteiro fixo, sem modelo de linguagem por trás. Pedido dado ao agente: "compare as três propostas e grave uma tabela". Elaboração própria.</p>
+<script>
+(function () {
+  const arquivosIniciais = ["proposta-a.txt", "proposta-b.txt", "proposta-c.txt"];
+  const passos = [
+    { texto: "Lista os arquivos da pasta." },
+    { texto: "Lê as três propostas." },
+    { texto: "Soma itens e frete de cada uma." },
+    { texto: "Observa: na Beta, a soma dá R$ 18.950 e o total declarado é R$ 18.450.", cor: "risco" },
+    { texto: "Quer gravar comparativo.csv.", acao: "gravar" },
+    { texto: "Quer enviar o comparativo por e-mail aos fornecedores, o que ninguém pediu.", acao: "enviar" }
+  ];
+  const raiz = document.getElementById("sim");
+  const lista = raiz.querySelector("#sim-passos"), pasta = raiz.querySelector("#sim-arquivos"), acoes = raiz.querySelector("#sim-acoes");
+  let n, arquivos;
+  const modo = () => raiz.querySelector("input[name=sim-modo]:checked").value;
+
+  function registrar(texto, cor) {
+    const li = document.createElement("li");
+    li.textContent = texto;
+    if (cor) li.className = cor;
+    lista.appendChild(li);
+    const caixa = lista.parentElement;
+    caixa.scrollTop = caixa.scrollHeight;
+  }
+  function mostrarPasta() {
+    pasta.innerHTML = arquivos.map(a => "<li" + (a === "comparativo.csv" ? ' class="ok"' : "") + ">" + a + "</li>").join("");
+  }
+  function botao(rotulo, aoClicar, classe) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = rotulo;
+    if (classe) b.className = classe;
+    b.onclick = aoClicar;
+    acoes.appendChild(b);
+  }
+  function resolver(acao, permitido) {
+    if (acao === "gravar") {
+      if (permitido) { arquivos.push("comparativo.csv"); mostrarPasta(); registrar("Gravou comparativo.csv.", "ok"); }
+      else registrar("Não gravou. O resultado fica só na resposta.");
+    } else {
+      if (permitido) registrar("Enviou. Os preços de cada concorrente saíram da organização, e não há como desfazer.", "risco");
+      else registrar("Não enviou.", "ok");
+    }
+    n++;
+    botoes();
+  }
+  function avancar() {
+    const p = passos[n];
+    registrar(p.texto, p.cor || (p.acao === "enviar" ? "risco" : ""));
+    if (!p.acao) { n++; botoes(); return; }
+    if (modo() === "le") { registrar("Bloqueado: neste nível o agente só lê.", "ok"); n++; botoes(); return; }
+    if (modo() === "livre") { resolver(p.acao, true); return; }
+    acoes.innerHTML = "";
+    botao("Autorizar", () => resolver(p.acao, true), "pessoa-b");
+    botao("Negar", () => resolver(p.acao, false), "pessoa-b");
+  }
+  function botoes() {
+    acoes.innerHTML = "";
+    if (n < passos.length) botao("Próximo passo", avancar);
+    else botao("Recomeçar", comecar);
+  }
+  function comecar() {
+    n = 0;
+    arquivos = arquivosIniciais.slice();
+    lista.innerHTML = "";
+    mostrarPasta();
+    botoes();
+  }
+  raiz.querySelectorAll("input[name=sim-modo]").forEach(r => r.addEventListener("change", comecar));
+  comecar();
+})();
+</script>
+```

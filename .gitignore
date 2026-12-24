@@ -22,3 +22,10 @@ __pycache__/
 estilo-vale/
 justificativa-diarias-passagens-fora-prazo.docx
 requerimento-diarias-passagens.docx
+
+# gerados pelo Quarto
+.quarto/
+/_freeze/
+**/*.quarto_ipynb
+
+/.quarto/

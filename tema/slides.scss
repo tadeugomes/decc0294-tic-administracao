@@ -1,0 +1,17 @@
+/*-- scss:defaults --*/
+$presentation-font-size-root: 30px;
+$presentation-h2-font-size: 1.55em;
+$presentation-h1-font-size: 2.2em;
+
+/*-- scss:rules --*/
+.reveal .slides section { text-align: left; }
+.reveal .slides > section#title-slide, .reveal #title-slide { text-align: left; }
+.reveal table { font-size: .9em; }
+.reveal ul, .reveal ol { display: block; }
+.reveal video.cena { max-height: 430px; width: auto; max-width: 100%; margin: 0 auto; }
+.reveal .apenas-livro { display: none; }
+.reveal .referencias { font-size: .72em; }
+.reveal .footer { font-size: 16px; }
+:root {
+  --r-main-font: "Source Sans 3", "Segoe UI", sans-serif;
+}

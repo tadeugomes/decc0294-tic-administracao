@@ -1,0 +1,10 @@
+Fornecedor: Alfa Móveis (fictício)
+Proposta de preços
+
+Quantidade | Item | Preço unitário (R$)
+12 | Cadeira giratória | 680,00
+6 | Mesa de trabalho | 1.120,00
+3 | Armário | 1.090,00
+
+Frete (R$): 550,00
+Total declarado (R$): 18.700,00
