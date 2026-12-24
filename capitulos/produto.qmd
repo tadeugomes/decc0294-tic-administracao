@@ -1,0 +1,472 @@
+---
+title: "Do processo ao produto"
+subtitle: "Do que só você sabe fazer ao que outra pessoa usa sozinha"
+title-slide-attributes:
+  data-background-image: ../midia/capas/produto.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/produto.jpg){.capa fig-alt="Folhas e engrenagens de um processo seguem até um celular com a primeira versão de um produto, usado por outra pessoa."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/produto.html){.botao}
+:::
+
+## O mapa que só uma pessoa sabe fazer {#o-caso}
+
+```{=html}
+<style>
+.cartoes.quatro { grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); font-size: .92em; }
+.referencias a { overflow-wrap: anywhere; }
+</style>
+```
+
+No setor de compras, o assistente monta o mapa comparativo de três cotações (dados fictícios). São **cinco passos**, à mão, em uma planilha que só ele entende.
+
+::: {.numeros}
+::: {.c-pessoa}
+**Cada processo**
+
+[45 min]{.numerao}
+
+medidos com relógio
+:::
+::: {}
+**Por mês**
+
+[12]{.numerao}
+
+processos
+:::
+::: {.c-risco}
+**No mês**
+
+[9 h]{.numerao}
+
+12 × 45 = 540 min
+:::
+:::
+
+::: {.destaque .decisao}
+**Ele sai de férias na segunda-feira.** Quem faz o mapa? E o que construir primeiro para que outra pessoa consiga?
+:::
+
+## O que entra na primeira versão? {.pergunta background-color="#101a33"}
+
+A equipe tem **8 pontos de esforço** para construir. Escolha o que entra.
+
+| | O que o usuário poderá fazer | Valor | Esforço |
+|---|---|---:|---:|
+| H1 | Informar três preços e ver o mapa | 8 | 3 |
+| H2 | Ver marcado o menor preço | 6 | 1 |
+| H3 | Ser avisado de preço vazio ou zero | 5 | 2 |
+| H4 | Ver a diferença entre maior e menor | 4 | 1 |
+| H5 | Exportar o mapa em PDF | 3 | 5 |
+| H6 | Carregar o PDF do fornecedor | 4 | 6 |
+
+<details>
+<summary>Abrir uma resposta possível</summary>
+
+**H1, H2, H3 e H4: 7 pontos, valor 23.** H5 e H6 parecem impressionantes e custam caro. A primeira versão resolve **um caso do começo ao fim**; o resto fica na fila.
+
+</details>
+
+## Hoje e depois {.palco background-color="#101a33"}
+
+```{=html}
+<video class="cena" src="../midia/do-processo-ao-produto.mp4" poster="../midia/do-processo-ao-produto.jpg" controls muted loop playsinline data-autoplay preload="metadata" aria-label="Animação. No processo de hoje, uma pessoa leva as folhas por cinco etapas e o trabalho para quando ela sai. No produto, outra pessoa informa três preços numa tela e recebe o mapa com o menor preço marcado."></video>
+```
+
+O processo mora na **cabeça de quem faz**. O produto funciona **sem ele por perto**.
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O que é um produto
+
+::: {.destaque}
+**Produto digital** é uma solução em software que um usuário definido usa sozinho para obter um resultado, com entrada, saída e instrução de uso (elaboração própria).
+:::
+
+A primeira versão segue a ideia de **produto mínimo viável**: a versão que permite aprender o máximo sobre o cliente, já confirmado, com o menor esforço (RIES, 2009).
+
+::: {.versus}
+::: {}
+**Processo automatizado**
+
+Quem montou executa.
+
+Entrada errada: o autor percebe e corrige.
+
+Autor sai: **o trabalho para**.
+:::
+::: {.lado-ok}
+**Produto**
+
+Uma pessoa identificada pelo cargo usa.
+
+Entrada errada: o produto recusa e explica.
+
+Autor sai: **outra pessoa continua**.
+:::
+:::
+
+::: {.fonte}
+Quadro: elaboração própria.
+:::
+
+## A ficha: quatro perguntas antes de construir
+
+::: {.cartoes .quatro}
+::: {.c-pessoa}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Quem usa?**
+
+Um **cargo**, e não um grupo: "assistente de compras", e não "os gestores".
+:::
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Como faz hoje?**
+
+Passos, tempo por execução e quantas vezes por mês.
+:::
+::: {.c-ok}
+![](../midia/icones/alvo.png){alt=""}
+
+**O que muda?**
+
+Um sinal que se observa: "menos de 15 min, sem divergência de preço".
+:::
+::: {.c-violeta}
+![](../midia/icones/pecas.png){alt=""}
+
+**O que fica de fora?**
+
+Um caso resolvido inteiro. O resto vai para a fila.
+:::
+:::
+
+::: {.destaque .decisao}
+**Se ninguém tem o cargo da ficha**, ninguém pode testar. E sem teste não se sabe se o produto ajudou.
+:::
+
+## Processo atual e futuro
+
+**Hoje: 45 min**
+
+::: {.fluxo}
+::: {.c-pessoa}
+**Abrir**\
+3 PDFs · 10 min
+:::
+::: {.c-pessoa}
+**Digitar**\
+preços · 15 min
+:::
+::: {.c-pessoa}
+**Conferir**\
+10 min
+:::
+::: {.c-pessoa}
+**Montar**\
+mapa · 7 min
+:::
+::: {.c-pessoa}
+**Enviar**\
+3 min
+:::
+:::
+
+**Futuro: meta de 15 min**
+
+::: {.fluxo}
+::: {.c-pessoa}
+**Abrir**\
+3 PDFs · 10 min
+:::
+::: {.c-pessoa}
+**Informar**\
+3 preços · 4 min
+:::
+::: {}
+**A página monta**\
+o mapa e marca o menor
+:::
+::: {.c-ok}
+**Conferir**\
+1 min
+:::
+:::
+
+::: {.destaque .atencao}
+**Meta não é medida.** Depois do teste, meça de novo. A abertura dos PDFs, que ninguém automatizou, passou a ser o maior passo.
+:::
+
+::: {.fonte}
+Tempos fictícios. Elaboração própria.
+:::
+
+## História e critério de aceite
+
+A **história de usuário** diz quem precisa de quê e para quê: *Como \[cargo\], quero \[ação\], para \[resultado\]*. O **critério de aceite** diz como outra pessoa confere se ficou pronto (MOUNTAIN GOAT SOFTWARE, [s. d.]).
+
+::: {.versus}
+::: {.lado-risco}
+**Não dá para conferir**
+
+"Quero um botão bonito."
+
+Critério: "funcionar bem".
+:::
+::: {.lado-ok}
+**Dá para conferir**
+
+"Como assistente de compras, quero informar três preços, para ver qual fornecedor é o mais barato."
+
+Critério: "com três preços preenchidos, a página marca o menor; preço vazio gera aviso com o nome do fornecedor".
+:::
+:::
+
+::: {.fonte}
+Exemplos fictícios. Elaboração própria.
+:::
+
+## Experimente: o quadro de prioridades
+
+{{< include _produto-quadro.qmd >}}
+
+## Ciclos curtos
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pecas.png){alt=""}
+
+**Fila**\
+O que falta, por ordem
+:::
+::: {.c-pessoa}
+![](../midia/icones/alvo.png){alt=""}
+
+**Escolher**\
+O que cabe neste ciclo
+:::
+::: {}
+![](../midia/icones/ferramenta.png){alt=""}
+
+**Construir**\
+Uma história por vez
+:::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Mostrar**\
+A quem vai usar
+:::
+::: {.c-violeta}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Rever**\
+O produto e o modo de trabalhar
+:::
+:::
+
+No Scrum, o ciclo se chama **sprint** e dura um mês ou menos. A fila é o *backlog* do produto (SCHWABER; SUTHERLAND, 2020).
+
+::: {.destaque .conferido}
+"Software em funcionamento mais que documentação abrangente" (BECK et al., 2001).
+:::
+
+::: {.destaque .decisao}
+**Para quem administra:** ideia errada aparece em poucos dias, e a perda é pequena.
+:::
+
+## Construir com um agente
+
+::: {.fluxo}
+::: {}
+**1. Pedido**\
+Uma história, o critério e o nome do arquivo
+:::
+::: {}
+**2. Página**\
+O agente grava `produto.html`
+:::
+::: {.c-pessoa}
+**3. Teste**\
+Você abre e digita o caso, inclusive o errado
+:::
+::: {.c-ok}
+**4. Commit**\
+No GitHub Desktop, com o que passou a funcionar
+:::
+:::
+
+::: {.destaque}
+**Pedido:** "Construa a história H1 em produto.html, um único arquivo que abra com duplo clique, sem servidor. Critério de aceite: \[copie o critério\]. Não construa outras histórias."
+:::
+
+::: {.destaque .atencao}
+O resumo que o agente escreve **não prova** que o critério foi atendido. Confira na página aberta.
+:::
+
+## A página recusa o dado errado
+
+| Caso | O que foi digitado | O que a página deve fazer |
+|---|---|---|
+| Completo | 12,50 · 11,90 · 13,00 | Mapa; vence o fornecedor B |
+| Vazio | B em branco | "Fornecedor B: informe o preço." |
+| Texto | B = onze | "Fornecedor B: o preço precisa ser um número." |
+| Zero | C = 0 | "Fornecedor C: o preço precisa ser maior que zero." |
+
+A **validação sintática** confere o formato do dado. A **semântica** confere se o valor faz sentido para a operação (OWASP, [s. d.]).
+
+::: {.destaque .decisao}
+**Zero é um número válido e um preço impossível.** Só a regra do negócio, escrita no critério, pega esse erro.
+:::
+
+::: {.fonte}
+Casos fictícios. Elaboração própria.
+:::
+
+## Cinco pessoas acham muito
+
+::: {.lado}
+::: {}
+```{=html}
+<svg viewBox="0 0 620 330" role="img" style="width:100%;max-width:620px;height:auto" aria-label="Gráfico de colunas. Parcela dos problemas de uso encontrados: 31% com um usuário, 52% com dois, 67% com três, 77% com quatro e 84% com cinco.">
+  <path d="M30 280H600" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>
+  <g fill="#4d7cff">
+    <rect x="50" y="202" width="70" height="78" rx="8"/>
+    <rect x="160" y="149" width="70" height="131" rx="8"/>
+    <rect x="270" y="112" width="70" height="168" rx="8"/>
+    <rect x="380" y="87" width="70" height="193" rx="8"/>
+    <rect x="490" y="70" width="70" height="210" rx="8"/>
+  </g>
+  <g fill="currentColor" font-size="28" font-weight="800" text-anchor="middle">
+    <text x="85" y="192">31%</text><text x="195" y="139">52%</text><text x="305" y="102">67%</text><text x="415" y="77">77%</text><text x="525" y="60">84%</text>
+  </g>
+  <g fill="currentColor" font-size="20" text-anchor="middle">
+    <text x="85" y="305">1</text><text x="195" y="305">2</text><text x="305" y="305">3</text><text x="415" y="305">4</text><text x="525" y="305">5</text>
+    <text x="305" y="328">pessoas testando</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+Cada pessoa revela, em média, **31%** dos problemas de uso. Juntas, a conta é 1 − (1 − 0,31)ⁿ (NIELSEN, 2000).
+
+Ele recomenda **vários testes pequenos**, com correções entre eles, em vez de um teste grande.
+:::
+:::
+
+::: {.fonte}
+Curva calculada pela fórmula de Nielsen (2000). É média: o seu produto pode fugir dela.
+:::
+
+## Como conduzir um teste
+
+::: {.cartoes .quatro}
+::: {.c-pessoa}
+![](../midia/icones/folha.png){alt=""}
+
+**Dê uma tarefa**
+
+"Registre as três cotações do papel A4 e diga quem vence."
+:::
+::: {}
+![](../midia/icones/bolha.png){alt=""}
+
+**Peça que fale**
+
+A pessoa diz o que procura e o que espera enquanto usa.
+:::
+::: {.c-violeta}
+![](../midia/icones/lupa.png){alt=""}
+
+**Observe calado**
+
+Anote onde parou, o que tentou e quanto tempo levou.
+:::
+::: {.c-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**Classifique**
+
+**Bloqueio** impede concluir. **Incômodo** atrasa. Bloqueio vem primeiro.
+:::
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Atenção: quem construiu não testa
+
+::: {.destaque .atencao}
+**O erro:** testar você mesmo, achar que funcionou e entregar.
+
+**Por que engana:** você sabe o que cada campo quer dizer, a ordem certa e o que não digitar. Seu teste percorre só o caminho que você planejou.
+:::
+
+::: {.versus}
+::: {.lado-risco}
+**"Funciona na minha máquina"**
+
+Um caso, sempre o mesmo, digitado por quem sabe.
+:::
+::: {.lado-ok}
+**"Funciona para quem vai usar"**
+
+Outra pessoa, tarefa escrita, sem explicação prévia, com um caso errado no meio.
+:::
+:::
+
+::: {.destaque .decisao}
+**Se o teste não achou nada**, desconfie da tarefa ou da ajuda que você deu durante o teste.
+:::
+
+## Desafio: a primeira versão
+
+Baixe a [pasta do desafio](../desafios/produto.zip). Use um processo seu (com dados fictícios) ou o mapa de cotações.
+
+1. Preencha `ficha.md`.
+2. Escreva de cinco a dez histórias em `backlog.csv`, com critério, valor e esforço, e marque a versão 1.
+3. Peça ao agente a página `produto.html`, uma história por vez.
+4. Teste com **outra pessoa** e registre em `teste.md`.
+5. Peça: "execute conferir.py e mostre a saída".
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere", e a página abre com duplo clique e recusa um preço vazio na frente de quem testa. O programa confere os arquivos; o comportamento da página, uma pessoa.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Produto digital | Software que um usuário usa sozinho para obter um resultado |
+| Produto mínimo viável | Menor versão que já permite aprender com quem usa |
+| História de usuário | Como [cargo], quero [ação], para [resultado] |
+| Critério de aceite | Condição observável que diz se está pronto |
+| Backlog | Fila ordenada do que falta construir |
+| Sprint | Ciclo de trabalho de um mês ou menos |
+| Validação de entrada | Conferência do dado antes de usar |
+| Bloqueio e incômodo | Problema que impede a tarefa; problema que só atrapalha |
+
+## Referências
+
+::: {.referencias}
+BECK, Kent *et al*. **Manifesto para desenvolvimento ágil de software**. [*S. l.*], 2001. Disponível em: <https://agilemanifesto.org/iso/ptbr/manifesto.html>. Acesso em: 24 dez. 2026.
+
+MOUNTAIN GOAT SOFTWARE. **User stories**. [*S. l.*], [s. d.]. Disponível em: <https://www.mountaingoatsoftware.com/agile/user-stories>. Acesso em: 24 dez. 2026.
+
+NIELSEN, Jakob. **Why you only need to test with 5 users**. [*S. l.*]: Nielsen Norman Group, 18 Mar. 2000. Disponível em: <https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/>. Acesso em: 24 dez. 2026.
+
+OWASP. **Input validation cheat sheet**. [*S. l.*]: OWASP, [s. d.]. Disponível em: <https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html>. Acesso em: 24 dez. 2026.
+
+RIES, Eric. **Minimum viable product**: a guide. [*S. l.*], 3 Aug. 2009. Disponível em: <https://www.startuplessonslearned.com/2009/08/minimum-viable-product-guide.html>. Acesso em: 24 dez. 2026.
+
+SCHWABER, Ken; SUTHERLAND, Jeff. **The Scrum Guide**. [*S. l.*], Nov. 2020. Disponível em: <https://scrumguides.org/scrum-guide.html>. Acesso em: 24 dez. 2026.
+:::

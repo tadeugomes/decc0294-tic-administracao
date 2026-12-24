@@ -1,0 +1,1201 @@
+id,canal,texto,referencia,maquina_simulada
+M0001,site,A qualidade do tecido do pedido 8644 é muito inferior.,Produto,Produto
+M0002,site,"Marcaram o pedido 8668 como entregue, mas nada chegou.",Entrega,Entrega
+M0003,site,O tamanho do item do pedido 9250 não corresponde ao anunciado.,Produto,Produto
+M0004,site,O tamanho do item do pedido 8393 não corresponde ao anunciado.,Produto,Produto
+M0005,site,A qualidade do tecido do pedido 5198 é muito inferior.,Produto,Produto
+M0006,site,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0007,site,"Recebi boleto do pedido 8186, que já paguei.",Cobrança,Cobrança
+M0008,site,A cor do item do pedido 7643 é diferente da foto.,Produto,Produto
+M0009,site,A panela do pedido 2681 descascou no primeiro uso.,Produto,Produto
+M0010,site,O produto do pedido 7673 veio com peça faltando.,Produto,Produto
+M0011,site,O valor debitado no pedido 5814 é maior que o anunciado.,Cobrança,Cobrança
+M0012,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0013,site,"Recebi boleto do pedido 4629, que já paguei.",Cobrança,Cobrança
+M0014,site,A caixa do pedido 7615 chegou amassada e aberta.,Entrega,Entrega
+M0015,site,A cor do item do pedido 5485 é diferente da foto.,Produto,Produto
+M0016,site,O rastreio do pedido 7125 está parado há 4 dias.,Entrega,Entrega
+M0017,site,O pedido 8897 chegou com 4 dias de atraso.,Entrega,Entrega
+M0018,site,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0019,site,Transferiram meu contato entre 11 setores sem resposta.,Atendimento,Atendimento
+M0020,site,Cancelei o pedido 3020 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0021,site,O pedido 4492 chegou com 4 dias de atraso.,Entrega,Entrega
+M0022,site,Até hoje não recebi o pedido 2769.,Entrega,Entrega
+M0023,site,O cupom não foi descontado na cobrança do pedido 6204.,Cobrança,Cobrança
+M0024,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0025,site,O tamanho do item do pedido 1782 não corresponde ao anunciado.,Produto,Produto
+M0026,site,O valor debitado no pedido 2267 é maior que o anunciado.,Cobrança,Cobrança
+M0027,site,A panela do pedido 1581 descascou no primeiro uso.,Produto,Produto
+M0028,site,A cor do item do pedido 6442 é diferente da foto.,Produto,Produto
+M0029,site,O tamanho do item do pedido 2773 não corresponde ao anunciado.,Produto,Entrega
+M0030,site,"Recebi boleto do pedido 4388, que já paguei.",Cobrança,Cobrança
+M0031,site,"Marcaram o pedido 6067 como entregue, mas nada chegou.",Entrega,Entrega
+M0032,site,O rastreio do pedido 8288 está parado há 7 dias.,Entrega,Entrega
+M0033,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0034,site,A encomenda 6931 foi deixada no endereço errado.,Entrega,Entrega
+M0035,site,Até hoje não recebi o pedido 7718.,Entrega,Entrega
+M0036,site,O rastreio do pedido 1026 está parado há 6 dias.,Entrega,Entrega
+M0037,site,"Marcaram o pedido 1536 como entregue, mas nada chegou.",Entrega,Entrega
+M0038,site,Até hoje não recebi o pedido 6339.,Entrega,Entrega
+M0039,site,Abri um chamado há 16 dias e ninguém respondeu.,Atendimento,Atendimento
+M0040,site,Transferiram meu contato entre 10 setores sem resposta.,Atendimento,Entrega
+M0041,site,A cor do item do pedido 6483 é diferente da foto.,Produto,Produto
+M0042,site,O produto do pedido 5183 veio com peça faltando.,Produto,Produto
+M0043,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0044,site,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0045,site,Fui cobrado duas vezes pelo pedido 7966.,Cobrança,Cobrança
+M0046,site,O cupom não foi descontado na cobrança do pedido 9194.,Cobrança,Cobrança
+M0047,site,Cancelei o pedido 3022 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0048,site,O estorno do pedido 8929 não apareceu depois de 7 dias.,Cobrança,Cobrança
+M0049,site,O tamanho do item do pedido 7477 não corresponde ao anunciado.,Produto,Produto
+M0050,site,O estorno do pedido 2182 não apareceu depois de 18 dias.,Cobrança,Cobrança
+M0051,site,A panela do pedido 2674 descascou no primeiro uso.,Produto,Produto
+M0052,site,O liquidificador do pedido 8023 parou de funcionar em 4 dias.,Produto,Produto
+M0053,site,A panela do pedido 1237 descascou no primeiro uso.,Produto,Produto
+M0054,site,A encomenda 2016 foi deixada no endereço errado.,Entrega,Entrega
+M0055,site,A cor do item do pedido 6119 é diferente da foto.,Produto,Produto
+M0056,site,O liquidificador do pedido 1744 parou de funcionar em 9 dias.,Produto,Produto
+M0057,site,O valor debitado no pedido 8514 é maior que o anunciado.,Cobrança,Cobrança
+M0058,site,Transferiram meu contato entre 17 setores sem resposta.,Atendimento,Atendimento
+M0059,site,A qualidade do tecido do pedido 6523 é muito inferior.,Produto,Produto
+M0060,site,A encomenda 8884 foi deixada no endereço errado.,Entrega,Entrega
+M0061,site,O produto do pedido 8283 veio com peça faltando.,Produto,Produto
+M0062,site,Fui cobrado duas vezes pelo pedido 5924.,Cobrança,Cobrança
+M0063,site,O pedido 2996 chegou com 17 dias de atraso.,Entrega,Entrega
+M0064,site,Até hoje não recebi o pedido 8022.,Entrega,Entrega
+M0065,site,Abri um chamado há 9 dias e ninguém respondeu.,Atendimento,Atendimento
+M0066,site,O cupom não foi descontado na cobrança do pedido 1062.,Cobrança,Cobrança
+M0067,site,Abri um chamado há 6 dias e ninguém respondeu.,Atendimento,Atendimento
+M0068,site,O rastreio do pedido 5863 está parado há 19 dias.,Entrega,Produto
+M0069,site,Fui cobrado duas vezes pelo pedido 1235.,Cobrança,Cobrança
+M0070,site,A cor do item do pedido 5031 é diferente da foto.,Produto,Produto
+M0071,site,Transferiram meu contato entre 12 setores sem resposta.,Atendimento,Atendimento
+M0072,site,Fui cobrado duas vezes pelo pedido 8941.,Cobrança,Cobrança
+M0073,site,"Marcaram o pedido 8100 como entregue, mas nada chegou.",Entrega,Entrega
+M0074,site,Abri um chamado há 4 dias e ninguém respondeu.,Atendimento,Atendimento
+M0075,site,A caixa do pedido 6944 chegou amassada e aberta.,Entrega,Entrega
+M0076,site,O tamanho do item do pedido 8931 não corresponde ao anunciado.,Produto,Produto
+M0077,site,O liquidificador do pedido 7056 parou de funcionar em 18 dias.,Produto,Produto
+M0078,site,A panela do pedido 7817 descascou no primeiro uso.,Produto,Produto
+M0079,site,"Marcaram o pedido 7017 como entregue, mas nada chegou.",Entrega,Atendimento
+M0080,site,A encomenda 5377 foi deixada no endereço errado.,Entrega,Entrega
+M0081,site,O valor debitado no pedido 2265 é maior que o anunciado.,Cobrança,Cobrança
+M0082,site,O produto do pedido 3176 veio com peça faltando.,Produto,Produto
+M0083,site,O produto do pedido 2241 veio com peça faltando.,Produto,Produto
+M0084,site,A encomenda 5164 foi deixada no endereço errado.,Entrega,Entrega
+M0085,site,O rastreio do pedido 1189 está parado há 18 dias.,Entrega,Entrega
+M0086,site,Fui cobrado duas vezes pelo pedido 2520.,Cobrança,Cobrança
+M0087,site,Abri um chamado há 15 dias e ninguém respondeu.,Atendimento,Atendimento
+M0088,site,O liquidificador do pedido 9135 parou de funcionar em 13 dias.,Produto,Entrega
+M0089,site,A panela do pedido 8808 descascou no primeiro uso.,Produto,Produto
+M0090,site,A qualidade do tecido do pedido 7968 é muito inferior.,Produto,Produto
+M0091,site,"Marcaram o pedido 4218 como entregue, mas nada chegou.",Entrega,Entrega
+M0092,site,A encomenda 3710 foi deixada no endereço errado.,Entrega,Entrega
+M0093,site,A caixa do pedido 9940 chegou amassada e aberta.,Entrega,Entrega
+M0094,site,Cancelei o pedido 2202 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0095,site,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0096,site,A qualidade do tecido do pedido 8313 é muito inferior.,Produto,Produto
+M0097,site,A cor do item do pedido 2640 é diferente da foto.,Produto,Produto
+M0098,site,Fui cobrado duas vezes pelo pedido 5878.,Cobrança,Cobrança
+M0099,site,"Marcaram o pedido 6967 como entregue, mas nada chegou.",Entrega,Entrega
+M0100,site,O pedido 6199 chegou com 8 dias de atraso.,Entrega,Entrega
+M0101,site,A cor do item do pedido 6408 é diferente da foto.,Produto,Produto
+M0102,site,Até hoje não recebi o pedido 4295.,Entrega,Entrega
+M0103,site,O liquidificador do pedido 6071 parou de funcionar em 6 dias.,Produto,Produto
+M0104,site,"Marcaram o pedido 9684 como entregue, mas nada chegou.",Entrega,Entrega
+M0105,site,O rastreio do pedido 1584 está parado há 16 dias.,Entrega,Entrega
+M0106,site,O rastreio do pedido 1055 está parado há 13 dias.,Entrega,Entrega
+M0107,site,Até hoje não recebi o pedido 3475.,Entrega,Entrega
+M0108,site,O liquidificador do pedido 4705 parou de funcionar em 16 dias.,Produto,Entrega
+M0109,site,Fui cobrado duas vezes pelo pedido 7760.,Cobrança,Cobrança
+M0110,site,A encomenda 2460 foi deixada no endereço errado.,Entrega,Entrega
+M0111,site,O rastreio do pedido 7157 está parado há 16 dias.,Entrega,Entrega
+M0112,site,A encomenda 1849 foi deixada no endereço errado.,Entrega,Entrega
+M0113,site,Até hoje não recebi o pedido 3535.,Entrega,Entrega
+M0114,site,"Marcaram o pedido 2166 como entregue, mas nada chegou.",Entrega,Entrega
+M0115,site,A encomenda 9084 foi deixada no endereço errado.,Entrega,Entrega
+M0116,site,A panela do pedido 7114 descascou no primeiro uso.,Produto,Produto
+M0117,site,Transferiram meu contato entre 15 setores sem resposta.,Atendimento,Atendimento
+M0118,site,A encomenda 9726 foi deixada no endereço errado.,Entrega,Entrega
+M0119,site,Fui cobrado duas vezes pelo pedido 2210.,Cobrança,Entrega
+M0120,site,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0121,site,"Marcaram o pedido 7222 como entregue, mas nada chegou.",Entrega,Entrega
+M0122,site,O liquidificador do pedido 8193 parou de funcionar em 13 dias.,Produto,Produto
+M0123,site,O rastreio do pedido 3939 está parado há 18 dias.,Entrega,Entrega
+M0124,site,O rastreio do pedido 7170 está parado há 19 dias.,Entrega,Entrega
+M0125,site,Fui cobrado duas vezes pelo pedido 2049.,Cobrança,Entrega
+M0126,site,Transferiram meu contato entre 8 setores sem resposta.,Atendimento,Atendimento
+M0127,site,O rastreio do pedido 9837 está parado há 7 dias.,Entrega,Entrega
+M0128,site,A qualidade do tecido do pedido 1952 é muito inferior.,Produto,Produto
+M0129,site,O tamanho do item do pedido 1043 não corresponde ao anunciado.,Produto,Produto
+M0130,site,A cor do item do pedido 1645 é diferente da foto.,Produto,Produto
+M0131,site,A panela do pedido 4546 descascou no primeiro uso.,Produto,Produto
+M0132,site,A encomenda 1646 foi deixada no endereço errado.,Entrega,Entrega
+M0133,site,Fui cobrado duas vezes pelo pedido 5369.,Cobrança,Cobrança
+M0134,site,O rastreio do pedido 9870 está parado há 4 dias.,Entrega,Entrega
+M0135,site,O estorno do pedido 1268 não apareceu depois de 3 dias.,Cobrança,Cobrança
+M0136,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0137,site,A encomenda 8369 foi deixada no endereço errado.,Entrega,Entrega
+M0138,site,O tamanho do item do pedido 5126 não corresponde ao anunciado.,Produto,Produto
+M0139,site,O rastreio do pedido 3324 está parado há 19 dias.,Entrega,Entrega
+M0140,site,A caixa do pedido 5039 chegou amassada e aberta.,Entrega,Entrega
+M0141,site,O cupom não foi descontado na cobrança do pedido 3723.,Cobrança,Cobrança
+M0142,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0143,site,A qualidade do tecido do pedido 7466 é muito inferior.,Produto,Produto
+M0144,site,A cor do item do pedido 1560 é diferente da foto.,Produto,Produto
+M0145,site,O rastreio do pedido 6113 está parado há 19 dias.,Entrega,Entrega
+M0146,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0147,site,Fui cobrado duas vezes pelo pedido 4917.,Cobrança,Cobrança
+M0148,site,Cancelei o pedido 9656 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0149,site,O pedido 3235 chegou com 15 dias de atraso.,Entrega,Produto
+M0150,site,O rastreio do pedido 4219 está parado há 6 dias.,Entrega,Entrega
+M0151,site,A encomenda 8232 foi deixada no endereço errado.,Entrega,Entrega
+M0152,site,A encomenda 2895 foi deixada no endereço errado.,Entrega,Entrega
+M0153,site,"Recebi boleto do pedido 4012, que já paguei.",Cobrança,Cobrança
+M0154,site,A qualidade do tecido do pedido 2413 é muito inferior.,Produto,Produto
+M0155,site,"Marcaram o pedido 1418 como entregue, mas nada chegou.",Entrega,Entrega
+M0156,site,Abri um chamado há 3 dias e ninguém respondeu.,Atendimento,Atendimento
+M0157,site,"Recebi boleto do pedido 8634, que já paguei.",Cobrança,Atendimento
+M0158,site,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Entrega
+M0159,site,O tamanho do item do pedido 7757 não corresponde ao anunciado.,Produto,Produto
+M0160,site,"Marcaram o pedido 5020 como entregue, mas nada chegou.",Entrega,Entrega
+M0161,site,O produto do pedido 2450 veio com peça faltando.,Produto,Produto
+M0162,site,O valor debitado no pedido 6025 é maior que o anunciado.,Cobrança,Cobrança
+M0163,site,A cor do item do pedido 4928 é diferente da foto.,Produto,Produto
+M0164,site,O estorno do pedido 7398 não apareceu depois de 15 dias.,Cobrança,Cobrança
+M0165,site,O cupom não foi descontado na cobrança do pedido 4038.,Cobrança,Cobrança
+M0166,site,O pedido 4888 chegou com 14 dias de atraso.,Entrega,Entrega
+M0167,site,O valor debitado no pedido 8497 é maior que o anunciado.,Cobrança,Cobrança
+M0168,site,Cancelei o pedido 4420 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0169,site,O valor debitado no pedido 4175 é maior que o anunciado.,Cobrança,Atendimento
+M0170,site,Até hoje não recebi o pedido 3170.,Entrega,Produto
+M0171,site,O pedido 8419 chegou com 4 dias de atraso.,Entrega,Entrega
+M0172,site,A encomenda 1163 foi deixada no endereço errado.,Entrega,Entrega
+M0173,site,O valor debitado no pedido 1627 é maior que o anunciado.,Cobrança,Cobrança
+M0174,site,A panela do pedido 9452 descascou no primeiro uso.,Produto,Produto
+M0175,site,O cupom não foi descontado na cobrança do pedido 7272.,Cobrança,Cobrança
+M0176,site,A qualidade do tecido do pedido 3673 é muito inferior.,Produto,Produto
+M0177,site,O liquidificador do pedido 2371 parou de funcionar em 20 dias.,Produto,Produto
+M0178,site,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0179,site,A qualidade do tecido do pedido 9465 é muito inferior.,Produto,Produto
+M0180,site,O cupom não foi descontado na cobrança do pedido 7201.,Cobrança,Cobrança
+M0181,site,Até hoje não recebi o pedido 7692.,Entrega,Entrega
+M0182,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0183,site,O tamanho do item do pedido 9617 não corresponde ao anunciado.,Produto,Produto
+M0184,site,"Marcaram o pedido 4931 como entregue, mas nada chegou.",Entrega,Atendimento
+M0185,site,A caixa do pedido 3614 chegou amassada e aberta.,Entrega,Entrega
+M0186,site,O cupom não foi descontado na cobrança do pedido 3261.,Cobrança,Cobrança
+M0187,site,O pedido 2326 chegou com 20 dias de atraso.,Entrega,Entrega
+M0188,site,O rastreio do pedido 4614 está parado há 11 dias.,Entrega,Entrega
+M0189,site,Até hoje não recebi o pedido 1272.,Entrega,Entrega
+M0190,site,O produto do pedido 2571 veio com peça faltando.,Produto,Produto
+M0191,site,A caixa do pedido 8794 chegou amassada e aberta.,Entrega,Entrega
+M0192,site,O produto do pedido 8789 veio com peça faltando.,Produto,Produto
+M0193,site,"Recebi boleto do pedido 8810, que já paguei.",Cobrança,Atendimento
+M0194,site,Abri um chamado há 3 dias e ninguém respondeu.,Atendimento,Atendimento
+M0195,site,O pedido 1607 chegou com 4 dias de atraso.,Entrega,Entrega
+M0196,site,A caixa do pedido 3235 chegou amassada e aberta.,Entrega,Entrega
+M0197,site,O liquidificador do pedido 8841 parou de funcionar em 6 dias.,Produto,Produto
+M0198,site,O pedido 9881 chegou com 15 dias de atraso.,Entrega,Entrega
+M0199,site,O produto do pedido 2789 veio com peça faltando.,Produto,Produto
+M0200,site,O estorno do pedido 2036 não apareceu depois de 19 dias.,Cobrança,Cobrança
+M0201,site,O pedido 5975 chegou com 3 dias de atraso.,Entrega,Entrega
+M0202,site,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0203,site,Abri um chamado há 10 dias e ninguém respondeu.,Atendimento,Atendimento
+M0204,site,A encomenda 3727 foi deixada no endereço errado.,Entrega,Entrega
+M0205,site,Até hoje não recebi o pedido 8817.,Entrega,Entrega
+M0206,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0207,site,O pedido 4431 chegou com 9 dias de atraso.,Entrega,Entrega
+M0208,site,A encomenda 6937 foi deixada no endereço errado.,Entrega,Entrega
+M0209,site,A cor do item do pedido 6835 é diferente da foto.,Produto,Produto
+M0210,site,"Recebi boleto do pedido 5902, que já paguei.",Cobrança,Cobrança
+M0211,site,O estorno do pedido 9593 não apareceu depois de 20 dias.,Cobrança,Cobrança
+M0212,site,O tamanho do item do pedido 6636 não corresponde ao anunciado.,Produto,Produto
+M0213,site,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0214,site,A qualidade do tecido do pedido 2611 é muito inferior.,Produto,Produto
+M0215,site,O tamanho do item do pedido 5101 não corresponde ao anunciado.,Produto,Produto
+M0216,site,O rastreio do pedido 5085 está parado há 3 dias.,Entrega,Entrega
+M0217,site,O produto do pedido 7730 veio com peça faltando.,Produto,Produto
+M0218,site,O cupom não foi descontado na cobrança do pedido 8917.,Cobrança,Cobrança
+M0219,site,Cancelei o pedido 2451 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0220,site,"Marcaram o pedido 3155 como entregue, mas nada chegou.",Entrega,Entrega
+M0221,site,A cor do item do pedido 7254 é diferente da foto.,Produto,Produto
+M0222,site,A caixa do pedido 9841 chegou amassada e aberta.,Entrega,Entrega
+M0223,site,O produto do pedido 7070 veio com peça faltando.,Produto,Produto
+M0224,site,Até hoje não recebi o pedido 5639.,Entrega,Entrega
+M0225,site,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0226,site,A qualidade do tecido do pedido 6002 é muito inferior.,Produto,Produto
+M0227,site,Até hoje não recebi o pedido 3907.,Entrega,Entrega
+M0228,site,Até hoje não recebi o pedido 9056.,Entrega,Entrega
+M0229,site,A caixa do pedido 6710 chegou amassada e aberta.,Entrega,Entrega
+M0230,site,Cancelei o pedido 5848 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0231,site,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0232,site,A encomenda 4840 foi deixada no endereço errado.,Entrega,Entrega
+M0233,site,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0234,site,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0235,site,A encomenda 1826 foi deixada no endereço errado.,Entrega,Entrega
+M0236,site,Abri um chamado há 7 dias e ninguém respondeu.,Atendimento,Atendimento
+M0237,site,O liquidificador do pedido 3821 parou de funcionar em 17 dias.,Produto,Produto
+M0238,site,A panela do pedido 7069 descascou no primeiro uso.,Produto,Produto
+M0239,site,A caixa do pedido 6012 chegou amassada e aberta.,Entrega,Entrega
+M0240,site,O valor debitado no pedido 7130 é maior que o anunciado.,Cobrança,Cobrança
+M0241,site,A qualidade do tecido do pedido 6142 é muito inferior.,Produto,Produto
+M0242,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0243,site,A encomenda 3939 foi deixada no endereço errado.,Entrega,Entrega
+M0244,site,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0245,site,O rastreio do pedido 5185 está parado há 14 dias.,Entrega,Entrega
+M0246,site,"Marcaram o pedido 5611 como entregue, mas nada chegou.",Entrega,Entrega
+M0247,site,A encomenda 3178 foi deixada no endereço errado.,Entrega,Entrega
+M0248,site,O valor debitado no pedido 7448 é maior que o anunciado.,Cobrança,Cobrança
+M0249,site,O liquidificador do pedido 3906 parou de funcionar em 14 dias.,Produto,Produto
+M0250,site,O tamanho do item do pedido 5335 não corresponde ao anunciado.,Produto,Produto
+M0251,site,O pedido 9886 chegou com 20 dias de atraso.,Entrega,Atendimento
+M0252,site,Fui cobrado duas vezes pelo pedido 6288.,Cobrança,Cobrança
+M0253,site,O estorno do pedido 5117 não apareceu depois de 3 dias.,Cobrança,Cobrança
+M0254,site,A cor do item do pedido 2780 é diferente da foto.,Produto,Produto
+M0255,site,O pedido 2696 chegou com 19 dias de atraso.,Entrega,Entrega
+M0256,site,Fui cobrado duas vezes pelo pedido 4202.,Cobrança,Cobrança
+M0257,site,A caixa do pedido 7705 chegou amassada e aberta.,Entrega,Entrega
+M0258,site,O rastreio do pedido 8226 está parado há 8 dias.,Entrega,Entrega
+M0259,site,O rastreio do pedido 2001 está parado há 20 dias.,Entrega,Entrega
+M0260,site,A encomenda 6569 foi deixada no endereço errado.,Entrega,Entrega
+M0261,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0262,site,Até hoje não recebi o pedido 2553.,Entrega,Entrega
+M0263,site,A caixa do pedido 7720 chegou amassada e aberta.,Entrega,Entrega
+M0264,site,O tamanho do item do pedido 4298 não corresponde ao anunciado.,Produto,Produto
+M0265,site,A encomenda 3139 foi deixada no endereço errado.,Entrega,Entrega
+M0266,site,Até hoje não recebi o pedido 5803.,Entrega,Entrega
+M0267,site,O valor debitado no pedido 9662 é maior que o anunciado.,Cobrança,Cobrança
+M0268,site,O liquidificador do pedido 5957 parou de funcionar em 5 dias.,Produto,Produto
+M0269,site,A panela do pedido 1641 descascou no primeiro uso.,Produto,Produto
+M0270,site,Até hoje não recebi o pedido 1010.,Entrega,Entrega
+M0271,site,A caixa do pedido 3492 chegou amassada e aberta.,Entrega,Entrega
+M0272,site,O estorno do pedido 5237 não apareceu depois de 17 dias.,Cobrança,Cobrança
+M0273,site,O produto do pedido 7777 veio com peça faltando.,Produto,Produto
+M0274,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0275,site,Abri um chamado há 17 dias e ninguém respondeu.,Atendimento,Atendimento
+M0276,site,A panela do pedido 5558 descascou no primeiro uso.,Produto,Produto
+M0277,site,A qualidade do tecido do pedido 5718 é muito inferior.,Produto,Entrega
+M0278,site,A panela do pedido 1277 descascou no primeiro uso.,Produto,Produto
+M0279,site,A qualidade do tecido do pedido 9884 é muito inferior.,Produto,Produto
+M0280,site,O liquidificador do pedido 5459 parou de funcionar em 12 dias.,Produto,Produto
+M0281,site,Cancelei o pedido 7392 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0282,site,O pedido 7826 chegou com 8 dias de atraso.,Entrega,Entrega
+M0283,site,O rastreio do pedido 9238 está parado há 14 dias.,Entrega,Entrega
+M0284,site,O rastreio do pedido 5435 está parado há 3 dias.,Entrega,Entrega
+M0285,site,A caixa do pedido 6205 chegou amassada e aberta.,Entrega,Entrega
+M0286,site,Até hoje não recebi o pedido 6178.,Entrega,Entrega
+M0287,site,Até hoje não recebi o pedido 6460.,Entrega,Entrega
+M0288,site,Fui cobrado duas vezes pelo pedido 8824.,Cobrança,Cobrança
+M0289,site,O liquidificador do pedido 8634 parou de funcionar em 12 dias.,Produto,Produto
+M0290,site,O rastreio do pedido 9502 está parado há 14 dias.,Entrega,Entrega
+M0291,site,O pedido 5197 chegou com 3 dias de atraso.,Entrega,Entrega
+M0292,site,Até hoje não recebi o pedido 2080.,Entrega,Entrega
+M0293,site,O liquidificador do pedido 3820 parou de funcionar em 10 dias.,Produto,Produto
+M0294,site,"Marcaram o pedido 8481 como entregue, mas nada chegou.",Entrega,Entrega
+M0295,site,Até hoje não recebi o pedido 7123.,Entrega,Entrega
+M0296,site,O valor debitado no pedido 1053 é maior que o anunciado.,Cobrança,Cobrança
+M0297,site,Fui cobrado duas vezes pelo pedido 5499.,Cobrança,Cobrança
+M0298,site,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0299,site,O tamanho do item do pedido 6695 não corresponde ao anunciado.,Produto,Produto
+M0300,site,"Marcaram o pedido 1015 como entregue, mas nada chegou.",Entrega,Entrega
+M0301,site,O rastreio do pedido 8776 está parado há 19 dias.,Entrega,Entrega
+M0302,site,O liquidificador do pedido 5487 parou de funcionar em 17 dias.,Produto,Produto
+M0303,site,O rastreio do pedido 2939 está parado há 15 dias.,Entrega,Entrega
+M0304,site,A caixa do pedido 2506 chegou amassada e aberta.,Entrega,Entrega
+M0305,site,"Marcaram o pedido 5075 como entregue, mas nada chegou.",Entrega,Entrega
+M0306,site,O valor debitado no pedido 5314 é maior que o anunciado.,Cobrança,Cobrança
+M0307,site,A caixa do pedido 6418 chegou amassada e aberta.,Entrega,Entrega
+M0308,site,A cor do item do pedido 5369 é diferente da foto.,Produto,Produto
+M0309,site,O liquidificador do pedido 8991 parou de funcionar em 7 dias.,Produto,Produto
+M0310,site,O tamanho do item do pedido 3639 não corresponde ao anunciado.,Produto,Produto
+M0311,site,Fui cobrado duas vezes pelo pedido 6217.,Cobrança,Cobrança
+M0312,site,A cor do item do pedido 3840 é diferente da foto.,Produto,Entrega
+M0313,site,"Recebi boleto do pedido 1851, que já paguei.",Cobrança,Cobrança
+M0314,site,"Marcaram o pedido 4225 como entregue, mas nada chegou.",Entrega,Entrega
+M0315,site,O produto do pedido 9667 veio com peça faltando.,Produto,Produto
+M0316,site,O pedido 7138 chegou com 15 dias de atraso.,Entrega,Entrega
+M0317,site,O produto do pedido 8885 veio com peça faltando.,Produto,Produto
+M0318,site,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0319,site,A encomenda 9834 foi deixada no endereço errado.,Entrega,Entrega
+M0320,site,O estorno do pedido 6474 não apareceu depois de 9 dias.,Cobrança,Cobrança
+M0321,site,O liquidificador do pedido 8623 parou de funcionar em 9 dias.,Produto,Entrega
+M0322,site,"Recebi boleto do pedido 2276, que já paguei.",Cobrança,Cobrança
+M0323,site,O rastreio do pedido 9461 está parado há 16 dias.,Entrega,Entrega
+M0324,site,O liquidificador do pedido 7393 parou de funcionar em 15 dias.,Produto,Produto
+M0325,site,A cor do item do pedido 5246 é diferente da foto.,Produto,Produto
+M0326,site,Até hoje não recebi o pedido 2067.,Entrega,Entrega
+M0327,site,A panela do pedido 3781 descascou no primeiro uso.,Produto,Produto
+M0328,site,A qualidade do tecido do pedido 2767 é muito inferior.,Produto,Produto
+M0329,site,O rastreio do pedido 4776 está parado há 5 dias.,Entrega,Entrega
+M0330,site,Cancelei o pedido 7293 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0331,site,Fui cobrado duas vezes pelo pedido 2429.,Cobrança,Cobrança
+M0332,site,O rastreio do pedido 4035 está parado há 16 dias.,Entrega,Entrega
+M0333,site,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0334,site,Até hoje não recebi o pedido 5625.,Entrega,Entrega
+M0335,site,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0336,site,O valor debitado no pedido 4219 é maior que o anunciado.,Cobrança,Cobrança
+M0337,site,Até hoje não recebi o pedido 2745.,Entrega,Entrega
+M0338,site,O produto do pedido 3132 veio com peça faltando.,Produto,Produto
+M0339,site,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0340,site,A encomenda 2234 foi deixada no endereço errado.,Entrega,Entrega
+M0341,site,"Marcaram o pedido 5814 como entregue, mas nada chegou.",Entrega,Entrega
+M0342,site,A qualidade do tecido do pedido 7648 é muito inferior.,Produto,Produto
+M0343,site,A caixa do pedido 1857 chegou amassada e aberta.,Entrega,Entrega
+M0344,site,O valor debitado no pedido 8697 é maior que o anunciado.,Cobrança,Cobrança
+M0345,site,O tamanho do item do pedido 9194 não corresponde ao anunciado.,Produto,Produto
+M0346,site,"Marcaram o pedido 5601 como entregue, mas nada chegou.",Entrega,Entrega
+M0347,site,"Marcaram o pedido 6596 como entregue, mas nada chegou.",Entrega,Entrega
+M0348,site,O tamanho do item do pedido 6020 não corresponde ao anunciado.,Produto,Produto
+M0349,site,O cupom não foi descontado na cobrança do pedido 6802.,Cobrança,Cobrança
+M0350,site,Abri um chamado há 11 dias e ninguém respondeu.,Atendimento,Atendimento
+M0351,site,A encomenda 8034 foi deixada no endereço errado.,Entrega,Entrega
+M0352,site,Transferiram meu contato entre 7 setores sem resposta.,Atendimento,Atendimento
+M0353,site,"Marcaram o pedido 1306 como entregue, mas nada chegou.",Entrega,Entrega
+M0354,site,Abri um chamado há 17 dias e ninguém respondeu.,Atendimento,Atendimento
+M0355,site,O pedido 5316 chegou com 15 dias de atraso.,Entrega,Entrega
+M0356,site,A encomenda 4420 foi deixada no endereço errado.,Entrega,Entrega
+M0357,site,Até hoje não recebi o pedido 9154.,Entrega,Entrega
+M0358,site,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0359,site,A encomenda 8770 foi deixada no endereço errado.,Entrega,Entrega
+M0360,site,A caixa do pedido 8036 chegou amassada e aberta.,Entrega,Entrega
+M0361,site,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0362,site,"Marcaram o pedido 2381 como entregue, mas nada chegou.",Entrega,Entrega
+M0363,site,O rastreio do pedido 2492 está parado há 9 dias.,Entrega,Entrega
+M0364,site,Até hoje não recebi o pedido 7623.,Entrega,Entrega
+M0365,site,"Recebi boleto do pedido 9099, que já paguei.",Cobrança,Entrega
+M0366,site,"Marcaram o pedido 3957 como entregue, mas nada chegou.",Entrega,Entrega
+M0367,site,Cancelei o pedido 7768 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0368,site,O liquidificador do pedido 2393 parou de funcionar em 4 dias.,Produto,Produto
+M0369,site,A encomenda 3340 foi deixada no endereço errado.,Entrega,Entrega
+M0370,site,O pedido 4591 chegou com 6 dias de atraso.,Entrega,Entrega
+M0371,site,Abri um chamado há 18 dias e ninguém respondeu.,Atendimento,Cobrança
+M0372,site,O tamanho do item do pedido 6020 não corresponde ao anunciado.,Produto,Produto
+M0373,site,A qualidade do tecido do pedido 8264 é muito inferior.,Produto,Produto
+M0374,site,Abri um chamado há 8 dias e ninguém respondeu.,Atendimento,Atendimento
+M0375,site,O estorno do pedido 3113 não apareceu depois de 5 dias.,Cobrança,Atendimento
+M0376,site,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0377,site,O cupom não foi descontado na cobrança do pedido 4808.,Cobrança,Cobrança
+M0378,site,"Recebi boleto do pedido 6418, que já paguei.",Cobrança,Cobrança
+M0379,site,A encomenda 5792 foi deixada no endereço errado.,Entrega,Entrega
+M0380,site,O rastreio do pedido 6842 está parado há 14 dias.,Entrega,Entrega
+M0381,site,A caixa do pedido 6642 chegou amassada e aberta.,Entrega,Entrega
+M0382,site,O pedido 3675 chegou com 8 dias de atraso.,Entrega,Entrega
+M0383,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0384,site,O liquidificador do pedido 7289 parou de funcionar em 9 dias.,Produto,Produto
+M0385,site,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0386,site,O produto do pedido 6136 veio com peça faltando.,Produto,Produto
+M0387,site,A caixa do pedido 3937 chegou amassada e aberta.,Entrega,Entrega
+M0388,site,A qualidade do tecido do pedido 7945 é muito inferior.,Produto,Produto
+M0389,site,"Recebi boleto do pedido 9944, que já paguei.",Cobrança,Cobrança
+M0390,site,Abri um chamado há 13 dias e ninguém respondeu.,Atendimento,Atendimento
+M0391,site,O liquidificador do pedido 6511 parou de funcionar em 6 dias.,Produto,Produto
+M0392,site,O liquidificador do pedido 9362 parou de funcionar em 17 dias.,Produto,Produto
+M0393,site,"Recebi boleto do pedido 6265, que já paguei.",Cobrança,Cobrança
+M0394,site,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0395,site,O rastreio do pedido 4026 está parado há 15 dias.,Entrega,Atendimento
+M0396,site,A caixa do pedido 4908 chegou amassada e aberta.,Entrega,Entrega
+M0397,site,"Marcaram o pedido 2762 como entregue, mas nada chegou.",Entrega,Entrega
+M0398,site,O pedido 5393 chegou com 19 dias de atraso.,Entrega,Entrega
+M0399,site,O produto do pedido 5786 veio com peça faltando.,Produto,Produto
+M0400,site,"Marcaram o pedido 3359 como entregue, mas nada chegou.",Entrega,Entrega
+M0401,site,O tamanho do item do pedido 8214 não corresponde ao anunciado.,Produto,Produto
+M0402,site,A caixa do pedido 6999 chegou amassada e aberta.,Entrega,Entrega
+M0403,site,O cupom não foi descontado na cobrança do pedido 9971.,Cobrança,Cobrança
+M0404,site,A cor do item do pedido 3799 é diferente da foto.,Produto,Produto
+M0405,site,"Marcaram o pedido 1202 como entregue, mas nada chegou.",Entrega,Entrega
+M0406,site,O pedido 2536 chegou com 8 dias de atraso.,Entrega,Entrega
+M0407,site,O tamanho do item do pedido 3003 não corresponde ao anunciado.,Produto,Produto
+M0408,site,O tamanho do item do pedido 5621 não corresponde ao anunciado.,Produto,Produto
+M0409,site,A caixa do pedido 5435 chegou amassada e aberta.,Entrega,Entrega
+M0410,site,"Recebi boleto do pedido 2475, que já paguei.",Cobrança,Cobrança
+M0411,site,A caixa do pedido 3773 chegou amassada e aberta.,Entrega,Entrega
+M0412,site,O rastreio do pedido 4520 está parado há 8 dias.,Entrega,Entrega
+M0413,site,A qualidade do tecido do pedido 8094 é muito inferior.,Produto,Produto
+M0414,site,A qualidade do tecido do pedido 5662 é muito inferior.,Produto,Entrega
+M0415,site,O pedido 4863 chegou com 18 dias de atraso.,Entrega,Entrega
+M0416,site,A panela do pedido 8552 descascou no primeiro uso.,Produto,Produto
+M0417,site,Até hoje não recebi o pedido 7223.,Entrega,Produto
+M0418,site,O cupom não foi descontado na cobrança do pedido 3320.,Cobrança,Cobrança
+M0419,site,A encomenda 1962 foi deixada no endereço errado.,Entrega,Entrega
+M0420,site,A encomenda 9704 foi deixada no endereço errado.,Entrega,Entrega
+M0421,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0422,site,A encomenda 3715 foi deixada no endereço errado.,Entrega,Entrega
+M0423,site,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0424,site,Até hoje não recebi o pedido 7434.,Entrega,Entrega
+M0425,site,O rastreio do pedido 2936 está parado há 3 dias.,Entrega,Entrega
+M0426,site,"Recebi boleto do pedido 2718, que já paguei.",Cobrança,Cobrança
+M0427,site,A encomenda 3568 foi deixada no endereço errado.,Entrega,Entrega
+M0428,site,O produto do pedido 6983 veio com peça faltando.,Produto,Produto
+M0429,site,Fui cobrado duas vezes pelo pedido 5478.,Cobrança,Cobrança
+M0430,site,O valor debitado no pedido 6544 é maior que o anunciado.,Cobrança,Cobrança
+M0431,site,A cor do item do pedido 5091 é diferente da foto.,Produto,Produto
+M0432,site,O valor debitado no pedido 9996 é maior que o anunciado.,Cobrança,Cobrança
+M0433,site,O pedido 2493 chegou com 6 dias de atraso.,Entrega,Entrega
+M0434,site,A caixa do pedido 5691 chegou amassada e aberta.,Entrega,Entrega
+M0435,site,O valor debitado no pedido 2893 é maior que o anunciado.,Cobrança,Cobrança
+M0436,site,Cancelei o pedido 7312 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0437,site,O produto do pedido 5330 veio com peça faltando.,Produto,Produto
+M0438,site,A caixa do pedido 7910 chegou amassada e aberta.,Entrega,Entrega
+M0439,site,A cor do item do pedido 2096 é diferente da foto.,Produto,Produto
+M0440,site,O rastreio do pedido 7158 está parado há 14 dias.,Entrega,Entrega
+M0441,site,A caixa do pedido 4740 chegou amassada e aberta.,Entrega,Entrega
+M0442,site,"Marcaram o pedido 9019 como entregue, mas nada chegou.",Entrega,Entrega
+M0443,site,A caixa do pedido 1322 chegou amassada e aberta.,Entrega,Entrega
+M0444,site,O produto do pedido 9089 veio com peça faltando.,Produto,Produto
+M0445,site,O liquidificador do pedido 2800 parou de funcionar em 14 dias.,Produto,Produto
+M0446,site,Cancelei o pedido 7544 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0447,site,O valor debitado no pedido 5953 é maior que o anunciado.,Cobrança,Cobrança
+M0448,site,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0449,site,A encomenda 6582 foi deixada no endereço errado.,Entrega,Entrega
+M0450,site,A caixa do pedido 8007 chegou amassada e aberta.,Entrega,Entrega
+M0451,site,A cor do item do pedido 1537 é diferente da foto.,Produto,Produto
+M0452,site,O rastreio do pedido 2508 está parado há 12 dias.,Entrega,Entrega
+M0453,site,Transferiram meu contato entre 12 setores sem resposta.,Atendimento,Atendimento
+M0454,site,O tamanho do item do pedido 9276 não corresponde ao anunciado.,Produto,Produto
+M0455,site,O rastreio do pedido 5110 está parado há 17 dias.,Entrega,Entrega
+M0456,site,"Recebi boleto do pedido 2676, que já paguei.",Cobrança,Cobrança
+M0457,site,A panela do pedido 8389 descascou no primeiro uso.,Produto,Produto
+M0458,site,O pedido 1784 chegou com 11 dias de atraso.,Entrega,Entrega
+M0459,site,Fui cobrado duas vezes pelo pedido 1980.,Cobrança,Cobrança
+M0460,site,O cupom não foi descontado na cobrança do pedido 8627.,Cobrança,Cobrança
+M0461,site,Transferiram meu contato entre 11 setores sem resposta.,Atendimento,Cobrança
+M0462,site,A panela do pedido 2027 descascou no primeiro uso.,Produto,Produto
+M0463,site,Até hoje não recebi o pedido 1562.,Entrega,Entrega
+M0464,site,A encomenda 2931 foi deixada no endereço errado.,Entrega,Entrega
+M0465,site,A caixa do pedido 2747 chegou amassada e aberta.,Entrega,Entrega
+M0466,site,O pedido 4139 chegou com 7 dias de atraso.,Entrega,Entrega
+M0467,site,O estorno do pedido 8706 não apareceu depois de 19 dias.,Cobrança,Atendimento
+M0468,site,Cancelei o pedido 1590 e a parcela continua sendo cobrada.,Cobrança,Entrega
+M0469,site,Abri um chamado há 13 dias e ninguém respondeu.,Atendimento,Atendimento
+M0470,site,A caixa do pedido 6296 chegou amassada e aberta.,Entrega,Entrega
+M0471,site,"Marcaram o pedido 7130 como entregue, mas nada chegou.",Entrega,Entrega
+M0472,site,Até hoje não recebi o pedido 3646.,Entrega,Entrega
+M0473,site,O valor debitado no pedido 7916 é maior que o anunciado.,Cobrança,Cobrança
+M0474,site,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0475,site,A encomenda 9794 foi deixada no endereço errado.,Entrega,Entrega
+M0476,site,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0477,site,O pedido 9051 chegou com 9 dias de atraso.,Entrega,Entrega
+M0478,site,Fui cobrado duas vezes pelo pedido 8469.,Cobrança,Cobrança
+M0479,site,O pedido 3131 chegou com 14 dias de atraso.,Entrega,Entrega
+M0480,site,O valor debitado no pedido 7893 é maior que o anunciado.,Cobrança,Cobrança
+M0481,site,A qualidade do tecido do pedido 1019 é muito inferior.,Produto,Produto
+M0482,site,A caixa do pedido 5579 chegou amassada e aberta.,Entrega,Entrega
+M0483,site,Cancelei o pedido 7127 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0484,site,"Recebi boleto do pedido 7939, que já paguei.",Cobrança,Cobrança
+M0485,site,O tamanho do item do pedido 7661 não corresponde ao anunciado.,Produto,Produto
+M0486,site,A caixa do pedido 2179 chegou amassada e aberta.,Entrega,Entrega
+M0487,site,Até hoje não recebi o pedido 7797.,Entrega,Entrega
+M0488,site,Até hoje não recebi o pedido 6014.,Entrega,Entrega
+M0489,site,A qualidade do tecido do pedido 7369 é muito inferior.,Produto,Produto
+M0490,site,A encomenda 5256 foi deixada no endereço errado.,Entrega,Entrega
+M0491,site,"Marcaram o pedido 7212 como entregue, mas nada chegou.",Entrega,Entrega
+M0492,site,Até hoje não recebi o pedido 4957.,Entrega,Entrega
+M0493,site,Abri um chamado há 12 dias e ninguém respondeu.,Atendimento,Atendimento
+M0494,site,O valor debitado no pedido 3301 é maior que o anunciado.,Cobrança,Atendimento
+M0495,site,"Recebi boleto do pedido 7328, que já paguei.",Cobrança,Cobrança
+M0496,site,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0497,site,Transferiram meu contato entre 6 setores sem resposta.,Atendimento,Atendimento
+M0498,site,O tamanho do item do pedido 1232 não corresponde ao anunciado.,Produto,Produto
+M0499,site,O pedido 7639 chegou com 18 dias de atraso.,Entrega,Entrega
+M0500,site,Cancelei o pedido 1915 e a parcela continua sendo cobrada.,Cobrança,Atendimento
+M0501,e-mail,Transferiram meu contato entre 9 setores sem resposta.,Atendimento,Atendimento
+M0502,e-mail,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0503,e-mail,Cancelei o pedido 7444 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0504,e-mail,A cor do item do pedido 8631 é diferente da foto.,Produto,Produto
+M0505,e-mail,A qualidade do tecido do pedido 3830 é muito inferior.,Produto,Produto
+M0506,e-mail,O cupom não foi descontado na cobrança do pedido 4699.,Cobrança,Entrega
+M0507,e-mail,"Recebi boleto do pedido 2864, que já paguei.",Cobrança,Cobrança
+M0508,e-mail,A qualidade do tecido do pedido 2846 é muito inferior.,Produto,Produto
+M0509,e-mail,A encomenda 5526 foi deixada no endereço errado.,Entrega,Entrega
+M0510,e-mail,O rastreio do pedido 6693 está parado há 3 dias.,Entrega,Entrega
+M0511,e-mail,Até hoje não recebi o pedido 3814.,Entrega,Entrega
+M0512,e-mail,A caixa do pedido 9119 chegou amassada e aberta.,Entrega,Entrega
+M0513,e-mail,A caixa do pedido 9952 chegou amassada e aberta.,Entrega,Entrega
+M0514,e-mail,Cancelei o pedido 1794 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0515,e-mail,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0516,e-mail,O estorno do pedido 1629 não apareceu depois de 20 dias.,Cobrança,Cobrança
+M0517,e-mail,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0518,e-mail,Cancelei o pedido 2110 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0519,e-mail,A encomenda 2649 foi deixada no endereço errado.,Entrega,Entrega
+M0520,e-mail,A panela do pedido 7274 descascou no primeiro uso.,Produto,Entrega
+M0521,e-mail,A qualidade do tecido do pedido 5198 é muito inferior.,Produto,Produto
+M0522,e-mail,O produto do pedido 4028 veio com peça faltando.,Produto,Produto
+M0523,e-mail,O liquidificador do pedido 1662 parou de funcionar em 17 dias.,Produto,Produto
+M0524,e-mail,A qualidade do tecido do pedido 4643 é muito inferior.,Produto,Produto
+M0525,e-mail,"Recebi boleto do pedido 9781, que já paguei.",Cobrança,Cobrança
+M0526,e-mail,A cor do item do pedido 4054 é diferente da foto.,Produto,Produto
+M0527,e-mail,O cupom não foi descontado na cobrança do pedido 7317.,Cobrança,Cobrança
+M0528,e-mail,A encomenda 3124 foi deixada no endereço errado.,Entrega,Entrega
+M0529,e-mail,O rastreio do pedido 3029 está parado há 13 dias.,Entrega,Entrega
+M0530,e-mail,Transferiram meu contato entre 20 setores sem resposta.,Atendimento,Atendimento
+M0531,e-mail,O rastreio do pedido 4453 está parado há 15 dias.,Entrega,Entrega
+M0532,e-mail,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0533,e-mail,"Recebi boleto do pedido 4053, que já paguei.",Cobrança,Cobrança
+M0534,e-mail,"Recebi boleto do pedido 8591, que já paguei.",Cobrança,Cobrança
+M0535,e-mail,O tamanho do item do pedido 6491 não corresponde ao anunciado.,Produto,Produto
+M0536,e-mail,O valor debitado no pedido 3271 é maior que o anunciado.,Cobrança,Cobrança
+M0537,e-mail,O estorno do pedido 4588 não apareceu depois de 6 dias.,Cobrança,Cobrança
+M0538,e-mail,O rastreio do pedido 7030 está parado há 10 dias.,Entrega,Entrega
+M0539,e-mail,O valor debitado no pedido 5556 é maior que o anunciado.,Cobrança,Cobrança
+M0540,e-mail,Cancelei o pedido 1867 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0541,e-mail,O liquidificador do pedido 5813 parou de funcionar em 16 dias.,Produto,Produto
+M0542,e-mail,A caixa do pedido 7418 chegou amassada e aberta.,Entrega,Entrega
+M0543,e-mail,Fui cobrado duas vezes pelo pedido 9892.,Cobrança,Atendimento
+M0544,e-mail,O rastreio do pedido 9051 está parado há 18 dias.,Entrega,Entrega
+M0545,e-mail,"Marcaram o pedido 5960 como entregue, mas nada chegou.",Entrega,Entrega
+M0546,e-mail,A encomenda 6525 foi deixada no endereço errado.,Entrega,Entrega
+M0547,e-mail,A panela do pedido 7491 descascou no primeiro uso.,Produto,Produto
+M0548,e-mail,O valor debitado no pedido 5568 é maior que o anunciado.,Cobrança,Cobrança
+M0549,e-mail,O rastreio do pedido 5262 está parado há 11 dias.,Entrega,Entrega
+M0550,e-mail,A qualidade do tecido do pedido 3891 é muito inferior.,Produto,Produto
+M0551,e-mail,Cancelei o pedido 2142 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0552,e-mail,Fui cobrado duas vezes pelo pedido 5322.,Cobrança,Cobrança
+M0553,e-mail,O rastreio do pedido 6549 está parado há 7 dias.,Entrega,Entrega
+M0554,e-mail,Fui cobrado duas vezes pelo pedido 5405.,Cobrança,Cobrança
+M0555,e-mail,"Recebi boleto do pedido 6564, que já paguei.",Cobrança,Cobrança
+M0556,e-mail,"Recebi boleto do pedido 9613, que já paguei.",Cobrança,Atendimento
+M0557,e-mail,Até hoje não recebi o pedido 2598.,Entrega,Entrega
+M0558,e-mail,Cancelei o pedido 1528 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0559,e-mail,A qualidade do tecido do pedido 1823 é muito inferior.,Produto,Produto
+M0560,e-mail,"Recebi boleto do pedido 8761, que já paguei.",Cobrança,Cobrança
+M0561,e-mail,O cupom não foi descontado na cobrança do pedido 2170.,Cobrança,Cobrança
+M0562,e-mail,Transferiram meu contato entre 15 setores sem resposta.,Atendimento,Cobrança
+M0563,e-mail,O cupom não foi descontado na cobrança do pedido 2008.,Cobrança,Cobrança
+M0564,e-mail,Abri um chamado há 20 dias e ninguém respondeu.,Atendimento,Atendimento
+M0565,e-mail,"Recebi boleto do pedido 4738, que já paguei.",Cobrança,Cobrança
+M0566,e-mail,O rastreio do pedido 5839 está parado há 8 dias.,Entrega,Produto
+M0567,e-mail,"Marcaram o pedido 8206 como entregue, mas nada chegou.",Entrega,Entrega
+M0568,e-mail,Fui cobrado duas vezes pelo pedido 8711.,Cobrança,Cobrança
+M0569,e-mail,A panela do pedido 8266 descascou no primeiro uso.,Produto,Produto
+M0570,e-mail,O liquidificador do pedido 3903 parou de funcionar em 20 dias.,Produto,Produto
+M0571,e-mail,A encomenda 7495 foi deixada no endereço errado.,Entrega,Entrega
+M0572,e-mail,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0573,e-mail,A encomenda 3285 foi deixada no endereço errado.,Entrega,Entrega
+M0574,e-mail,"Recebi boleto do pedido 2144, que já paguei.",Cobrança,Cobrança
+M0575,e-mail,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0576,e-mail,A caixa do pedido 2634 chegou amassada e aberta.,Entrega,Entrega
+M0577,e-mail,"Recebi boleto do pedido 9924, que já paguei.",Cobrança,Cobrança
+M0578,e-mail,"Marcaram o pedido 3048 como entregue, mas nada chegou.",Entrega,Entrega
+M0579,e-mail,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0580,e-mail,A caixa do pedido 9633 chegou amassada e aberta.,Entrega,Entrega
+M0581,e-mail,Fui cobrado duas vezes pelo pedido 1925.,Cobrança,Cobrança
+M0582,e-mail,O valor debitado no pedido 6328 é maior que o anunciado.,Cobrança,Cobrança
+M0583,e-mail,"Recebi boleto do pedido 6753, que já paguei.",Cobrança,Cobrança
+M0584,e-mail,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0585,e-mail,A qualidade do tecido do pedido 4158 é muito inferior.,Produto,Produto
+M0586,e-mail,A qualidade do tecido do pedido 9635 é muito inferior.,Produto,Produto
+M0587,e-mail,A encomenda 9318 foi deixada no endereço errado.,Entrega,Entrega
+M0588,e-mail,Fui cobrado duas vezes pelo pedido 3221.,Cobrança,Cobrança
+M0589,e-mail,Até hoje não recebi o pedido 2019.,Entrega,Entrega
+M0590,e-mail,O pedido 9854 chegou com 9 dias de atraso.,Entrega,Entrega
+M0591,e-mail,A encomenda 2456 foi deixada no endereço errado.,Entrega,Entrega
+M0592,e-mail,Transferiram meu contato entre 14 setores sem resposta.,Atendimento,Atendimento
+M0593,e-mail,A cor do item do pedido 1184 é diferente da foto.,Produto,Produto
+M0594,e-mail,O estorno do pedido 6038 não apareceu depois de 20 dias.,Cobrança,Cobrança
+M0595,e-mail,A qualidade do tecido do pedido 3965 é muito inferior.,Produto,Produto
+M0596,e-mail,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0597,e-mail,A caixa do pedido 4677 chegou amassada e aberta.,Entrega,Entrega
+M0598,e-mail,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0599,e-mail,"Recebi boleto do pedido 9353, que já paguei.",Cobrança,Cobrança
+M0600,e-mail,A encomenda 8683 foi deixada no endereço errado.,Entrega,Entrega
+M0601,e-mail,O liquidificador do pedido 8926 parou de funcionar em 3 dias.,Produto,Produto
+M0602,e-mail,A encomenda 7084 foi deixada no endereço errado.,Entrega,Entrega
+M0603,e-mail,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0604,e-mail,O valor debitado no pedido 4236 é maior que o anunciado.,Cobrança,Cobrança
+M0605,e-mail,Cancelei o pedido 8844 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0606,e-mail,"Recebi boleto do pedido 9935, que já paguei.",Cobrança,Cobrança
+M0607,e-mail,Cancelei o pedido 4836 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0608,e-mail,"Recebi boleto do pedido 8718, que já paguei.",Cobrança,Cobrança
+M0609,e-mail,A caixa do pedido 8144 chegou amassada e aberta.,Entrega,Entrega
+M0610,e-mail,"Marcaram o pedido 7422 como entregue, mas nada chegou.",Entrega,Entrega
+M0611,e-mail,O cupom não foi descontado na cobrança do pedido 9238.,Cobrança,Cobrança
+M0612,e-mail,A qualidade do tecido do pedido 3206 é muito inferior.,Produto,Entrega
+M0613,e-mail,O tamanho do item do pedido 6530 não corresponde ao anunciado.,Produto,Produto
+M0614,e-mail,O valor debitado no pedido 9177 é maior que o anunciado.,Cobrança,Cobrança
+M0615,e-mail,O produto do pedido 1149 veio com peça faltando.,Produto,Produto
+M0616,e-mail,O rastreio do pedido 4233 está parado há 3 dias.,Entrega,Entrega
+M0617,e-mail,O cupom não foi descontado na cobrança do pedido 8597.,Cobrança,Cobrança
+M0618,e-mail,Cancelei o pedido 3916 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0619,e-mail,Até hoje não recebi o pedido 2301.,Entrega,Entrega
+M0620,e-mail,A caixa do pedido 9793 chegou amassada e aberta.,Entrega,Entrega
+M0621,e-mail,O cupom não foi descontado na cobrança do pedido 7569.,Cobrança,Cobrança
+M0622,e-mail,O cupom não foi descontado na cobrança do pedido 3488.,Cobrança,Cobrança
+M0623,e-mail,Transferiram meu contato entre 7 setores sem resposta.,Atendimento,Cobrança
+M0624,e-mail,Fui cobrado duas vezes pelo pedido 3070.,Cobrança,Cobrança
+M0625,e-mail,O rastreio do pedido 7041 está parado há 9 dias.,Entrega,Entrega
+M0626,e-mail,O cupom não foi descontado na cobrança do pedido 5838.,Cobrança,Cobrança
+M0627,e-mail,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0628,e-mail,Até hoje não recebi o pedido 5017.,Entrega,Entrega
+M0629,e-mail,Abri um chamado há 17 dias e ninguém respondeu.,Atendimento,Cobrança
+M0630,e-mail,A panela do pedido 6093 descascou no primeiro uso.,Produto,Produto
+M0631,e-mail,O liquidificador do pedido 1641 parou de funcionar em 9 dias.,Produto,Produto
+M0632,e-mail,O estorno do pedido 4477 não apareceu depois de 15 dias.,Cobrança,Cobrança
+M0633,e-mail,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0634,e-mail,O liquidificador do pedido 3673 parou de funcionar em 19 dias.,Produto,Produto
+M0635,e-mail,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0636,e-mail,A panela do pedido 4663 descascou no primeiro uso.,Produto,Produto
+M0637,e-mail,Até hoje não recebi o pedido 3352.,Entrega,Entrega
+M0638,e-mail,Fui cobrado duas vezes pelo pedido 6085.,Cobrança,Cobrança
+M0639,e-mail,Até hoje não recebi o pedido 7107.,Entrega,Entrega
+M0640,e-mail,O tamanho do item do pedido 5813 não corresponde ao anunciado.,Produto,Entrega
+M0641,e-mail,"Marcaram o pedido 3802 como entregue, mas nada chegou.",Entrega,Entrega
+M0642,e-mail,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Atendimento
+M0643,e-mail,"Marcaram o pedido 2355 como entregue, mas nada chegou.",Entrega,Entrega
+M0644,e-mail,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0645,e-mail,A encomenda 2453 foi deixada no endereço errado.,Entrega,Entrega
+M0646,e-mail,"Marcaram o pedido 8774 como entregue, mas nada chegou.",Entrega,Entrega
+M0647,e-mail,"Recebi boleto do pedido 1977, que já paguei.",Cobrança,Cobrança
+M0648,e-mail,O produto do pedido 2442 veio com peça faltando.,Produto,Produto
+M0649,e-mail,O valor debitado no pedido 6263 é maior que o anunciado.,Cobrança,Cobrança
+M0650,e-mail,"Marcaram o pedido 7302 como entregue, mas nada chegou.",Entrega,Entrega
+M0651,e-mail,O valor debitado no pedido 7344 é maior que o anunciado.,Cobrança,Cobrança
+M0652,e-mail,"Marcaram o pedido 5235 como entregue, mas nada chegou.",Entrega,Entrega
+M0653,e-mail,A caixa do pedido 4418 chegou amassada e aberta.,Entrega,Entrega
+M0654,e-mail,A encomenda 1468 foi deixada no endereço errado.,Entrega,Entrega
+M0655,e-mail,O rastreio do pedido 9054 está parado há 10 dias.,Entrega,Entrega
+M0656,e-mail,A cor do item do pedido 7713 é diferente da foto.,Produto,Produto
+M0657,e-mail,A cor do item do pedido 6434 é diferente da foto.,Produto,Produto
+M0658,e-mail,Abri um chamado há 8 dias e ninguém respondeu.,Atendimento,Atendimento
+M0659,e-mail,A cor do item do pedido 6745 é diferente da foto.,Produto,Produto
+M0660,e-mail,A panela do pedido 6113 descascou no primeiro uso.,Produto,Produto
+M0661,e-mail,O cupom não foi descontado na cobrança do pedido 6837.,Cobrança,Cobrança
+M0662,e-mail,O tamanho do item do pedido 8260 não corresponde ao anunciado.,Produto,Produto
+M0663,e-mail,O cupom não foi descontado na cobrança do pedido 2603.,Cobrança,Cobrança
+M0664,e-mail,Transferiram meu contato entre 5 setores sem resposta.,Atendimento,Atendimento
+M0665,e-mail,"Recebi boleto do pedido 5651, que já paguei.",Cobrança,Cobrança
+M0666,e-mail,O tamanho do item do pedido 7371 não corresponde ao anunciado.,Produto,Produto
+M0667,e-mail,A caixa do pedido 8395 chegou amassada e aberta.,Entrega,Entrega
+M0668,e-mail,O tamanho do item do pedido 2739 não corresponde ao anunciado.,Produto,Produto
+M0669,e-mail,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0670,e-mail,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0671,e-mail,O valor debitado no pedido 4225 é maior que o anunciado.,Cobrança,Cobrança
+M0672,e-mail,O rastreio do pedido 2156 está parado há 17 dias.,Entrega,Entrega
+M0673,e-mail,O valor debitado no pedido 4491 é maior que o anunciado.,Cobrança,Cobrança
+M0674,e-mail,Fui cobrado duas vezes pelo pedido 4928.,Cobrança,Cobrança
+M0675,e-mail,O tamanho do item do pedido 6031 não corresponde ao anunciado.,Produto,Produto
+M0676,e-mail,Fui cobrado duas vezes pelo pedido 3675.,Cobrança,Cobrança
+M0677,e-mail,A panela do pedido 3400 descascou no primeiro uso.,Produto,Produto
+M0678,e-mail,O estorno do pedido 1586 não apareceu depois de 4 dias.,Cobrança,Cobrança
+M0679,e-mail,O produto do pedido 3449 veio com peça faltando.,Produto,Produto
+M0680,e-mail,Até hoje não recebi o pedido 2816.,Entrega,Entrega
+M0681,e-mail,Cancelei o pedido 6629 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0682,e-mail,O tamanho do item do pedido 1180 não corresponde ao anunciado.,Produto,Produto
+M0683,e-mail,Cancelei o pedido 1905 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0684,e-mail,O tamanho do item do pedido 4646 não corresponde ao anunciado.,Produto,Produto
+M0685,e-mail,Abri um chamado há 10 dias e ninguém respondeu.,Atendimento,Atendimento
+M0686,e-mail,A qualidade do tecido do pedido 2795 é muito inferior.,Produto,Produto
+M0687,e-mail,O tamanho do item do pedido 5232 não corresponde ao anunciado.,Produto,Produto
+M0688,e-mail,Até hoje não recebi o pedido 1713.,Entrega,Entrega
+M0689,e-mail,A qualidade do tecido do pedido 5975 é muito inferior.,Produto,Produto
+M0690,e-mail,Fui cobrado duas vezes pelo pedido 6941.,Cobrança,Cobrança
+M0691,e-mail,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0692,e-mail,O valor debitado no pedido 4185 é maior que o anunciado.,Cobrança,Cobrança
+M0693,e-mail,A qualidade do tecido do pedido 7789 é muito inferior.,Produto,Produto
+M0694,e-mail,O produto do pedido 5729 veio com peça faltando.,Produto,Produto
+M0695,e-mail,O valor debitado no pedido 1648 é maior que o anunciado.,Cobrança,Cobrança
+M0696,e-mail,Abri um chamado há 17 dias e ninguém respondeu.,Atendimento,Atendimento
+M0697,e-mail,O pedido 6439 chegou com 13 dias de atraso.,Entrega,Entrega
+M0698,e-mail,O estorno do pedido 4393 não apareceu depois de 18 dias.,Cobrança,Cobrança
+M0699,e-mail,A encomenda 3381 foi deixada no endereço errado.,Entrega,Entrega
+M0700,e-mail,O cupom não foi descontado na cobrança do pedido 3699.,Cobrança,Cobrança
+M0701,e-mail,Até hoje não recebi o pedido 6853.,Entrega,Entrega
+M0702,e-mail,A encomenda 7082 foi deixada no endereço errado.,Entrega,Produto
+M0703,e-mail,"Marcaram o pedido 8454 como entregue, mas nada chegou.",Entrega,Entrega
+M0704,e-mail,A panela do pedido 2853 descascou no primeiro uso.,Produto,Produto
+M0705,e-mail,A caixa do pedido 2334 chegou amassada e aberta.,Entrega,Entrega
+M0706,e-mail,"Marcaram o pedido 6299 como entregue, mas nada chegou.",Entrega,Entrega
+M0707,e-mail,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0708,e-mail,O produto do pedido 6180 veio com peça faltando.,Produto,Produto
+M0709,e-mail,"Marcaram o pedido 2227 como entregue, mas nada chegou.",Entrega,Entrega
+M0710,e-mail,O valor debitado no pedido 7659 é maior que o anunciado.,Cobrança,Cobrança
+M0711,e-mail,A cor do item do pedido 1853 é diferente da foto.,Produto,Produto
+M0712,e-mail,Até hoje não recebi o pedido 9183.,Entrega,Entrega
+M0713,e-mail,O liquidificador do pedido 8763 parou de funcionar em 16 dias.,Produto,Produto
+M0714,e-mail,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0715,e-mail,O estorno do pedido 8719 não apareceu depois de 12 dias.,Cobrança,Cobrança
+M0716,e-mail,O pedido 2337 chegou com 3 dias de atraso.,Entrega,Produto
+M0717,e-mail,Até hoje não recebi o pedido 8016.,Entrega,Entrega
+M0718,e-mail,A cor do item do pedido 3807 é diferente da foto.,Produto,Produto
+M0719,e-mail,O valor debitado no pedido 8815 é maior que o anunciado.,Cobrança,Cobrança
+M0720,e-mail,A caixa do pedido 3197 chegou amassada e aberta.,Entrega,Entrega
+M0721,e-mail,A caixa do pedido 7300 chegou amassada e aberta.,Entrega,Entrega
+M0722,e-mail,O estorno do pedido 6976 não apareceu depois de 10 dias.,Cobrança,Cobrança
+M0723,e-mail,"Recebi boleto do pedido 4946, que já paguei.",Cobrança,Cobrança
+M0724,e-mail,O cupom não foi descontado na cobrança do pedido 4441.,Cobrança,Cobrança
+M0725,e-mail,Até hoje não recebi o pedido 7177.,Entrega,Entrega
+M0726,e-mail,Fui cobrado duas vezes pelo pedido 3656.,Cobrança,Cobrança
+M0727,e-mail,Fui cobrado duas vezes pelo pedido 7757.,Cobrança,Cobrança
+M0728,e-mail,O produto do pedido 8844 veio com peça faltando.,Produto,Produto
+M0729,e-mail,Fui cobrado duas vezes pelo pedido 5861.,Cobrança,Atendimento
+M0730,e-mail,O cupom não foi descontado na cobrança do pedido 5107.,Cobrança,Cobrança
+M0731,e-mail,O cupom não foi descontado na cobrança do pedido 5998.,Cobrança,Cobrança
+M0732,e-mail,A cor do item do pedido 4796 é diferente da foto.,Produto,Produto
+M0733,e-mail,Fui cobrado duas vezes pelo pedido 2907.,Cobrança,Cobrança
+M0734,e-mail,"Recebi boleto do pedido 3320, que já paguei.",Cobrança,Cobrança
+M0735,e-mail,A cor do item do pedido 2998 é diferente da foto.,Produto,Produto
+M0736,e-mail,Fui cobrado duas vezes pelo pedido 1569.,Cobrança,Entrega
+M0737,e-mail,A caixa do pedido 7044 chegou amassada e aberta.,Entrega,Entrega
+M0738,e-mail,A caixa do pedido 5171 chegou amassada e aberta.,Entrega,Entrega
+M0739,e-mail,O rastreio do pedido 2302 está parado há 12 dias.,Entrega,Entrega
+M0740,e-mail,Cancelei o pedido 9693 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0741,e-mail,O pedido 7480 chegou com 17 dias de atraso.,Entrega,Entrega
+M0742,e-mail,O produto do pedido 8898 veio com peça faltando.,Produto,Produto
+M0743,e-mail,O estorno do pedido 6567 não apareceu depois de 17 dias.,Cobrança,Cobrança
+M0744,e-mail,O rastreio do pedido 9002 está parado há 9 dias.,Entrega,Entrega
+M0745,e-mail,Cancelei o pedido 8921 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0746,e-mail,"Recebi boleto do pedido 7311, que já paguei.",Cobrança,Cobrança
+M0747,e-mail,O liquidificador do pedido 7858 parou de funcionar em 8 dias.,Produto,Produto
+M0748,e-mail,O liquidificador do pedido 8487 parou de funcionar em 4 dias.,Produto,Produto
+M0749,e-mail,O tamanho do item do pedido 6284 não corresponde ao anunciado.,Produto,Produto
+M0750,e-mail,"Marcaram o pedido 8231 como entregue, mas nada chegou.",Entrega,Atendimento
+M0751,e-mail,Até hoje não recebi o pedido 3487.,Entrega,Entrega
+M0752,e-mail,O estorno do pedido 9212 não apareceu depois de 6 dias.,Cobrança,Entrega
+M0753,e-mail,O liquidificador do pedido 8871 parou de funcionar em 18 dias.,Produto,Produto
+M0754,e-mail,O valor debitado no pedido 6648 é maior que o anunciado.,Cobrança,Cobrança
+M0755,e-mail,Fui cobrado duas vezes pelo pedido 1506.,Cobrança,Cobrança
+M0756,e-mail,O estorno do pedido 4355 não apareceu depois de 8 dias.,Cobrança,Cobrança
+M0757,e-mail,O estorno do pedido 9308 não apareceu depois de 9 dias.,Cobrança,Cobrança
+M0758,e-mail,Cancelei o pedido 1859 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0759,e-mail,O cupom não foi descontado na cobrança do pedido 3670.,Cobrança,Cobrança
+M0760,e-mail,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0761,e-mail,A qualidade do tecido do pedido 5731 é muito inferior.,Produto,Entrega
+M0762,e-mail,O valor debitado no pedido 5944 é maior que o anunciado.,Cobrança,Cobrança
+M0763,e-mail,O liquidificador do pedido 7876 parou de funcionar em 3 dias.,Produto,Produto
+M0764,e-mail,A panela do pedido 2624 descascou no primeiro uso.,Produto,Produto
+M0765,e-mail,Até hoje não recebi o pedido 4693.,Entrega,Entrega
+M0766,e-mail,O produto do pedido 5207 veio com peça faltando.,Produto,Produto
+M0767,e-mail,Abri um chamado há 5 dias e ninguém respondeu.,Atendimento,Atendimento
+M0768,e-mail,A cor do item do pedido 4729 é diferente da foto.,Produto,Produto
+M0769,e-mail,O cupom não foi descontado na cobrança do pedido 5889.,Cobrança,Atendimento
+M0770,e-mail,A panela do pedido 8337 descascou no primeiro uso.,Produto,Produto
+M0771,e-mail,O pedido 3785 chegou com 12 dias de atraso.,Entrega,Entrega
+M0772,e-mail,"Recebi boleto do pedido 6162, que já paguei.",Cobrança,Cobrança
+M0773,e-mail,Cancelei o pedido 5513 e a parcela continua sendo cobrada.,Cobrança,Cobrança
+M0774,e-mail,O valor debitado no pedido 9047 é maior que o anunciado.,Cobrança,Cobrança
+M0775,e-mail,O valor debitado no pedido 8948 é maior que o anunciado.,Cobrança,Cobrança
+M0776,e-mail,Recebi respostas automáticas que não têm relação com a pergunta.,Atendimento,Cobrança
+M0777,e-mail,Fui cobrado duas vezes pelo pedido 7629.,Cobrança,Cobrança
+M0778,e-mail,A qualidade do tecido do pedido 6597 é muito inferior.,Produto,Produto
+M0779,e-mail,O estorno do pedido 2165 não apareceu depois de 18 dias.,Cobrança,Cobrança
+M0780,e-mail,O atendente encerrou a conversa sem ouvir a pergunta.,Atendimento,Atendimento
+M0781,e-mail,O estorno do pedido 8414 não apareceu depois de 18 dias.,Cobrança,Cobrança
+M0782,e-mail,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0783,e-mail,Fui tratado com grosseria ao pedir uma informação.,Atendimento,Atendimento
+M0784,e-mail,A encomenda 6005 foi deixada no endereço errado.,Entrega,Entrega
+M0785,e-mail,O estorno do pedido 9798 não apareceu depois de 9 dias.,Cobrança,Cobrança
+M0786,e-mail,O telefone de suporte chama e ninguém atende.,Atendimento,Atendimento
+M0787,e-mail,"Recebi boleto do pedido 3671, que já paguei.",Cobrança,Cobrança
+M0788,e-mail,O pedido 7223 chegou com 12 dias de atraso.,Entrega,Entrega
+M0789,e-mail,A qualidade do tecido do pedido 2654 é muito inferior.,Produto,Produto
+M0790,e-mail,A cor do item do pedido 9341 é diferente da foto.,Produto,Produto
+M0791,e-mail,O cupom não foi descontado na cobrança do pedido 2233.,Cobrança,Cobrança
+M0792,e-mail,Transferiram meu contato entre 14 setores sem resposta.,Atendimento,Atendimento
+M0793,e-mail,Fui cobrado duas vezes pelo pedido 8129.,Cobrança,Cobrança
+M0794,e-mail,O tamanho do item do pedido 1333 não corresponde ao anunciado.,Produto,Produto
+M0795,e-mail,Até hoje não recebi o pedido 7524.,Entrega,Entrega
+M0796,e-mail,"Recebi boleto do pedido 1643, que já paguei.",Cobrança,Cobrança
+M0797,e-mail,Cancelei o pedido 7676 e a parcela continua sendo cobrada.,Cobrança,Atendimento
+M0798,e-mail,"Recebi boleto do pedido 5110, que já paguei.",Cobrança,Cobrança
+M0799,e-mail,O valor debitado no pedido 6430 é maior que o anunciado.,Cobrança,Atendimento
+M0800,e-mail,"Marcaram o pedido 1636 como entregue, mas nada chegou.",Entrega,Entrega
+M0801,WhatsApp,continuam descontando a parcela do 3708,Cobrança,Cobrança
+M0802,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M0803,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M0804,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Atendimento
+M0805,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M0806,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M0807,WhatsApp,"19 dias esperando, parabens pela rapidez",Entrega,Produto
+M0808,WhatsApp,continuam descontando a parcela do 7132,Cobrança,Atendimento
+M0809,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M0810,WhatsApp,"que atendimento maravilhoso, so o robo fala",Atendimento,Atendimento
+M0811,WhatsApp,continuam descontando a parcela do 3072,Cobrança,Atendimento
+M0812,WhatsApp,nada do pedido 3640 ainda,Entrega,Produto
+M0813,WhatsApp,nao é nada igual a foto,Produto,Produto
+M0814,WhatsApp,nada do pedido 9416 ainda,Entrega,Entrega
+M0815,WhatsApp,"que atendimento maravilhoso, so o robo fala",Atendimento,Atendimento
+M0816,WhatsApp,veio quebrado,Produto,Produto
+M0817,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M0818,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Cobrança
+M0819,WhatsApp,cade meu pedido??,Entrega,Entrega
+M0820,WhatsApp,atendente muito grosso,Atendimento,Atendimento
+M0821,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Atendimento
+M0822,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Cobrança
+M0823,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M0824,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M0825,WhatsApp,continuam descontando a parcela do 7070,Cobrança,Cobrança
+M0826,WhatsApp,nada do pedido 8207 ainda,Entrega,Entrega
+M0827,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M0828,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Entrega
+M0829,WhatsApp,entregaram no vizinho de novo,Entrega,Produto
+M0830,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M0831,WhatsApp,continuam descontando a parcela do 5321,Cobrança,Atendimento
+M0832,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M0833,WhatsApp,continuam descontando a parcela do 6121,Cobrança,Cobrança
+M0834,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Cobrança
+M0835,WhatsApp,continuam descontando a parcela do 7879,Cobrança,Entrega
+M0836,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Entrega
+M0837,WhatsApp,continuam descontando a parcela do 3873,Cobrança,Atendimento
+M0838,WhatsApp,so me jogam de um lado pro outro,Atendimento,Entrega
+M0839,WhatsApp,continuam descontando a parcela do 9417,Cobrança,Cobrança
+M0840,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M0841,WhatsApp,"13 dias esperando, parabens pela rapidez",Entrega,Entrega
+M0842,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M0843,WhatsApp,atendente muito grosso,Atendimento,Atendimento
+M0844,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Cobrança
+M0845,WhatsApp,continuam descontando a parcela do 8457,Cobrança,Cobrança
+M0846,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M0847,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Atendimento
+M0848,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M0849,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M0850,WhatsApp,nada do pedido 2032 ainda,Entrega,Entrega
+M0851,WhatsApp,"faltou peça, como monto isso?",Produto,Produto
+M0852,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Entrega
+M0853,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Entrega
+M0854,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Entrega
+M0855,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M0856,WhatsApp,nao é nada igual a foto,Produto,Produto
+M0857,WhatsApp,nao é nada igual a foto,Produto,Produto
+M0858,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M0859,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M0860,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M0861,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M0862,WhatsApp,15 dias sem retorno,Atendimento,Atendimento
+M0863,WhatsApp,ninguem responde aqui,Atendimento,Cobrança
+M0864,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Cobrança
+M0865,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M0866,WhatsApp,9 dias sem retorno,Atendimento,Entrega
+M0867,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Entrega
+M0868,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M0869,WhatsApp,tecido parece papel,Produto,Produto
+M0870,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M0871,WhatsApp,ja descascou tudo,Produto,Produto
+M0872,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M0873,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M0874,WhatsApp,"faltou peça, como monto isso?",Produto,Produto
+M0875,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M0876,WhatsApp,continuam descontando a parcela do 1539,Cobrança,Cobrança
+M0877,WhatsApp,nada do pedido 8203 ainda,Entrega,Entrega
+M0878,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M0879,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Entrega
+M0880,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M0881,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M0882,WhatsApp,nada do pedido 8182 ainda,Entrega,Entrega
+M0883,WhatsApp,tecido parece papel,Produto,Produto
+M0884,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Atendimento
+M0885,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M0886,WhatsApp,tecido parece papel,Produto,Produto
+M0887,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M0888,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M0889,WhatsApp,so me jogam de um lado pro outro,Atendimento,Cobrança
+M0890,WhatsApp,"otimo, durou 10 dias inteiros",Produto,Produto
+M0891,WhatsApp,continuam descontando a parcela do 5610,Cobrança,Cobrança
+M0892,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Atendimento
+M0893,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M0894,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M0895,WhatsApp,cade meu pedido??,Entrega,Entrega
+M0896,WhatsApp,"que atendimento maravilhoso, so o robo fala",Atendimento,Cobrança
+M0897,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Cobrança
+M0898,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M0899,WhatsApp,"otimo, durou 9 dias inteiros",Produto,Produto
+M0900,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M0901,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Atendimento
+M0902,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M0903,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M0904,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M0905,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M0906,WhatsApp,tecido parece papel,Produto,Entrega
+M0907,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M0908,WhatsApp,"otimo, durou 14 dias inteiros",Produto,Produto
+M0909,WhatsApp,ja descascou tudo,Produto,Produto
+M0910,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M0911,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Cobrança
+M0912,WhatsApp,veio quebrado,Produto,Produto
+M0913,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M0914,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M0915,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M0916,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M0917,WhatsApp,continuam descontando a parcela do 1695,Cobrança,Cobrança
+M0918,WhatsApp,tecido parece papel,Produto,Produto
+M0919,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Atendimento
+M0920,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M0921,WhatsApp,cade meu pedido??,Entrega,Entrega
+M0922,WhatsApp,"otimo, durou 13 dias inteiros",Produto,Produto
+M0923,WhatsApp,veio quebrado,Produto,Produto
+M0924,WhatsApp,"que atendimento maravilhoso, so o robo fala",Atendimento,Atendimento
+M0925,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M0926,WhatsApp,"faltou peça, como monto isso?",Produto,Entrega
+M0927,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Cobrança
+M0928,WhatsApp,6 dias sem retorno,Atendimento,Entrega
+M0929,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M0930,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M0931,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M0932,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M0933,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M0934,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Cobrança
+M0935,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M0936,WhatsApp,veio quebrado,Produto,Produto
+M0937,WhatsApp,atendente muito grosso,Atendimento,Atendimento
+M0938,WhatsApp,continuam descontando a parcela do 8775,Cobrança,Cobrança
+M0939,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M0940,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Entrega
+M0941,WhatsApp,cade meu pedido??,Entrega,Entrega
+M0942,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M0943,WhatsApp,tecido parece papel,Produto,Produto
+M0944,WhatsApp,tecido parece papel,Produto,Produto
+M0945,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M0946,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M0947,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M0948,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M0949,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Atendimento
+M0950,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Entrega
+M0951,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Atendimento
+M0952,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M0953,WhatsApp,6 dias sem retorno,Atendimento,Atendimento
+M0954,WhatsApp,continuam descontando a parcela do 6159,Cobrança,Cobrança
+M0955,WhatsApp,continuam descontando a parcela do 6454,Cobrança,Cobrança
+M0956,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Cobrança
+M0957,WhatsApp,"7 dias esperando, parabens pela rapidez",Entrega,Entrega
+M0958,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Atendimento
+M0959,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Atendimento
+M0960,WhatsApp,16 dias sem retorno,Atendimento,Atendimento
+M0961,WhatsApp,ja descascou tudo,Produto,Produto
+M0962,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Entrega
+M0963,WhatsApp,9 dias sem retorno,Atendimento,Atendimento
+M0964,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M0965,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M0966,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Atendimento
+M0967,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M0968,WhatsApp,15 dias sem retorno,Atendimento,Atendimento
+M0969,WhatsApp,cade meu pedido??,Entrega,Entrega
+M0970,WhatsApp,"que atendimento maravilhoso, so o robo fala",Atendimento,Entrega
+M0971,WhatsApp,continuam descontando a parcela do 9433,Cobrança,Cobrança
+M0972,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M0973,WhatsApp,continuam descontando a parcela do 7602,Cobrança,Cobrança
+M0974,WhatsApp,nao é nada igual a foto,Produto,Produto
+M0975,WhatsApp,"otimo, durou 13 dias inteiros",Produto,Produto
+M0976,WhatsApp,nada do pedido 6859 ainda,Entrega,Entrega
+M0977,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Cobrança
+M0978,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M0979,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M0980,WhatsApp,ja descascou tudo,Produto,Produto
+M0981,WhatsApp,10 dias sem retorno,Atendimento,Atendimento
+M0982,WhatsApp,caixa veio toda destruida,Entrega,Produto
+M0983,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M0984,WhatsApp,cade meu pedido??,Entrega,Entrega
+M0985,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M0986,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M0987,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M0988,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M0989,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Atendimento
+M0990,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M0991,WhatsApp,atendente muito grosso,Atendimento,Atendimento
+M0992,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M0993,WhatsApp,continuam descontando a parcela do 4920,Cobrança,Atendimento
+M0994,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Entrega
+M0995,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M0996,WhatsApp,7 dias sem retorno,Atendimento,Atendimento
+M0997,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M0998,WhatsApp,"que atendimento maravilhoso, so o robo fala",Atendimento,Atendimento
+M0999,WhatsApp,7 dias sem retorno,Atendimento,Atendimento
+M1000,WhatsApp,veio quebrado,Produto,Produto
+M1001,WhatsApp,cade meu pedido??,Entrega,Entrega
+M1002,WhatsApp,continuam descontando a parcela do 6060,Cobrança,Entrega
+M1003,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Cobrança
+M1004,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M1005,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Entrega
+M1006,WhatsApp,tecido parece papel,Produto,Produto
+M1007,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M1008,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Entrega
+M1009,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M1010,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Atendimento
+M1011,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Cobrança
+M1012,WhatsApp,continuam descontando a parcela do 1425,Cobrança,Cobrança
+M1013,WhatsApp,tecido parece papel,Produto,Produto
+M1014,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Atendimento
+M1015,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Entrega
+M1016,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Cobrança
+M1017,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Atendimento
+M1018,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Cobrança
+M1019,WhatsApp,continuam descontando a parcela do 8155,Cobrança,Cobrança
+M1020,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Cobrança
+M1021,WhatsApp,veio quebrado,Produto,Produto
+M1022,WhatsApp,tecido parece papel,Produto,Produto
+M1023,WhatsApp,tecido parece papel,Produto,Produto
+M1024,WhatsApp,veio quebrado,Produto,Produto
+M1025,WhatsApp,"que atendimento maravilhoso, so o robo fala",Atendimento,Atendimento
+M1026,WhatsApp,atendente muito grosso,Atendimento,Atendimento
+M1027,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M1028,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M1029,WhatsApp,"otimo, durou 20 dias inteiros",Produto,Produto
+M1030,WhatsApp,continuam descontando a parcela do 5011,Cobrança,Cobrança
+M1031,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Atendimento
+M1032,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Atendimento
+M1033,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M1034,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M1035,WhatsApp,"otimo, durou 18 dias inteiros",Produto,Produto
+M1036,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M1037,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Cobrança
+M1038,WhatsApp,"otimo, durou 16 dias inteiros",Produto,Produto
+M1039,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M1040,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M1041,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Entrega
+M1042,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M1043,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Cobrança
+M1044,WhatsApp,continuam descontando a parcela do 2239,Cobrança,Entrega
+M1045,WhatsApp,"19 dias esperando, parabens pela rapidez",Entrega,Entrega
+M1046,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M1047,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Atendimento
+M1048,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Atendimento
+M1049,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M1050,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M1051,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M1052,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M1053,WhatsApp,nao é nada igual a foto,Produto,Produto
+M1054,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M1055,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M1056,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Atendimento
+M1057,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M1058,WhatsApp,diz entregue. entregue pra quem?,Entrega,Produto
+M1059,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M1060,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M1061,WhatsApp,so me jogam de um lado pro outro,Atendimento,Entrega
+M1062,WhatsApp,tecido parece papel,Produto,Produto
+M1063,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M1064,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M1065,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M1066,WhatsApp,atendente muito grosso,Atendimento,Atendimento
+M1067,WhatsApp,"faltou peça, como monto isso?",Produto,Produto
+M1068,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M1069,WhatsApp,nada do pedido 9445 ainda,Entrega,Entrega
+M1070,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Atendimento
+M1071,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M1072,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Cobrança
+M1073,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M1074,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M1075,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M1076,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M1077,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M1078,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Atendimento
+M1079,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Atendimento
+M1080,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Entrega
+M1081,WhatsApp,continuam descontando a parcela do 4135,Cobrança,Cobrança
+M1082,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M1083,WhatsApp,continuam descontando a parcela do 3839,Cobrança,Entrega
+M1084,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Cobrança
+M1085,WhatsApp,continuam descontando a parcela do 8089,Cobrança,Atendimento
+M1086,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M1087,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M1088,WhatsApp,7 dias sem retorno,Atendimento,Atendimento
+M1089,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Entrega
+M1090,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M1091,WhatsApp,continuam descontando a parcela do 9643,Cobrança,Cobrança
+M1092,WhatsApp,cade meu pedido??,Entrega,Entrega
+M1093,WhatsApp,ja descascou tudo,Produto,Produto
+M1094,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M1095,WhatsApp,atendente muito grosso,Atendimento,Atendimento
+M1096,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Atendimento
+M1097,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M1098,WhatsApp,"que atendimento maravilhoso, so o robo fala",Atendimento,Atendimento
+M1099,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Atendimento
+M1100,WhatsApp,continuam descontando a parcela do 3102,Cobrança,Entrega
+M1101,WhatsApp,veio quebrado,Produto,Produto
+M1102,WhatsApp,nada do pedido 2793 ainda,Entrega,Produto
+M1103,WhatsApp,nao é nada igual a foto,Produto,Produto
+M1104,WhatsApp,tecido parece papel,Produto,Produto
+M1105,WhatsApp,atendente muito grosso,Atendimento,Cobrança
+M1106,WhatsApp,continuam descontando a parcela do 3276,Cobrança,Cobrança
+M1107,WhatsApp,"otimo, durou 8 dias inteiros",Produto,Produto
+M1108,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M1109,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M1110,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M1111,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M1112,WhatsApp,"6 dias esperando, parabens pela rapidez",Entrega,Entrega
+M1113,WhatsApp,nao é nada igual a foto,Produto,Entrega
+M1114,WhatsApp,atendente muito grosso,Atendimento,Atendimento
+M1115,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M1116,WhatsApp,ja descascou tudo,Produto,Produto
+M1117,WhatsApp,cade meu pedido??,Entrega,Atendimento
+M1118,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Atendimento
+M1119,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M1120,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M1121,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M1122,WhatsApp,continuam descontando a parcela do 8616,Cobrança,Cobrança
+M1123,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Cobrança
+M1124,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M1125,WhatsApp,cade meu pedido??,Entrega,Entrega
+M1126,WhatsApp,caixa veio toda destruida,Entrega,Atendimento
+M1127,WhatsApp,"que atendimento maravilhoso, so o robo fala",Atendimento,Atendimento
+M1128,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M1129,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Atendimento
+M1130,WhatsApp,veio quebrado,Produto,Produto
+M1131,WhatsApp,cade meu pedido??,Entrega,Entrega
+M1132,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M1133,WhatsApp,8 dias sem retorno,Atendimento,Atendimento
+M1134,WhatsApp,diz entregue. entregue pra quem?,Entrega,Produto
+M1135,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M1136,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M1137,WhatsApp,nada do pedido 3274 ainda,Entrega,Entrega
+M1138,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M1139,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M1140,WhatsApp,"que atendimento maravilhoso, so o robo fala",Atendimento,Atendimento
+M1141,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M1142,WhatsApp,atendente muito grosso,Atendimento,Atendimento
+M1143,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M1144,WhatsApp,tecido parece papel,Produto,Produto
+M1145,WhatsApp,"otimo, durou 8 dias inteiros",Produto,Produto
+M1146,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M1147,WhatsApp,veio quebrado,Produto,Produto
+M1148,WhatsApp,cade meu pedido??,Entrega,Atendimento
+M1149,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Atendimento
+M1150,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M1151,WhatsApp,nao é nada igual a foto,Produto,Produto
+M1152,WhatsApp,"faltou peça, como monto isso?",Produto,Produto
+M1153,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M1154,WhatsApp,nada do pedido 6146 ainda,Entrega,Entrega
+M1155,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M1156,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M1157,WhatsApp,cade meu pedido??,Entrega,Entrega
+M1158,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M1159,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Cobrança
+M1160,WhatsApp,continuam descontando a parcela do 4004,Cobrança,Atendimento
+M1161,WhatsApp,so me jogam de um lado pro outro,Atendimento,Entrega
+M1162,WhatsApp,nao é nada igual a foto,Produto,Produto
+M1163,WhatsApp,nao é nada igual a foto,Produto,Produto
+M1164,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Cobrança
+M1165,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M1166,WhatsApp,"faltou peça, como monto isso?",Produto,Produto
+M1167,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Atendimento
+M1168,WhatsApp,veio quebrado,Produto,Produto
+M1169,WhatsApp,"que atendimento maravilhoso, so o robo fala",Atendimento,Atendimento
+M1170,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Cobrança
+M1171,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M1172,WhatsApp,cobraram 2x e ninguem resolve,Cobrança,Atendimento
+M1173,WhatsApp,"otimo, durou 12 dias inteiros",Produto,Produto
+M1174,WhatsApp,nada do pedido 2629 ainda,Entrega,Entrega
+M1175,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M1176,WhatsApp,"17 dias esperando, parabens pela rapidez",Entrega,Entrega
+M1177,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M1178,WhatsApp,mando msg sobre o boleto e nada,Cobrança,Atendimento
+M1179,WhatsApp,ninguem responde aqui,Atendimento,Atendimento
+M1180,WhatsApp,cade meu estorno?? ja falei com 3 atendentes,Cobrança,Atendimento
+M1181,WhatsApp,4 dias sem retorno,Atendimento,Atendimento
+M1182,WhatsApp,caixa veio toda destruida,Entrega,Entrega
+M1183,WhatsApp,cade meu pedido??,Entrega,Atendimento
+M1184,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M1185,WhatsApp,tecido parece papel,Produto,Produto
+M1186,WhatsApp,"11 dias esperando, parabens pela rapidez",Entrega,Entrega
+M1187,WhatsApp,vcs leem o que a gente escreve?,Atendimento,Atendimento
+M1188,WhatsApp,"11 dias esperando, parabens pela rapidez",Entrega,Entrega
+M1189,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Entrega
+M1190,WhatsApp,"6 dias esperando, parabens pela rapidez",Entrega,Entrega
+M1191,WhatsApp,"adorei pagar duas vezes, obrigado",Cobrança,Cobrança
+M1192,WhatsApp,4 dias sem retorno,Atendimento,Cobrança
+M1193,WhatsApp,entregaram no vizinho de novo,Entrega,Entrega
+M1194,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M1195,WhatsApp,so me jogam de um lado pro outro,Atendimento,Atendimento
+M1196,WhatsApp,continuam descontando a parcela do 3783,Cobrança,Cobrança
+M1197,WhatsApp,"5 dias esperando, parabens pela rapidez",Entrega,Atendimento
+M1198,WhatsApp,ja descascou tudo,Produto,Produto
+M1199,WhatsApp,diz entregue. entregue pra quem?,Entrega,Entrega
+M1200,WhatsApp,o desconto sumiu na hora de pagar,Cobrança,Atendimento

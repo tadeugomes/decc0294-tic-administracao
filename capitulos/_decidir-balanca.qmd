@@ -1,0 +1,76 @@
+```{=html}
+<div class="sim" id="dec-sim" data-prevent-swipe>
+<style>
+  #dec-sim .dec-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 1em; align-items: center; }
+  @media (max-width: 600px) { #dec-sim .dec-grade { grid-template-columns: 1fr; } }
+  #dec-sim .dec-peso { display: block; margin: 0 0 .35em; line-height: 1.2; }
+  #dec-sim .dec-peso span { display: flex; justify-content: space-between; gap: .5em; }
+  #dec-sim .dec-peso i { display: inline-block; width: .8em; height: .8em; border-radius: 3px; margin-right: .35em; }
+  #dec-sim .dec-peso input { width: 100%; margin: 0; }
+  #dec-sim .dec-aviso { margin: .4em 0 0; font-weight: 700; min-height: 2.6em; line-height: 1.3; }
+  #dec-sim text { fill: currentColor; font-weight: 700; }
+</style>
+<div class="sim-modos">
+  <button type="button" data-p="40,25,20,15">Pesos iniciais</button>
+  <button type="button" data-p="60,17,13,10">Preço manda</button>
+  <button type="button" data-p="20,50,15,15">Chamado urgente</button>
+</div>
+<div class="dec-grade">
+  <div id="dec-pesos"></div>
+  <div>
+    <svg viewBox="0 0 560 210" id="dec-svg" role="img" aria-label="Barras com a nota de cada proposta, divididas por critério"></svg>
+    <p class="dec-aviso" id="dec-aviso" aria-live="polite"></p>
+  </div>
+</div>
+</div>
+<p class="fonte">Simulação com as notas do caso fictício. Os pesos são sempre ajustados para somar 100. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("dec-sim");
+  const criterios = [["Preço", "#7a46e0"], ["Prazo", "#0f9aa8"], ["Experiência", "#d6457f"], ["Garantia", "#7f8db3"]];
+  const notas = { A: [9, 5, 6, 6], B: [6, 9, 8, 8], C: [7, 7, 7, 6] };
+  const caixa = raiz.querySelector("#dec-pesos"), svg = raiz.querySelector("#dec-svg"), aviso = raiz.querySelector("#dec-aviso");
+  let pesos = [40, 25, 20, 15];
+  caixa.innerHTML = criterios.map(([nome, cor], i) =>
+    '<label class="dec-peso"><span><span><i style="background:' + cor + '"></i>' + nome + '</span><b id="dec-v' + i +
+    '"></b></span><input type="range" id="dec-r' + i + '" min="0" max="100" step="1" aria-label="Peso: ' + nome + '"></label>').join("");
+  const faixas = criterios.map((_, i) => raiz.querySelector("#dec-r" + i));
+
+  /* o critério movido fica com o valor escolhido; os outros dividem o restante na mesma proporção */
+  function ajustar(i, valor) {
+    const resto = pesos.reduce((s, p, j) => j === i ? s : s + p, 0);
+    pesos = pesos.map((p, j) => j === i ? valor : (resto ? p * (100 - valor) / resto : (100 - valor) / 3));
+    desenhar();
+  }
+  function fmt(x) { return x.toFixed(2).replace(".", ","); }
+  function desenhar() {
+    faixas.forEach((f, i) => { f.value = Math.round(pesos[i]); raiz.querySelector("#dec-v" + i).textContent = Math.round(pesos[i]); });
+    const totais = Object.entries(notas).map(([nome, n]) => [nome, n.reduce((s, v, i) => s + v * pesos[i] / 100, 0)]);
+    const ordem = totais.slice().sort((a, b) => b[1] - a[1]);
+    let html = "";
+    totais.forEach(([nome, total], k) => {
+      const y = 10 + k * 68, vence = nome === ordem[0][0];
+      html += '<text x="0" y="' + (y + 33) + '" font-size="28">' + nome + '</text>';
+      let x = 34;
+      notas[nome].forEach((v, i) => {
+        const w = v * pesos[i] / 100 * 46;
+        html += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="48" fill="' + criterios[i][1] + '"/>';
+        x += w;
+      });
+      if (vence) html += '<rect x="34" y="' + y + '" width="' + (x - 34) + '" height="48" fill="none" stroke="#1fc9a0" stroke-width="6"/>';
+      html += '<text x="' + (x + 12) + '" y="' + (y + 33) + '" font-size="26">' + fmt(total) + (vence ? " ✓" : "") + '</text>';
+    });
+    svg.innerHTML = html;
+    const margem = (ordem[0][1] - ordem[1][1]) / ordem[0][1] * 100;
+    aviso.textContent = "Vence a proposta " + ordem[0][0] + ", " + margem.toFixed(1).replace(".", ",") + "% acima da " + ordem[1][0] +
+      (margem < 3 ? ". Margem estreita: um peso um pouco diferente vira o resultado." : ".");
+  }
+  faixas.forEach((f, i) => f.addEventListener("input", () => ajustar(i, Number(f.value))));
+  raiz.querySelectorAll("button[data-p]").forEach(b => b.addEventListener("click", () => {
+    pesos = b.dataset.p.split(",").map(Number);
+    desenhar();
+  }));
+  desenhar();
+})();
+</script>
+```

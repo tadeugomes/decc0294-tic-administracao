@@ -6,7 +6,9 @@ Livro em Quarto que também é a apresentação. Ler: <https://tadeugomes.github
 
 ```bash
 python renderizar.py          # livro e apresentação em docs/
-python cenas/renderizar.py    # refaz os vídeos (Blender 5.2 e ffmpeg)
+python cenas/renderizar.py    # gera capas, ícones e vídeos que faltarem (Blender 5.2 e ffmpeg)
+python cenas/renderizar.py --tudo
+python ferramentas/conferir_capitulo.py <capitulo> <pasta-temporaria>   # telas, imagens e celular
 ```
 
 ## Onde está cada coisa
@@ -14,21 +16,23 @@ python cenas/renderizar.py    # refaz os vídeos (Blender 5.2 e ffmpeg)
 | Pasta | Conteúdo |
 |---|---|
 | `capitulos/` | um arquivo por capítulo, fonte do livro e da apresentação |
-| `cenas/` | scripts Python do Blender |
-| `midia/` | vídeos e imagens geradas |
+| `cenas/` | scripts do Blender: objetos comuns, capas e animações |
+| `midia/` | capas, ícones e vídeos gerados |
 | `dados/`, `desafios/` | arquivos fictícios dos casos e dos desafios |
 | `tema/` | cores, tipografia e ajustes da apresentação |
 | `proposta/` | proposta didática e divisão dos capítulos |
+| `ferramentas/` | conferências e o guia de autoria dos capítulos |
 
 ## Regras de escrita
 
 - O mesmo texto é lido e projetado: cada seção `##` cabe em uma tela e se explica sozinha.
 - Sem datas de aula, tempos, turma ou anotações para quem ensina.
-- Nomes e versões de modelos não entram nos capítulos.
+- Nomes e versões de modelos só entram no apêndice de estado atual, com fonte e data de acesso.
 - Toda definição tem fonte. Todo gráfico, tabela ou animação tem fonte.
 - A cor diz quem age: azul a máquina, âmbar a pessoa, coral o risco, verde o conferido.
 
-`ferramentas/verificar.py` confere as três primeiras regras.
+`ferramentas/verificar.py` confere a segunda e a terceira regras; `conferir_capitulo.py`, a primeira.
+O padrão completo está em [`ferramentas/guia-de-autoria.md`](ferramentas/guia-de-autoria.md).
 
 ## Material anterior
 

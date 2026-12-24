@@ -1,0 +1,25 @@
+PROPOSTAS (FICTÍCIAS). Abra somente depois de escrever critérios, pesos e escalas.
+
+PROPOSTA X
+Preço global: R$ 198.000,00
+Prazo de execução: 170 dias
+Atestados de serviço semelhante: 1
+Formação do coordenador: Especialização
+Visitas presenciais por mês: 2
+Horas de capacitação: 16
+
+PROPOSTA Y
+Preço global: R$ 236.000,00
+Prazo de execução: 120 dias
+Atestados de serviço semelhante: 4
+Formação do coordenador: Doutorado
+Visitas presenciais por mês: 4
+Horas de capacitação: 16
+
+PROPOSTA Z
+Preço global: R$ 214.000,00
+Prazo de execução: 150 dias
+Atestados de serviço semelhante: 2
+Formação do coordenador: Mestrado
+Visitas presenciais por mês: 4
+Horas de capacitação: 16

@@ -1,0 +1,84 @@
+```{=html}
+<div class="sim" id="automatizar-sim">
+  <div class="sim-modos">
+    <label for="automatizar-vol">Pedidos por mês</label>
+    <input type="range" id="automatizar-vol" min="100" max="5000" step="100" value="800">
+    <output id="automatizar-vol-v" for="automatizar-vol"></output>
+  </div>
+  <div class="sim-modos">
+    <label for="automatizar-classe">Classificar com</label>
+    <select id="automatizar-classe"><option value="regra">regra em programa</option><option value="pequeno">modelo pequeno</option><option value="grande">modelo grande</option></select>
+    <label for="automatizar-redige">Redigir com</label>
+    <select id="automatizar-redige"><option value="pequeno">modelo pequeno</option><option value="grande">modelo grande</option></select>
+    <label for="automatizar-aprova">Pessoa revê</label>
+    <select id="automatizar-aprova"><option value="todos">todas as respostas</option><option value="excecao" selected>só as exceções (15%)</option><option value="nada">nenhuma</option></select>
+  </div>
+  <svg id="automatizar-fluxo" viewBox="0 0 1000 84" role="img" aria-label="Fluxo: recebe, classifica, redige, pessoa aprova, envia"></svg>
+  <svg id="automatizar-barras" viewBox="0 0 1000 126" role="img" aria-label="Custo mensal: trabalho manual comparado com o fluxo"></svg>
+  <p id="automatizar-alerta" aria-live="polite" style="margin:.2em 0 0;border-left:8px solid var(--ok);padding:.1em .7em"></p>
+</div>
+<p class="fonte">Simulação. Preços fictícios por milhão de <em>tokens</em> (entrada e saída): pequeno R$ 5 e R$ 30; grande R$ 25 e R$ 150. Cada chamada lê 2.000 e escreve 400. Pessoa: R$ 36 por hora; 4 min para responder à mão, 1 min para rever. Não inclui construção nem manutenção. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("automatizar-sim");
+  const q = s => raiz.querySelector(s);
+  const NS = "http://www.w3.org/2000/svg";
+  const PRECO = { regra: 0, pequeno: (2000 * 5 + 400 * 30) / 1e6, grande: (2000 * 25 + 400 * 150) / 1e6 };
+  const CUSTO_MIN = 36 / 60;
+  const reais = v => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  function el(svg, nome, attr, texto) {
+    const e = document.createElementNS(NS, nome);
+    for (const k in attr) e.setAttribute(k, attr[k]);
+    if (texto !== undefined) e.textContent = texto;
+    svg.appendChild(e);
+    return e;
+  }
+  function desenhar() {
+    const vol = +q("#automatizar-vol").value, classe = q("#automatizar-classe").value;
+    const redige = q("#automatizar-redige").value, aprova = q("#automatizar-aprova").value;
+    q("#automatizar-vol-v").textContent = vol.toLocaleString("pt-BR");
+    const fluxo = q("#automatizar-fluxo"), barras = q("#automatizar-barras");
+    fluxo.textContent = ""; barras.textContent = "";
+    const fatia = aprova === "todos" ? 1 : aprova === "excecao" ? 0.15 : 0;
+    const passos = [
+      ["Recebe", "programa", "--fraco"],
+      ["Classifica", classe === "regra" ? "programa" : "modelo " + classe, classe === "regra" ? "--fraco" : "--maquina"],
+      ["Redige", "modelo " + redige, "--maquina"],
+      [aprova === "nada" ? "Sem revisão" : "Revê", aprova === "nada" ? "ninguém" : "pessoa", aprova === "nada" ? "--risco" : "--pessoa"],
+      ["Envia", "programa", "--fraco"]
+    ];
+    passos.forEach((p, i) => {
+      const x = 4 + i * 205;
+      el(fluxo, "rect", { x: x, y: 4, width: 170, height: 74, rx: 14, style: `fill:var(${p[2]})` });
+      el(fluxo, "text", { x: x + 85, y: 36, "text-anchor": "middle", style: "fill:var(--folha);font-weight:700;font-size:25px" }, p[0]);
+      el(fluxo, "text", { x: x + 85, y: 62, "text-anchor": "middle", style: "fill:var(--folha);font-size:20px" }, p[1]);
+      if (i < 4) el(fluxo, "text", { x: x + 188, y: 50, "text-anchor": "middle", style: "fill:var(--fraco);font-size:26px" }, "➜");
+    });
+    const manual = vol * 4 * CUSTO_MIN;
+    const modelo = vol * (PRECO[classe] + PRECO[redige]);
+    const pessoa = vol * fatia * CUSTO_MIN;
+    const escala = 640 / Math.max(manual, modelo + pessoa);
+    const texto = (x, y, t, cor) => el(barras, "text", { x: x, y: y, style: `fill:var(${cor || "--fraco"});font-size:23px;font-weight:700` }, t);
+    texto(0, 34, "À mão");
+    el(barras, "rect", { x: 110, y: 10, width: manual * escala, height: 34, rx: 5, style: "fill:var(--pessoa)" });
+    texto(120 + manual * escala, 35, reais(manual), "--pessoa");
+    texto(0, 88, "Fluxo");
+    el(barras, "rect", { x: 110, y: 64, width: modelo * escala, height: 34, rx: 3, style: "fill:var(--maquina)" });
+    el(barras, "rect", { x: 110 + modelo * escala, y: 64, width: pessoa * escala, height: 34, rx: 3, style: "fill:var(--pessoa);opacity:.75" });
+    texto(120 + (modelo + pessoa) * escala, 89, reais(modelo + pessoa), "--maquina");
+    texto(110, 122, "azul: modelo " + reais(modelo) + " · âmbar: tempo de pessoa " + reais(pessoa));
+    const alerta = q("#automatizar-alerta");
+    if (aprova === "nada") {
+      alerta.textContent = "O mais barato, e o erro chega direto ao cliente. Se a regra ou o texto falhar, falha " + vol.toLocaleString("pt-BR") + " vezes.";
+      alerta.style.borderLeftColor = "var(--risco)";
+    } else {
+      alerta.textContent = "Horas de pessoa por mês: " + Math.round(vol * fatia / 60) + " no fluxo, " + Math.round(vol * 4 / 60) + " à mão.";
+      alerta.style.borderLeftColor = "var(--ok)";
+    }
+  }
+  raiz.querySelectorAll("select").forEach(s => s.addEventListener("change", desenhar));
+  q("#automatizar-vol").addEventListener("input", desenhar);
+  desenhar();
+})();
+</script>
+```

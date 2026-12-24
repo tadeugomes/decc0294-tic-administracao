@@ -1,0 +1,2 @@
+tarefa;horas_semana;repete;regra;dado;custo_erro;destino;justificativa
+EXEMPLO Lançar notas fiscais no sistema;8;5;5;4;2;automatizar;A regra é fixa e o erro aparece na conferência do mês.

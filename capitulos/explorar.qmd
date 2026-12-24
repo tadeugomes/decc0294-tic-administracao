@@ -1,0 +1,333 @@
+---
+title: "Explorar e mostrar"
+subtitle: "O que a média esconde e o que o eixo inventa"
+title-slide-attributes:
+  data-background-image: ../midia/capas/explorar.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/explorar.jpg){.capa fig-alt="Uma lupa sobre uma nuvem de pontos, ao lado de um gráfico de barras."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/explorar.html){.botao}
+:::
+
+## Qual transportadora renovar? {#o-caso}
+
+Uma loja fictícia promete entregar em até **7 dias**. Ela vai manter só uma das duas transportadoras e olhou as últimas 40 entregas de cada uma.
+
+::: {.numeros}
+::: {}
+**TransNorte**
+
+[5,5 dias]{.numerao}
+
+em média
+:::
+::: {.c-ok}
+**ViaSul**
+
+[5,0 dias]{.numerao}
+
+em média
+:::
+:::
+
+::: {.destaque .decisao}
+O relatório recomenda a ViaSul, "meio dia mais rápida". **Você assinaria?** Os prazos estão em [entregas.csv](../dados/explorar/entregas.csv).
+:::
+
+::: {.fonte}
+Prazo médio, em dias. Fonte: dados fictícios deste capítulo.
+:::
+
+## Antes de ver os pontos {.pergunta background-color="#101a33"}
+
+Um cliente faz um pedido hoje. Em qual das duas ele **provavelmente** recebe primeiro?
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/envelope.png){alt=""}
+
+**TransNorte**
+:::
+::: {}
+![](../midia/icones/envelope.png){alt=""}
+
+**ViaSul**
+:::
+::: {.c-pessoa}
+![](../midia/icones/balanca.png){alt=""}
+
+**A média já respondeu**
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**TransNorte**: metade das entregas dela chega em até **3 dias**, contra **5** da ViaSul. Mas ela passou de 7 dias em **15%** dos casos, contra 2,5%. Uma média só não mostra nenhuma das duas coisas.
+
+</details>
+
+## As 80 entregas, uma a uma {.palco background-color="#101a33"}
+
+{{< include _explorar-fig-pontos.qmd >}}
+
+::: {.fonte}
+Cada ponto é uma entrega. Fonte: `entregas.csv`, dados fictícios deste capítulo.
+:::
+
+## Média e mediana
+
+::: {.versus}
+::: {.lado-pessoa}
+![](../midia/icones/balanca.png){alt=""}
+
+**Média**
+
+Soma dos valores dividida pela quantidade.
+
+TransNorte: 218 dias ÷ 40 = **5,5**.
+
+Um valor extremo a arrasta.
+:::
+::: {.lado-risco}
+![](../midia/icones/alvo.png){alt=""}
+
+**Mediana**
+
+O valor do **meio** da lista em ordem. Metade fica até ele.
+
+TransNorte: **3** dias.
+
+Trocar o maior por outro ainda maior não a muda (TUKEY, 1977).
+:::
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** use a média quando o **total** importa, como em custo e folha. Use a mediana para o **caso típico**, como em prazo, espera e salário. Média longe da mediana é aviso de valores extremos.
+:::
+
+## Experimente: mexa nos atrasos
+
+{{< include _explorar-media.qmd >}}
+
+## Dispersão: quanto os valores se espalham
+
+{{< include _explorar-fig-caixa.qmd >}}
+
+::: {.fonte}
+Caixa: metade central das entregas. Traço coral: mediana. Círculos: valores muito afastados da caixa. Elaboração própria.
+:::
+
+**Quartis** cortam a lista ordenada em quatro partes iguais. A distância entre o primeiro e o terceiro é a **amplitude interquartil**. A regra de Tukey (1977) separa como **atípico** o valor que fica a mais de 1,5 amplitude da caixa.
+
+::: {.destaque .decisao}
+Na TransNorte, a metade central leva de **3 a 4** dias, e o pior caso, **30**. Na ViaSul, de **4 a 6**, e o pior, **8**. Uma é rápida e irregular; a outra, lenta e previsível.
+:::
+
+## A decisão depende da pergunta
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/produto.png){alt=""}
+
+**Chegar logo, na maioria das vezes**
+
+Mediana: 3 × 5 dias.\
+Favorece a **TransNorte**.
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**Cumprir o prazo prometido**
+
+Fora dos 7 dias: 6 × 1 entrega.\
+Favorece a **ViaSul**.
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**Entender o atraso**
+
+Abrir os 6 pedidos atrasados: que rota, que dia, que carga?
+:::
+:::
+
+::: {.destaque .atencao}
+Atípico não é sinônimo de erro. Antes de apagar um valor, descubra de onde veio. Apagar os 6 atrasos deixaria a TransNorte ótima e o cliente esperando.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Qual gráfico? Depende da comparação
+
+```{=html}
+<div class="cartoes" style="font-size:.8em">
+<div><svg viewBox="0 0 120 80" aria-hidden="true" style="width:6.5em;height:4.2em;margin:0 auto;display:block" fill="var(--maquina)"><rect x="4" y="6" width="112" height="16"/><rect x="4" y="32" width="78" height="16" opacity=".75"/><rect x="4" y="58" width="42" height="16" opacity=".5"/></svg><p><strong>Entre categorias</strong></p><p>Barras em ordem.<br>Custo por unidade.</p></div>
+<div class="c-ok"><svg viewBox="0 0 120 80" aria-hidden="true" style="width:6.5em;height:4.2em;margin:0 auto;display:block"><polyline points="6,66 30,52 54,58 78,34 114,12" fill="none" stroke="var(--ok)" stroke-width="7"/></svg><p><strong>Ao longo do tempo</strong></p><p>Linha.<br>Vendas por mês.</p></div>
+<div class="c-pessoa"><svg viewBox="0 0 120 80" aria-hidden="true" style="width:6.5em;height:4.2em;margin:0 auto;display:block" fill="var(--pessoa)"><circle cx="20" cy="70" r="7"/><circle cx="36" cy="70" r="7"/><circle cx="36" cy="54" r="7"/><circle cx="52" cy="70" r="7"/><circle cx="52" cy="54" r="7"/><circle cx="52" cy="38" r="7"/><circle cx="68" cy="70" r="7"/><circle cx="108" cy="70" r="7"/></svg><p><strong>Distribuição</strong></p><p>Pontos ou faixas.<br>Prazo de cada entrega.</p></div>
+<div class="c-violeta"><svg viewBox="0 0 120 80" aria-hidden="true" style="width:6.5em;height:4.2em;margin:0 auto;display:block" fill="#9b6bff"><circle cx="14" cy="66" r="6"/><circle cx="34" cy="60" r="6"/><circle cx="46" cy="44" r="6"/><circle cx="66" cy="46" r="6"/><circle cx="80" cy="28" r="6"/><circle cx="104" cy="14" r="6"/></svg><p><strong>Relação entre duas medidas</strong></p><p>Dispersão.<br>Custo e volume.</p></div>
+</div>
+```
+
+::: {.destaque .decisao}
+**Escreva a pergunta antes de escolher a forma.** Se você precisa do valor exato de poucos números, uma tabela pequena resolve melhor que um gráfico.
+:::
+
+::: {.destaque}
+Os números de resumo podem coincidir em conjuntos de formas muito diferentes. Por isso, **desenhe antes de concluir** (ANSCOMBE, 1973).
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, salvo a indicação no texto.
+:::
+
+## O olho não lê tudo igual
+
+Os mesmos dois valores, **44** e **40**, de quatro maneiras. Em qual a diferença salta?
+
+```{=html}
+<svg viewBox="0 0 1160 270" role="img" aria-label="Os valores 44 e 40 mostrados por posição, comprimento, ângulo e área" style="width:100%;height:auto;max-height:235px;font-size:23px" fill="currentColor">
+  <g transform="translate(20,0)"><text x="0" y="26" font-weight="800">1. Posição</text><line x1="30" y1="210" x2="230" y2="210" stroke="var(--linha)" stroke-width="2"/><line x1="30" y1="50" x2="30" y2="210" stroke="var(--linha)" stroke-width="2"/><circle cx="90" cy="70" r="11" fill="var(--maquina)"/><circle cx="170" cy="83" r="11" fill="var(--maquina)"/><text x="90" y="240" text-anchor="middle">A</text><text x="170" y="240" text-anchor="middle">B</text></g>
+  <g transform="translate(310,0)"><text x="0" y="26" font-weight="800">2. Comprimento</text><rect x="50" y="56" width="50" height="154" fill="var(--maquina)"/><rect x="130" y="70" width="50" height="140" fill="var(--maquina)"/><text x="75" y="240" text-anchor="middle">A</text><text x="155" y="240" text-anchor="middle">B</text></g>
+  <g transform="translate(600,0)"><text x="0" y="26" font-weight="800">3. Ângulo</text><circle cx="110" cy="135" r="80" fill="var(--maquina)"/><path d="M110 135 L110 55 A80 80 0 0 1 133.8 211.4 Z" fill="var(--pessoa)"/><text x="178" y="100">A</text><text x="24" y="190">B</text><path d="M110 135 L133.8 211.4" stroke="var(--folha)" stroke-width="3"/></g>
+  <g transform="translate(880,0)"><text x="0" y="26" font-weight="800">4. Área</text><circle cx="70" cy="135" r="62" fill="var(--maquina)"/><circle cx="202" cy="135" r="59" fill="var(--maquina)"/><text x="70" y="240" text-anchor="middle">A</text><text x="202" y="240" text-anchor="middle">B</text></g>
+</svg>
+```
+
+Cleveland e McGill (1984) mediram, em experimentos, o erro de quem lê posição, comprimento e ângulo, com barras e pizza. Posição e comprimento foram lidos com mais precisão que ângulo. Área, volume e cor vêm depois na ordem que eles **propõem**.
+
+::: {.destaque .decisao}
+Para comparar valores, **barras ou pontos**. Pizza e bolha pedem os números escritos ao lado.
+:::
+
+::: {.fonte}
+Desenho: elaboração própria. Na pizza, A é a fatia maior (44 partes em 84).
+:::
+
+## O mesmo dado, dois desenhos
+
+Vendas mensais de outra planilha da loja: R\$ 502 mil em janeiro e R\$ 521 mil em dezembro.
+
+{{< include _explorar-fig-eixo.qmd >}}
+
+::: {.numeros}
+::: {.c-ok}
+**Nos dados**
+
+[+ 3,8%]{.numerao}
+:::
+::: {.c-risco}
+**No desenho cortado**
+
+[+ 271%]{.numerao}
+:::
+::: {.c-risco}
+**Fator de distorção**
+
+[72]{.numerao}
+:::
+:::
+
+::: {.fonte}
+Fator de distorção: efeito no desenho dividido pelo efeito nos dados (TUFTE, 1983). Dados fictícios, em R\$ mil.
+:::
+
+## Experimente: mude os eixos
+
+{{< include _explorar-eixo.qmd >}}
+
+## Atenção: dois eixos
+
+::: {.destaque .atencao}
+Com **duas escalas** no mesmo gráfico, quem desenha escolhe onde as linhas se cruzam e se elas parecem andar juntas. O leitor vê relação onde houve escolha de eixo.
+:::
+
+::: {.versus}
+::: {.lado-risco}
+**Um gráfico, dois eixos**
+
+As vendas cresceram 3,8% e os anúncios, 60%. Com os eixos certos (ou errados), as duas linhas se sobrepõem.
+:::
+::: {.lado-ok}
+**Dois gráficos, um sobre o outro**
+
+Cada um com seu eixo declarado, mesmo período no eixo horizontal. Ou as duas séries em variação percentual, desde janeiro.
+:::
+:::
+
+Stephen Few revisou o próprio uso desse tipo de gráfico e concluiu não conhecer caso em que não haja solução melhor (FEW, 2008).
+
+::: {.destaque .decisao}
+E mesmo duas linhas que sobem juntas não mostram que o anúncio **causou** a venda. Para isso é preciso comparar com quem não viu o anúncio.
+:::
+
+## O gráfico que diz o que mostrar
+
+::: {.frase}
+TransNorte: a maioria chega em até 3 dias, mas 15% passam do prazo
+:::
+
+{{< include _explorar-fig-final.qmd >}}
+
+::: {.fonte}
+Proporção das 40 entregas, por faixa de prazo. Fonte: `entregas.csv`, dados fictícios deste capítulo.
+:::
+
+::: {.cartoes}
+::: {}
+**Título com a conclusão**\
+e não com o nome da coluna
+:::
+::: {.c-pessoa}
+**Uma cor para o problema**\
+cinza para o contexto
+:::
+::: {.c-ok}
+**Rótulo no próprio dado e fonte**\
+sem legenda para decifrar
+:::
+:::
+
+## Desafio: duas equipes de suporte
+
+Baixe a [pasta do desafio](../desafios/explorar.zip): 100 chamados de duas equipes, com o tempo de solução em horas. O prazo é de **12 horas**.
+
+1. Antes de calcular, desenhe: peça um gráfico com **um ponto por chamado**.
+2. Peça um `resposta.csv` com as colunas `equipe`, `media`, `mediana` e `acima_do_prazo` (número de chamados).
+3. Peça: "execute conferir.py e mostre a saída".
+4. Faça o gráfico final com título-conclusão, rótulos e fonte.
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere". O título e a recomendação de qual equipe precisa de ajuda são seus e não são conferidos por programa.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Análise exploratória | Examinar e desenhar os dados antes de testar ideias |
+| Média | Soma dividida pela quantidade |
+| Mediana | Valor central da lista em ordem |
+| Quartil e amplitude interquartil | Cortes em quatro partes; largura da metade central |
+| Atípico | Valor muito afastado dos demais, a investigar |
+| Fator de distorção | Efeito no desenho dividido pelo efeito nos dados |
+| Título-conclusão | Título que afirma o que o gráfico mostra |
+
+## Referências
+
+::: {.referencias style="overflow-wrap:anywhere"}
+ANSCOMBE, F. J. Graphs in statistical analysis. **The American Statistician**, v. 27, n. 1, p. 17-21, 1973. DOI: 10.1080/00031305.1973.10478966.
+
+CLEVELAND, William S.; McGILL, Robert. Graphical perception: theory, experimentation, and application to the development of graphical methods. **Journal of the American Statistical Association**, v. 79, n. 387, p. 531-554, 1984. DOI: 10.1080/01621459.1984.10478080.
+
+FEW, Stephen. Dual-scaled axes in graphs: are they ever the best solution? **Visual Business Intelligence Newsletter**, [*S. l.*]: Perceptual Edge, Mar. 2008. Disponível em: <https://www.perceptualedge.com/articles/visual_business_intelligence/dual-scaled_axes.pdf>. Acesso em: 24 dez. 2026.
+
+TUFTE, Edward R. **The visual display of quantitative information**. Cheshire: Graphics Press, 1983.
+
+TUKEY, John W. **Exploratory data analysis**. Reading: Addison-Wesley, 1977.
+:::

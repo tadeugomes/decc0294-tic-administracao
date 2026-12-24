@@ -15,15 +15,15 @@ for i, x in enumerate((-0.5, 0.05, 0.6)):
 rot_ler = texto("1. Ler", (LER[0], LER[1] - 1.8, 0.4), 0.6)
 
 ferramenta = vazio("ferramenta", AGIR)
-caixa((1.9, 1.0, 0.8), (0, 0, 0.4), "tinta", ferramenta, raio=0.2)
+caixa((1.9, 1.0, 0.8), (0, 0, 0.4), "violeta", ferramenta, raio=0.2)
 caixa((0.5, 0.5, 0.35), (-0.45, 0, 0.95), "cinza", ferramenta)
 caixa((0.5, 0.5, 0.35), (0.45, 0, 0.95), "cinza", ferramenta)
 rot_agir = texto("2. Agir", (AGIR[0] + 2.2, AGIR[1], 0.8), 0.6)
 
 tela = vazio("tela", VER)
-caixa((2.6, 0.2, 1.7), (0, 0.4, 1.0), "tinta", tela)
+caixa((2.6, 0.2, 1.7), (0, 0.4, 1.0), "escuro", tela)
 caixa((2.3, 0.05, 1.4), (0, 0.28, 1.0), "folha", tela, raio=0)
-caixa((0.6, 0.6, 0.12), (0, 0.4, 0.06), "tinta", tela)
+caixa((0.6, 0.6, 0.12), (0, 0.4, 0.06), "escuro", tela)
 rot_ver = texto("3. Observar", (VER[0], VER[1] - 1.8, 0.4), 0.6)
 resultado = texto("soma: 18.950\ndeclarado: 18.450", (VER[0], VER[1] - 0.05, 1.35), 0.3, "risco")
 visivel(resultado, 6.2)

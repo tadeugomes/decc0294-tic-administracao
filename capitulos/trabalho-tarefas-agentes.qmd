@@ -1,0 +1,508 @@
+---
+title: "Trabalho, tarefas e agentes"
+subtitle: "O que muda num cargo quando a máquina passa a agir"
+title-slide-attributes:
+  data-background-image: ../midia/capas/trabalho-tarefas-agentes.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/trabalho-tarefas-agentes.jpg){.capa fig-alt="Um painel de tarefas: algumas voam para um modelo de inteligência artificial, outras ficam com uma pessoa, ao lado de uma balança."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/trabalho-tarefas-agentes.html){.botao}
+:::
+
+## A pergunta da diretora {#o-caso}
+
+Marina é assistente administrativa numa distribuidora (caso fictício). A diretora pergunta: **"com um agente de IA, quanto do trabalho dela a máquina faz?"**
+
+```{=html}
+<style>
+.tta-horas { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: .15em .7em; align-items: center; font-size: .8em; margin: .4em 0; line-height: 1.35; }
+.tta-horas i { display: block; height: .85em; border-radius: 6px; background: var(--pessoa); font-style: normal; }
+.tta-horas > span:nth-child(2n) { display: flex; align-items: center; gap: .5em; }
+.tta-horas b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reveal .tta-quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+</style>
+<div class="tta-horas" role="img" aria-label="Horas por semana da Marina: lançar notas fiscais 8, responder dúvidas 7, conferir notas 6, cotar material 6, relatório semanal 4, resolver pagamentos 4, e-mails de cobrança 3, aprovar pagamentos 2.">
+<span>Lançar notas fiscais no sistema</span><span><i style="width:80%"></i><b>8 h</b></span>
+<span>Responder dúvidas sobre pedidos</span><span><i style="width:70%"></i><b>7 h</b></span>
+<span>Conferir notas com os pedidos de compra</span><span><i style="width:60%"></i><b>6 h</b></span>
+<span>Cotar material com fornecedores</span><span><i style="width:60%"></i><b>6 h</b></span>
+<span>Montar o relatório semanal de gastos</span><span><i style="width:40%"></i><b>4 h</b></span>
+<span>Resolver pagamento atrasado</span><span><i style="width:40%"></i><b>4 h</b></span>
+<span>Redigir e-mails de cobrança</span><span><i style="width:30%"></i><b>3 h</b></span>
+<span>Aprovar pagamentos até o limite</span><span><i style="width:20%"></i><b>2 h</b></span>
+</div>
+```
+
+::: {.fonte}
+Semana de 40 horas. Dados fictícios. Elaboração própria.
+:::
+
+## Quanto do cargo passou para a máquina? {.pergunta background-color="#101a33"}
+
+Um agente passa a fazer duas tarefas inteiras: **lançar as notas** (8 h) e **montar o relatório** (4 h).
+
+::: {.cartoes}
+::: {}
+**A**
+
+[O cargo inteiro]{.frase}
+:::
+::: {}
+**B**
+
+[25%]{.frase}
+:::
+::: {}
+**C**
+
+[30%]{.frase}
+:::
+:::
+
+Aposte antes de abrir.
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**C**, se a medida for o tempo: 12 das 40 horas. Contando tarefas, são 2 de 8 (25%). O cargo continua: sobram 28 horas, e entra uma tarefa nova, **conferir o agente**. Se ela tomar 2 horas, a semana ganha 10.
+
+</details>
+
+## Cargo é um conjunto de tarefas
+
+::: {.destaque}
+**Tarefa** é uma unidade de trabalho com verbo e objeto, como *conferir as notas do mês*. O **cargo** reúne várias. A tecnologia costuma entrar em tarefas, não em cargos inteiros.
+:::
+
+::: {.versus}
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Rotina com regra explícita**
+
+Somar, classificar, copiar de um sistema para outro.
+
+O computador **substitui**.
+:::
+::: {.lado-pessoa}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Problema novo e conversa difícil**
+
+Descobrir a causa de um atraso, negociar um prazo.
+
+O computador **complementa**.
+:::
+:::
+
+::: {.fonte}
+Base: Autor, Levy e Murnane (2003). Exemplos: elaboração própria.
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** antes de perguntar "quem vai ser substituído?", liste as tarefas e as horas.
+:::
+
+## Experimente: decomponha o cargo {.palco background-color="#101a33"}
+
+{{< include _trabalho-tarefas-agentes-decompor.qmd >}}
+
+## Automatizar e apoiar
+
+::: {.versus}
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Automação**
+
+Você entrega a tarefa, e a máquina a conclui com pouca ida e volta.
+
+*"Gere o relatório semanal desta planilha."*
+
+Você confere o **resultado**.
+:::
+::: {.lado-violeta}
+![](../midia/icones/bolha.png){alt=""}
+
+**Apoio**
+
+Você e a máquina trabalham juntos: aprender, refinar, validar.
+
+*"Critique este e-mail de cobrança antes de eu enviar."*
+
+Você conduz **cada passo**.
+:::
+:::
+
+::: {.destaque}
+Em inglês, *automation* e *augmentation*. A diferença está em quem conduz a tarefa (APPEL *et al.*, 2026).
+:::
+
+::: {.fonte}
+Definições resumidas de Appel *et al.* (2026). Exemplos: elaboração própria.
+:::
+
+## Como se usa hoje: dois retratos
+
+```{=html}
+<style>
+.tta-uso { margin: .5em 0 1em; }
+.tta-uso p { margin: 0 0 .2em; font-weight: 700; }
+.tta-uso > div { display: flex; height: 2.4em; border-radius: 10px; overflow: hidden; color: #ffffff; font-weight: 700; line-height: 2.4em; text-align: center; white-space: nowrap; }
+.tta-uso i { font-style: normal; overflow: hidden; }
+</style>
+<div class="tta-uso">
+<p>Conversa no aplicativo</p>
+<div role="img" aria-label="No aplicativo de conversa: apoio 52 por cento, automação 45 por cento, outros 3 por cento."><i style="width:52%;background:#7a46e0">Apoio 52%</i><i style="width:45%;background:#3563ee">Automação 45%</i><i style="width:3%;background:#7f8db3"></i></div>
+</div>
+<div class="tta-uso">
+<p>Acesso por programação, usado por empresas em seus sistemas</p>
+<div role="img" aria-label="No acesso por programação: automação cerca de três quartos, restante um quarto."><i style="width:75%;background:#3563ee">Automação, cerca de 3 em cada 4</i><i style="width:25%;background:#7f8db3">Restante</i></div>
+</div>
+```
+
+::: {.fonte}
+Uso dos serviços de um único provedor, em novembro de 2025. Fonte: Appel *et al.* (2026).
+:::
+
+::: {.destaque .decisao}
+**Leitura:** quando a tarefa entra num sistema da empresa, predomina a entrega inteira à máquina. O gráfico mostra uso de um serviço, e não o mercado de trabalho.
+:::
+
+## O que muda quando a máquina age
+
+**Só a pessoa**
+
+::: {.fluxo}
+::: {.c-pessoa}
+**Abre** as notas
+:::
+::: {.c-pessoa}
+**Confere** com os pedidos
+:::
+::: {.c-pessoa}
+**Anota** as diferenças
+:::
+::: {.c-pessoa}
+**Cobra** o fornecedor
+:::
+:::
+
+**Com um agente**
+
+::: {.fluxo}
+::: {}
+[O agente]{.maquina} **abre** as notas
+:::
+::: {}
+[O agente]{.maquina} **confere** com os pedidos
+:::
+::: {}
+[O agente]{.maquina} **grava** a lista de diferenças
+:::
+::: {.c-pessoa}
+[A pessoa]{.pessoa} **verifica** e decide se cobra
+:::
+:::
+
+::: {.destaque .decisao}
+**O trabalho da pessoa muda de lugar:** escolher o que delegar, descrever o pedido, discernir o que saiu e agir com diligência. Com o agente, o erro pode virar **ação**.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Três destinos para cada tarefa
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Automatizar**
+
+A máquina faz. A pessoa confere por amostra.
+
+*Consolidar as folhas de ponto.*
+:::
+::: {.c-violeta}
+![](../midia/icones/lupa.png){alt=""}
+
+**Apoiar**
+
+A máquina prepara. A pessoa decide.
+
+*Comparar três propostas.*
+:::
+::: {.c-pessoa}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Manter**
+
+A pessoa faz. A máquina fica fora.
+
+*Comunicar um desligamento.*
+:::
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Quatro perguntas para classificar
+
+::: {.cartoes .tta-quatro}
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Repete?**
+
+Uma vez por ano ou várias por dia?
+:::
+::: {}
+![](../midia/icones/contrato.png){alt=""}
+
+**Tem regra?**
+
+O critério cabe em cinco linhas escritas?
+:::
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**Há dado?**
+
+Está em arquivo ou na cabeça de alguém?
+:::
+::: {.c-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**Se errar?**
+
+Quem sofre, e dá para desfazer?
+:::
+:::
+
+::: {.destaque .decisao}
+Três "sim" e erro barato: **automatizar**. Preparação longa com julgamento no fim: **apoiar**. Erro caro ou que não se desfaz: uma pessoa **decide**, mesmo que a máquina prepare.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Exposição não é substituição
+
+::: {.numeros}
+::: {}
+[25%]{.numerao}
+
+do emprego mundial está em ocupações com alguma exposição à IA generativa
+:::
+::: {}
+[3,3%]{.numerao}
+
+está no grau mais alto de exposição
+:::
+::: {}
+[80%]{.numerao}
+
+dos trabalhadores dos EUA teriam ao menos 10% das tarefas afetadas
+:::
+::: {}
+[19%]{.numerao}
+
+teriam ao menos metade das tarefas afetadas
+:::
+:::
+
+::: {.fonte}
+Dois primeiros números: Gmyrek *et al.* (2025). Dois últimos: Eloundou *et al.* (2023). Métodos diferentes, que não se somam.
+:::
+
+**Exposição** é a parcela do trabalho que um modelo poderia fazer ou acelerar, estimada tarefa por tarefa. Não é demissão medida.
+
+::: {.destaque .decisao}
+**Na gestão:** exposição indica onde olhar primeiro. Custo, norma, responsabilidade e conferência definem o que de fato muda.
+:::
+
+## O efeito medido numa empresa
+
+Assistente de IA para **5.172 atendentes** de suporte. A medida foi o número de casos resolvidos por hora.
+
+::: {.numeros}
+::: {}
+[+15%]{.numerao}
+
+em média
+:::
+::: {.c-ok}
+**Menos experientes**
+
+mais rápidos **e** com mais qualidade
+:::
+::: {.c-risco}
+**Mais experientes**
+
+pouco ganho de velocidade e **pequena queda** de qualidade
+:::
+:::
+
+::: {.fonte}
+Fonte: Brynjolfsson, Li e Raymond (2025).
+:::
+
+**Em números:** uma equipe que resolve 200 casos por hora passaria a 230, se repetisse a média do estudo.
+
+::: {.destaque .decisao}
+**Decisão de gestão:** a média esconde quem ganha e quem perde. Medir por grupo antes de estender a ferramenta a todos.
+:::
+
+## A fronteira é irregular
+
+```{=html}
+<div>
+<svg viewBox="0 0 900 340" style="display:block;width:100%;max-width:1040px;margin:0 auto;font-weight:700;font-size:23px" role="img" aria-label="Esquema: uma fronteira recortada separa o que a máquina faz bem do que ela erra. Duas tarefas parecidas, resumir um contrato e achar o que falta nele, ficam em lados diferentes.">
+  <polygon points="10,10 500,10 440,75 590,115 420,160 540,215 400,250 480,330 10,330" style="fill:var(--maquina);opacity:.22"></polygon>
+  <polyline points="500,10 440,75 590,115 420,160 540,215 400,250 480,330" style="fill:none;stroke:var(--maquina);stroke-width:6;stroke-linejoin:round"></polyline>
+  <text x="30" y="46" style="fill:var(--maquina)">Dentro: a máquina ajuda</text>
+  <text x="888" y="46" text-anchor="end" style="fill:var(--risco)">Fora: ela erra</text>
+  <g style="fill:var(--ok)"><circle cx="45" cy="105" r="11"></circle><circle cx="45" cy="180" r="11"></circle><circle cx="45" cy="270" r="11"></circle></g>
+  <g style="fill:var(--risco)"><circle cx="615" cy="115" r="11"></circle><circle cx="565" cy="215" r="11"></circle><circle cx="515" cy="282" r="11"></circle></g>
+  <g style="fill:currentColor">
+    <text x="67" y="113">Redigir o anúncio do produto</text>
+    <text x="67" y="188">Listar ideias de promoção</text>
+    <text x="67" y="278">Resumir o contrato</text>
+    <text x="637" y="123">Achar a causa da queda</text>
+    <text x="587" y="223">Dizer o que não consta</text>
+    <text x="537" y="290">Achar o que falta no contrato</text>
+  </g>
+</svg>
+</div>
+```
+
+::: {.fonte}
+Esquema com exemplos fictícios, a partir da ideia de Dell'Acqua *et al.* (2023).
+:::
+
+Num experimento com **758 consultores**, nas tarefas dentro da fronteira, quem usou IA fez **12,2% mais tarefas**, **25,1% mais rápido** e com nota de qualidade mais de **40% maior**. Numa tarefa fora dela, acertou **19 pontos percentuais menos**.
+
+## Atenção: parece igual, e não é
+
+::: {.destaque .atencao}
+**O erro:** achar que, se a máquina acertou a tarefa fácil para você, vai acertar a parecida. A dificuldade para uma pessoa **não prevê** a dificuldade para o modelo.
+:::
+
+**Por que acontece:** a resposta errada vem com a mesma fluência da certa. Quem vê três acertos seguidos para de conferir.
+
+::: {.cartoes}
+::: {.c-ok}
+![](../midia/icones/alvo.png){alt=""}
+
+**Teste antes**
+
+Use um caso cuja resposta você já sabe.
+:::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Confira amostra**
+
+Também depois que "já funciona".
+:::
+::: {.c-ok}
+![](../midia/icones/folha.png){alt=""}
+
+**Peça o caminho**
+
+De qual arquivo e de qual linha veio o dado?
+:::
+:::
+
+::: {.fonte}
+Base: Dell'Acqua *et al.* (2023). Recomendações: elaboração própria.
+:::
+
+## O que continua com a pessoa
+
+::: {.cartoes .tta-quatro}
+::: {.c-pessoa}
+![](../midia/icones/alvo.png){alt=""}
+
+**Definir**
+
+O que precisa ser feito e para quê.
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**Conferir**
+
+Se o resultado bate com a fonte.
+:::
+::: {.c-pessoa}
+![](../midia/icones/balanca.png){alt=""}
+
+**Decidir**
+
+Quem é contratado, pago ou recusado.
+:::
+::: {.c-pessoa}
+![](../midia/icones/contrato.png){alt=""}
+
+**Responder**
+
+Assinar e explicar a decisão a quem foi afetado.
+:::
+:::
+
+::: {.destaque}
+A LGPD dá ao titular o direito de **solicitar a revisão** de decisões tomadas unicamente com base em tratamento automatizado que afetem seus interesses (BRASIL, 2018, art. 20).
+:::
+
+**Em RH:** recusar um currículo só pela nota de um programa é o tipo de decisão que pode ser contestada.
+
+## Desafio: o mapa de um cargo real
+
+Baixe a [pasta do desafio](../desafios/trabalho-tarefas-agentes.zip), descompacte e abra num agente com acesso **apenas a essa pasta**. Escreva o cargo sem nomes de pessoas ou empresas.
+
+1. Escreva em `mapa.csv` pelo menos **8 tarefas**, com as horas por semana.
+2. Peça ao agente as quatro notas e um destino para cada uma, sem mudar o texto das tarefas.
+3. Revise linha a linha e escreva **você** a justificativa.
+4. Peça: "execute conferir.py e mostre a saída".
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere" e mostra as horas por destino. Acrescente três linhas suas: o que fazer com as horas liberadas.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Tarefa | Unidade de trabalho com verbo e objeto |
+| Cargo | Conjunto de tarefas atribuído a uma pessoa |
+| Automação | A máquina conclui a tarefa com pouca ida e volta |
+| Apoio | Pessoa e máquina constroem o resultado juntas |
+| Exposição | Parcela do trabalho que um modelo poderia fazer ou acelerar |
+| Fronteira irregular | Limite desigual entre o que a máquina faz bem e o que erra |
+| IA generativa | Modelos que produzem texto, imagem, áudio ou código novos |
+
+## Referências
+
+::: {.referencias}
+APPEL, Ruth *et al*. **Anthropic Economic Index report**: economic primitives. [*S. l.*]: Anthropic, 15 Jan. 2026. Disponível em: <https://www.anthropic.com/research/anthropic-economic-index-january-2026-report>. Acesso em: 24 dez. 2026.
+
+AUTOR, David H.; LEVY, Frank; MURNANE, Richard J. The skill content of recent technological change: an empirical exploration. **The Quarterly Journal of Economics**, v. 118, n. 4, p. 1279-1333, 2003.
+
+BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Disponível em: <https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm>. Acesso em: 24 dez. 2026.
+
+BRYNJOLFSSON, Erik; LI, Danielle; RAYMOND, Lindsey. Generative AI at work. **The Quarterly Journal of Economics**, v. 140, n. 2, p. 889-942, 2025. Disponível em: <https://arxiv.org/abs/2304.11771>. Acesso em: 24 dez. 2026.
+
+DELL'ACQUA, Fabrizio *et al*. **Navigating the jagged technological frontier**: field experimental evidence of the effects of AI on knowledge worker productivity and quality. Boston: Harvard Business School, 2023. (Working Paper, 24-013). Disponível em: <https://ssrn.com/abstract=4573321>. Acesso em: 24 dez. 2026.
+
+ELOUNDOU, Tyna *et al*. **GPTs are GPTs**: an early look at the labor market impact potential of large language models. [*S. l.*]: arXiv, 2023. Disponível em: <https://arxiv.org/abs/2303.10130>. Acesso em: 24 dez. 2026.
+
+GMYREK, Paweł *et al*. **Generative AI and jobs**: a refined global index of occupational exposure. Geneva: ILO, 2025. (ILO Working Paper, 140). DOI: 10.54394/HETP0387.
+:::

@@ -1,0 +1,17 @@
+Regras da copa (dados fictícios)
+
+Estoque mínimo e forma de venda de cada item:
+
+cafe:     mínimo 30 pacotes; o fornecedor vende caixa com 12; R$ 180,00 a caixa
+acucar:   mínimo 20 kg;      fardo com 10;                    R$ 45,00 o fardo
+copos:    mínimo 40 pacotes; caixa com 50;                    R$ 120,00 a caixa
+filtro:   mínimo 10 caixas;  lote com 6;                      R$ 54,00 o lote
+cha:      mínimo 8 caixas;   lote com 12;                     R$ 96,00 o lote
+adocante: mínimo 6 frascos;  lote com 4;                      R$ 32,00 o lote
+
+Repõe-se somente o item com saldo abaixo do mínimo.
+Compra-se o menor número de embalagens fechadas que leve o saldo ao mínimo ou acima.
+O teto da compra é R$ 600,00. Se o total passar, ninguém compra antes de falar com a coordenação.
+
+Formato do pedido (arquivo pedido.csv):
+item,embalagens,unidades,valor

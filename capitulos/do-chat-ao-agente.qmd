@@ -1,9 +1,14 @@
 ---
 title: "Do chat ao agente"
 subtitle: "Quando a máquina deixa de só responder e passa a agir"
+title-slide-attributes:
+  data-background-image: ../midia/capas/do-chat-ao-agente.jpg
+  data-background-size: cover
 ---
 
 ::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/do-chat-ao-agente.jpg){.capa fig-alt="Um modelo de inteligência artificial no centro de uma oficina, com pasta de arquivos, ferramentas e uma pessoa."}
+
 [Apresentar este capítulo](../apresentacao/capitulos/do-chat-ao-agente.html){.botao}
 :::
 
@@ -21,11 +26,37 @@ O setor de compras precisa mobiliar uma sala. Chegaram três propostas, cada uma
 **Qual é a mais barata?** Pelos totais declarados, a Beta. Guarde essa resposta: o capítulo vai testá-la.
 :::
 
-## Preveja: quem faz cada passo?
+## Quem faz cada passo? {.pergunta background-color="#101a33"}
 
-Para responder, alguém precisa **abrir** os três arquivos, **somar** os itens, **comparar** a soma com o total declarado, **gravar** uma tabela e **decidir** de quem comprar.
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
 
-Numa conversa comum com um assistente de IA, quais desses passos a máquina faz? E um agente? Aposte antes de abrir.
+**Abrir** os arquivos
+:::
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Somar** os itens
+:::
+::: {}
+![](../midia/icones/lupa.png){alt=""}
+
+**Comparar** com o total
+:::
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Gravar** a tabela
+:::
+::: {}
+![](../midia/icones/balanca.png){alt=""}
+
+**Decidir** a compra
+:::
+:::
+
+Quais a máquina faz numa conversa comum? E um agente? Aposte antes de abrir.
 
 <details>
 <summary>Abrir a resposta</summary>
@@ -39,7 +70,7 @@ Numa conversa comum com um assistente de IA, quais desses passos a máquina faz?
 
 </details>
 
-## Conversa e agente, lado a lado
+## Conversa e agente, lado a lado {.palco background-color="#101a33"}
 
 ```{=html}
 <video class="cena" src="../midia/conversa-e-agente.mp4" poster="../midia/conversa-e-agente.jpg" controls muted loop playsinline data-autoplay preload="metadata" aria-label="Animação. Na conversa, a pessoa leva a folha ao modelo e traz a resposta até a pasta. No modo agente, a pessoa faz um pedido, o modelo lê os arquivos da pasta, grava o resultado e a pessoa confere."></video>
@@ -67,12 +98,34 @@ Agentes são sistemas em que o modelo de linguagem **conduz o próprio processo 
 
 ## O que muda na prática
 
-| | Conversa | Agente |
-|---|---|---|
-| Quem abre os arquivos | A pessoa anexa o que escolher | A máquina procura na pasta |
-| Onde fica o resultado | Na tela da conversa | Num arquivo da pasta |
-| O que dá para conferir | A resposta | A resposta, os passos e os arquivos alterados |
-| O que pode dar errado | Texto errado | Texto errado e **ação** errada |
+::: {.versus}
+::: {}
+![](../midia/icones/bolha.png){alt=""}
+
+**Conversa**
+
+A pessoa anexa o que escolher.
+
+O resultado fica na tela.
+
+Dá para conferir a resposta.
+
+O risco é um **texto** errado.
+:::
+::: {.lado-violeta}
+![](../midia/icones/ferramenta.png){alt=""}
+
+**Agente**
+
+A máquina procura na pasta.
+
+O resultado vira arquivo.
+
+Dá para conferir resposta, passos e arquivos.
+
+O risco é texto **e ação** errados.
+:::
+:::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
@@ -84,14 +137,20 @@ Fonte: Elaboração própria.
 
 ::: {.fluxo}
 ::: {}
+![](../midia/icones/modelo.png){alt=""}
+
 **1. O modelo pede**\
 "Leia proposta-b.txt"
 :::
 ::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
 **2. O programa executa**\
 Abre o arquivo na pasta
 :::
 ::: {}
+![](../midia/icones/folha.png){alt=""}
+
 **3. O resultado volta**\
 O texto entra na conversa do modelo
 :::
@@ -99,7 +158,7 @@ O texto entra na conversa do modelo
 
 Ferramentas comuns: ler arquivo, gravar arquivo, executar um programa, pesquisar na web e consultar um sistema da organização. Para este último caso há o **MCP** (*Model Context Protocol*), um padrão aberto para conectar aplicações de IA a sistemas externos (MODEL CONTEXT PROTOCOL, [s. d.]).
 
-## O ciclo: ler, agir, observar
+## O ciclo: ler, agir, observar {.palco background-color="#101a33"}
 
 ```{=html}
 <video class="cena" src="../midia/ciclo-do-agente.mp4" poster="../midia/ciclo-do-agente.jpg" controls muted loop playsinline data-autoplay preload="metadata" aria-label="Animação. O modelo lê os arquivos, roda uma soma, observa que o total declarado não bate com os itens e pede permissão antes de gravar o comparativo."></video>
@@ -113,20 +172,38 @@ Fonte: Elaboração própria.
 
 ## O que o agente encontrou
 
-| Fornecedor | Total declarado (R\$) | Itens mais frete (R\$) | Diferença (R\$) |
-|---|---:|---:|---:|
-| Alfa Móveis | 18.700,00 | **18.700,00** | 0,00 |
-| Beta Comercial | 18.450,00 | **18.950,00** | [500,00]{.risco} |
-| Gama Escritórios | 19.230,00 | **19.230,00** | 0,00 |
+::: {.numeros}
+::: {.c-ok}
+**Alfa Móveis**
+
+[18.700]{.numerao}
+
+declarado 18.700 · confere
+:::
+::: {.c-risco}
+**Beta Comercial**
+
+[18.950]{.numerao}
+
+declarado 18.450 · **R\$ 500 a mais**
+:::
+::: {}
+**Gama Escritórios**
+
+[19.230]{.numerao}
+
+declarado 19.230 · confere
+:::
+:::
 
 ::: {.fonte}
-Fonte: propostas fictícias deste capítulo.
+Itens mais frete, em reais. Fonte: propostas fictícias deste capítulo.
 :::
 
 ::: {.destaque .decisao}
 **A resposta mudou.** Pelo total declarado, a Beta. Pela soma, a Alfa, R\$ 250,00 abaixo da Beta.
 
-O agente **não corrige** a proposta de ninguém. Quem compra pede à Beta que confirme o valor por escrito antes de decidir.
+O agente **não corrige** a proposta de ninguém. Quem compra pede à Beta que confirme o valor por escrito.
 :::
 
 ## Experimente: você autoriza
@@ -135,14 +212,38 @@ O agente **não corrige** a proposta de ninguém. Quem compra pede à Beta que c
 
 ## Três níveis de permissão
 
-| Nível | O que o agente faz | Quando usar |
-|---|---|---|
-| **Só lê** | Lê e responde. Nada muda na pasta | Explorar um documento desconhecido |
-| **Pede antes de agir** | Cada gravação ou envio espera o seu "sim" | Ponto de partida para quase tudo |
-| **Age sozinho** | Executa sem parar | Tarefa repetida, já testada e fácil de desfazer |
+::: {.cartoes}
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Só lê**
+
+Lê e responde. Nada muda na pasta.
+
+Para explorar um documento desconhecido.
+:::
+::: {.c-pessoa}
+![](../midia/icones/cadeado.png){alt=""}
+
+**Pede antes de agir**
+
+Cada gravação ou envio espera o seu "sim".
+
+Ponto de partida para quase tudo.
+:::
+::: {.c-risco}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Age sozinho**
+
+Executa sem parar.
+
+Só para tarefa repetida, testada e fácil de desfazer.
+:::
+:::
 
 ::: {.destaque .decisao}
-**Regra:** quanto mais difícil desfazer a ação, mais ela precisa da aprovação de uma pessoa. Apagar um arquivo, enviar uma mensagem e pagar uma conta não são a mesma coisa que ler.
+**Regra:** quanto mais difícil desfazer a ação, mais ela precisa da aprovação de uma pessoa.
 :::
 
 ::: {.fonte}
@@ -185,19 +286,37 @@ Fonte: Elaboração própria.
 
 ## Quando não usar um agente
 
-A recomendação é buscar a solução mais simples possível e só aumentar a complexidade quando necessário (SCHLUNTZ; ZHANG, 2024). O agente custa mais, e o erro de um passo pode se acumular nos seguintes.
+Buscar a solução mais simples e só aumentar a complexidade quando necessário (SCHLUNTZ; ZHANG, 2024). O agente custa mais, e o erro de um passo se acumula nos seguintes.
 
-| Situação | Use |
-|---|---|
-| Uma pergunta, um texto, uma explicação | **Conversa** |
-| Os mesmos passos todas as vezes | **Fluxo fixo**: modelo e ferramentas seguem um caminho definido em programa |
-| Os passos dependem do que se encontra no caminho | **Agente** |
+::: {.cartoes}
+::: {}
+![](../midia/icones/bolha.png){alt=""}
+
+**Conversa**
+
+Uma pergunta, um texto, uma explicação.
+:::
+::: {.c-ok}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Fluxo fixo**
+
+Os mesmos passos todas as vezes, num caminho definido em programa.
+:::
+::: {.c-violeta}
+![](../midia/icones/rede.png){alt=""}
+
+**Agente**
+
+Os passos dependem do que se encontra no caminho.
+:::
+:::
 
 ::: {.fonte}
 Fonte: adaptado de Schluntz e Zhang (2024).
 :::
 
-## Preveja: conversa, fluxo ou agente?
+## Conversa, fluxo ou agente? {.pergunta background-color="#101a33"}
 
 1. Deixar mais cordial um e-mail de cobrança.
 2. Gerar todo mês o mesmo relatório de vendas, da mesma planilha.

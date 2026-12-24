@@ -1,0 +1,97 @@
+```{=html}
+<style>
+#cf-temp .cf-frase { display: flex; flex-wrap: wrap; gap: .3em; align-items: center; min-height: 2em; font-size: 1.15em; font-weight: 700; margin: .2em 0 .5em; }
+#cf-temp .cf-frase span { background: var(--linha); border-radius: 8px; padding: 0 .45em; }
+#cf-temp .cf-frase span.nova { background: var(--pessoa); color: #101a33; }
+#cf-temp .cf-frase span.vaga { background: none; border: 2px dashed var(--linha); min-width: 3em; }
+#cf-temp .cf-barras { display: grid; grid-template-columns: minmax(5em, auto) minmax(0, 1fr) 6.5em; gap: .22em .6em; align-items: center; min-height: 9em; align-content: start; }
+#cf-temp .cf-barras i { display: block; height: 1em; border-radius: 6px; background: var(--maquina); transition: width .25s; min-width: 2px; }
+#cf-temp .cf-barras em { font-style: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#cf-temp input[type="range"] { width: 12em; max-width: 100%; vertical-align: middle; }
+#cf-temp .cf-msg { min-height: 1.4em; margin: .3em 0 0; line-height: 1.3; }
+</style>
+<div class="sim" id="cf-temp" data-prevent-swipe>
+  <div class="sim-modos">
+    <label for="cf-t">Temperatura <output id="cf-tv">1,0</output></label>
+    <input type="range" id="cf-t" min="0.1" max="2" step="0.1" value="1">
+  </div>
+  <div class="cf-frase" id="cf-frase" aria-live="polite"></div>
+  <div class="cf-barras" id="cf-barras"></div>
+  <div class="sim-acoes">
+    <button type="button" id="cf-um">Sortear a próxima</button>
+    <button type="button" id="cf-cem">Sortear 100 vezes</button>
+    <button type="button" id="cf-zera">Recomeçar</button>
+  </div>
+  <p class="cf-msg" id="cf-msg" aria-live="polite"></p>
+</div>
+<p class="fonte">Simulação com probabilidades inventadas e fixas, sem modelo de linguagem por trás. Elaboração própria.</p>
+<script>
+(function () {
+  const inicio = ["O", "pedido", "de", "compra", "foi"];
+  const primeiro = [["aprovado", .58], ["enviado", .22], ["cancelado", .11], ["adiado", .07], ["cantado", .02]];
+  const segundo = [["pelo", .40], ["em", .27], ["ontem", .21], ["sem", .09], ["azul", .03]];
+  const terceiro = {
+    "pelo": [["gerente.", .55], ["setor.", .30], ["sistema.", .12], ["porteiro.", .03]],
+    "em": [["março.", .50], ["reunião.", .30], ["dezembro.", .17], ["silêncio.", .03]],
+    "ontem": [["cedo.", .60], ["mesmo.", .37], ["amanhã.", .03]],
+    "sem": [["assinatura.", .50], ["cotação.", .30], ["ressalvas.", .18], ["pressa.", .02]],
+    "azul": [["claro.", .70], ["marinho.", .28], ["ontem.", .02]]
+  };
+  const raiz = document.getElementById("cf-temp");
+  const controle = raiz.querySelector("#cf-t"), frase = raiz.querySelector("#cf-frase"), barras = raiz.querySelector("#cf-barras"), msg = raiz.querySelector("#cf-msg");
+  let escolhidas = [], contagem = null;
+  const virgula = v => v.toFixed(1).replace(".", ",");
+
+  function candidatos() {
+    const n = escolhidas.length;
+    const base = n === 0 ? primeiro : n === 1 ? segundo : n === 2 ? terceiro[escolhidas[1]] : null;
+    if (!base) return null;
+    const t = +controle.value;
+    const pesos = base.map(c => Math.pow(c[1], 1 / t));
+    const soma = pesos.reduce((a, b) => a + b, 0);
+    return base.map((c, i) => [c[0], pesos[i] / soma]);
+  }
+  function sortear(lista) {
+    let r = Math.random();
+    for (const c of lista) { r -= c[1]; if (r <= 0) return c[0]; }
+    return lista[lista.length - 1][0];
+  }
+  function desenhar() {
+    frase.innerHTML = inicio.concat(escolhidas).map((p, i) => "<span" + (i >= inicio.length ? ' class="nova"' : "") + ">" + p + "</span>").join("") + (escolhidas.length < 3 ? '<span class="vaga">&nbsp;</span>' : "");
+    const lista = candidatos();
+    barras.innerHTML = !lista ? "" : lista.map(c => {
+      const pct = 100 * c[1];
+      const n = contagem ? " · " + (contagem[c[0]] || 0) + "×" : "";
+      return "<b>" + c[0] + '</b><span><i style="width:' + pct.toFixed(1) + '%"></i></span><em>' + (pct < 1 ? "<1" : Math.round(pct)) + "%" + n + "</em>";
+    }).join("");
+    raiz.querySelector("#cf-um").disabled = raiz.querySelector("#cf-cem").disabled = !lista;
+    raiz.querySelector("#cf-tv").textContent = virgula(+controle.value);
+  }
+  function zerar() {
+    escolhidas = [];
+    contagem = null;
+    msg.textContent = "Baixe a temperatura para 0,1 e sorteie. Depois suba para 2,0.";
+    desenhar();
+  }
+  controle.oninput = () => { contagem = null; desenhar(); };
+  raiz.querySelector("#cf-zera").onclick = zerar;
+  raiz.querySelector("#cf-um").onclick = () => {
+    const lista = candidatos();
+    if (!lista) return;
+    escolhidas.push(sortear(lista));
+    contagem = null;
+    msg.textContent = escolhidas.length === 3 ? "Frase completa. Soa bem, mas nada foi conferido." : "A palavra escolhida passa a fazer parte do contexto.";
+    desenhar();
+  };
+  raiz.querySelector("#cf-cem").onclick = () => {
+    const lista = candidatos();
+    if (!lista) return;
+    contagem = {};
+    for (let i = 0; i < 100; i++) { const p = sortear(lista); contagem[p] = (contagem[p] || 0) + 1; }
+    msg.textContent = "Em 100 sorteios, saíram " + Object.keys(contagem).length + " continuações diferentes.";
+    desenhar();
+  };
+  zerar();
+})();
+</script>
+```

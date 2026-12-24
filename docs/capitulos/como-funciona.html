@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Como um modelo de linguagem funciona – Tecnologia, dados e IA na gestão</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../capitulos/do-chat-ao-agente.html" rel="next">
+<link href="../capitulos/trabalho-tarefas-agentes.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c040bd6396e57aa4b0a577a4e93a0eda.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c01bd504d3935e8142db963da33ce78e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c040bd6396e57aa4b0a577a4e93a0eda.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/trabalho-tarefas-agentes.html">Entender a máquina</a></li><li class="breadcrumb-item"><a href="../capitulos/como-funciona.html"><span class="chapter-title">Como um modelo de linguagem funciona</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Tecnologia, dados e IA na gestão</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/tadeugomes/decc0294-tic-administracao" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sobre este livro</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Entender a máquina</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/trabalho-tarefas-agentes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Trabalho, tarefas e agentes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/como-funciona.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Como um modelo de linguagem funciona</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/do-chat-ao-agente.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do chat ao agente</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Trabalhar com agentes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/delegar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Delegar: contexto, instruções e habilidades</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/conferir.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conferir: erro, fonte e teste</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/automatizar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conectar e automatizar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/proteger.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Proteger dados e pessoas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Dados como evidência</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/consulta.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do registro à consulta</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/explorar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Explorar e mostrar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/prever.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Prever, e até onde</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/escala.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ler em escala</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Decidir e construir</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/decidir.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Decidir com critério e assinar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/produto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do processo ao produto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/integrar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Integrar e apresentar</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/oficina.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Oficina: preparar o ambiente</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/estado-atual.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Estado atual das ferramentas e normas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#o-caso" id="toc-o-caso" class="nav-link active" data-scroll-target="#o-caso">O número que veio do nada</a></li>
+  <li><a href="#de-onde-veio-o-48" id="toc-de-onde-veio-o-48" class="nav-link" data-scroll-target="#de-onde-veio-o-48">De onde veio o 48?</a></li>
+  <li><a href="#a-esteira-de-tokens" id="toc-a-esteira-de-tokens" class="nav-link" data-scroll-target="#a-esteira-de-tokens">A esteira de tokens</a></li>
+  <li><a href="#token-o-pedaço-que-o-modelo-lê" id="toc-token-o-pedaço-que-o-modelo-lê" class="nav-link" data-scroll-target="#token-o-pedaço-que-o-modelo-lê">Token: o pedaço que o modelo lê</a></li>
+  <li><a href="#experimente-a-próxima-palavra" id="toc-experimente-a-próxima-palavra" class="nav-link" data-scroll-target="#experimente-a-próxima-palavra">Experimente: a próxima palavra</a></li>
+  <li><a href="#temperatura-quanto-arriscar" id="toc-temperatura-quanto-arriscar" class="nav-link" data-scroll-target="#temperatura-quanto-arriscar">Temperatura: quanto arriscar</a></li>
+  <li><a href="#treinamento-como-o-modelo-foi-formado" id="toc-treinamento-como-o-modelo-foi-formado" class="nav-link" data-scroll-target="#treinamento-como-o-modelo-foi-formado">Treinamento: como o modelo foi formado</a></li>
+  <li><a href="#atenção-ao-contexto-qual-banco" id="toc-atenção-ao-contexto-qual-banco" class="nav-link" data-scroll-target="#atenção-ao-contexto-qual-banco">Atenção ao contexto: qual “banco”?</a></li>
+  <li><a href="#experimente-o-mapa-dos-significados" id="toc-experimente-o-mapa-dos-significados" class="nav-link" data-scroll-target="#experimente-o-mapa-dos-significados">Experimente: o mapa dos significados</a></li>
+  <li><a href="#palavras-viram-posições" id="toc-palavras-viram-posições" class="nav-link" data-scroll-target="#palavras-viram-posições">Palavras viram posições</a></li>
+  <li><a href="#a-janela-de-contexto" id="toc-a-janela-de-contexto" class="nav-link" data-scroll-target="#a-janela-de-contexto">A janela de contexto</a></li>
+  <li><a href="#raciocínio-pensar-antes-de-responder" id="toc-raciocínio-pensar-antes-de-responder" class="nav-link" data-scroll-target="#raciocínio-pensar-antes-de-responder">Raciocínio: pensar antes de responder</a></li>
+  <li><a href="#além-do-texto-imagem-áudio-vídeo" id="toc-além-do-texto-imagem-áudio-vídeo" class="nav-link" data-scroll-target="#além-do-texto-imagem-áudio-vídeo">Além do texto: imagem, áudio, vídeo</a></li>
+  <li><a href="#por-que-erra-o-chute-é-premiado" id="toc-por-que-erra-o-chute-é-premiado" class="nav-link" data-scroll-target="#por-que-erra-o-chute-é-premiado">Por que erra: o chute é premiado</a></li>
+  <li><a href="#atenção-a-referência-que-parece-certa" id="toc-atenção-a-referência-que-parece-certa" class="nav-link" data-scroll-target="#atenção-a-referência-que-parece-certa">Atenção: a referência que parece certa</a></li>
+  <li><a href="#desafio-com-e-sem-o-documento" id="toc-desafio-com-e-sem-o-documento" class="nav-link" data-scroll-target="#desafio-com-e-sem-o-documento">Desafio: com e sem o documento</a></li>
+  <li><a href="#palavras-deste-capítulo" id="toc-palavras-deste-capítulo" class="nav-link" data-scroll-target="#palavras-deste-capítulo">Palavras deste capítulo</a></li>
+  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/trabalho-tarefas-agentes.html">Entender a máquina</a></li><li class="breadcrumb-item"><a href="../capitulos/como-funciona.html"><span class="chapter-title">Como um modelo de linguagem funciona</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Como um modelo de linguagem funciona</span></h1>
+<p class="subtitle lead">Por que escreve tão bem e ainda assim erra</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../midia/capas/como-funciona.jpg" class="capa img-fluid" alt="Uma esteira leva pedaços de texto até um modelo de inteligência artificial, que mostra candidatos ao próximo pedaço com barras de probabilidade."></p>
+<p><a href="../apresentacao/capitulos/como-funciona.html" class="botao">Apresentar este capítulo</a></p>
+<section id="o-caso" class="level2">
+<h2 class="anchored" data-anchor-id="o-caso">O número que veio do nada</h2>
+<p>Rafael cuida do estoque de um escritório (caso fictício). Ele pergunta ao assistente e <strong>esquece de anexar a planilha</strong>.</p>
+<style>
+.cf-balao { max-width: 34em; border-radius: 22px; padding: .45em 1em; margin: .5em 0; line-height: 1.35; }
+.cf-balao b { display: block; font-size: .75em; }
+.cf-balao.eu { margin-left: auto; background: #7a5200; color: #ffffff; border-bottom-right-radius: 4px; }
+.cf-balao.ia { background: #2a4bb8; color: #ffffff; border-bottom-left-radius: 4px; }
+</style>
+<div class="cf-balao eu"><b>Rafael</b>Quantas cadeiras precisamos repor este mês?</div>
+<div class="cf-balao ia"><b>Modelo</b>Recomendo repor 48 cadeiras, considerando o consumo médio dos últimos meses e uma margem de segurança.</div>
+<div class="fonte">
+<p>Diálogo ilustrativo. Elaboração própria.</p>
+</div>
+<div class="destaque decisao">
+<p>A frase é clara, educada e segura. <strong>Rafael pode assinar esse pedido?</strong></p>
+</div>
+</section>
+<section id="de-onde-veio-o-48" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="de-onde-veio-o-48">De onde veio o 48?</h2>
+<div class="cartoes">
+<div>
+<p><img src="../midia/icones/banco.png" class="img-fluid" alt=""></p>
+<p><strong>A</strong></p>
+<p>Do sistema de estoque da empresa</p>
+</div>
+<div>
+<p><img src="../midia/icones/folha.png" class="img-fluid" alt=""></p>
+<p><strong>B</strong></p>
+<p>De um arquivo de respostas prontas</p>
+</div>
+<div>
+<p><img src="../midia/icones/pecas.png" class="img-fluid" alt=""></p>
+<p><strong>C</strong></p>
+<p>De um cálculo do que costuma vir depois</p>
+</div>
+</div>
+<details>
+<summary>
+Abrir a resposta
+</summary>
+<p><strong>C.</strong> Sem planilha e sem ferramenta, o modelo não tinha dado algum de estoque. Ele produziu a continuação <strong>plausível</strong> para aquela pergunta, e um número plausível faz parte dela.</p>
+</details>
+</section>
+<section id="a-esteira-de-tokens" class="level2 palco" data-background-color="#101a33">
+<h2 class="palco anchored" data-background-color="#101a33" data-anchor-id="a-esteira-de-tokens">A esteira de tokens</h2>
+<video class="cena" src="../midia/esteira-de-tokens.mp4" poster="../midia/esteira-de-tokens.jpg" controls="" muted="" loop="" playsinline="" data-autoplay="" preload="metadata" aria-label="Animação. As peças O, pedido e foi chegam por uma esteira ao modelo. O modelo mostra três candidatos com probabilidades, aprovado, enviado e cancelado, escolhe um e o coloca na fila. O ciclo se repete."></video>
+<p>O modelo lê o texto, estima a chance de cada <strong>próximo pedaço</strong>, escolhe um e recomeça.</p>
+<div class="fonte">
+<p>Probabilidades ilustrativas. Elaboração própria.</p>
+</div>
+</section>
+<section id="token-o-pedaço-que-o-modelo-lê" class="level2">
+<h2 class="anchored" data-anchor-id="token-o-pedaço-que-o-modelo-lê">Token: o pedaço que o modelo lê</h2>
+<div class="destaque">
+<p><strong>Token</strong> é a unidade de texto que o modelo lê e produz. Pode ser uma palavra, parte dela ou um sinal. Dividir em partes menores que a palavra permite escrever até palavras raras (SENNRICH; HADDOW; BIRCH, 2016).</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.25em;margin:.6em 0;font-size:1.25em;font-weight:700;color:#101a33" role="img" aria-label="A frase O pregão eletrônico foi homologado dividida em pedaços.">
+<span style="background:#c3a3ff;border-radius:10px;padding:0 .45em">O</span>
+<span style="background:#8fb0ff;border-radius:10px;padding:0 .45em">preg</span>
+<span style="background:#7fd8ff;border-radius:10px;padding:0 .45em">ão</span>
+<span style="background:#ff9ac4;border-radius:10px;padding:0 .45em">eletr</span>
+<span style="background:#c3a3ff;border-radius:10px;padding:0 .45em">ônico</span>
+<span style="background:#8fb0ff;border-radius:10px;padding:0 .45em">foi</span>
+<span style="background:#7fd8ff;border-radius:10px;padding:0 .45em">homolog</span>
+<span style="background:#ff9ac4;border-radius:10px;padding:0 .45em">ado</span>
+<span style="background:#c3a3ff;border-radius:10px;padding:0 .45em">.</span>
+</div>
+<div class="fonte">
+<p>Divisão ilustrativa. Cada modelo tem o seu próprio divisor. Elaboração própria.</p>
+</div>
+<div class="numeros">
+<div>
+<p><span class="numerao">5</span></p>
+<p>palavras na frase</p>
+</div>
+<div>
+<p><span class="numerao">9</span></p>
+<p>tokens nesta divisão</p>
+</div>
+</div>
+<div class="destaque decisao">
+<p><strong>Na gestão:</strong> serviços por programação costumam cobrar por token. Mandar um contrato inteiro para perguntar uma cláusula custa mais que mandar a cláusula.</p>
+</div>
+</section>
+<section id="experimente-a-próxima-palavra" class="level2 palco" data-background-color="#101a33">
+<h2 class="palco anchored" data-background-color="#101a33" data-anchor-id="experimente-a-próxima-palavra">Experimente: a próxima palavra</h2>
+<style>
+#cf-temp .cf-frase { display: flex; flex-wrap: wrap; gap: .3em; align-items: center; min-height: 2em; font-size: 1.15em; font-weight: 700; margin: .2em 0 .5em; }
+#cf-temp .cf-frase span { background: var(--linha); border-radius: 8px; padding: 0 .45em; }
+#cf-temp .cf-frase span.nova { background: var(--pessoa); color: #101a33; }
+#cf-temp .cf-frase span.vaga { background: none; border: 2px dashed var(--linha); min-width: 3em; }
+#cf-temp .cf-barras { display: grid; grid-template-columns: minmax(5em, auto) minmax(0, 1fr) 6.5em; gap: .22em .6em; align-items: center; min-height: 9em; align-content: start; }
+#cf-temp .cf-barras i { display: block; height: 1em; border-radius: 6px; background: var(--maquina); transition: width .25s; min-width: 2px; }
+#cf-temp .cf-barras em { font-style: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#cf-temp input[type="range"] { width: 12em; max-width: 100%; vertical-align: middle; }
+#cf-temp .cf-msg { min-height: 1.4em; margin: .3em 0 0; line-height: 1.3; }
+</style>
+<div class="sim" id="cf-temp" data-prevent-swipe="">
+  <div class="sim-modos">
+    <label for="cf-t">Temperatura <output id="cf-tv">1,0</output></label>
+    <input type="range" id="cf-t" min="0.1" max="2" step="0.1" value="1">
+  </div>
+  <div class="cf-frase" id="cf-frase" aria-live="polite"></div>
+  <div class="cf-barras" id="cf-barras"></div>
+  <div class="sim-acoes">
+    <button type="button" id="cf-um">Sortear a próxima</button>
+    <button type="button" id="cf-cem">Sortear 100 vezes</button>
+    <button type="button" id="cf-zera">Recomeçar</button>
+  </div>
+  <p class="cf-msg" id="cf-msg" aria-live="polite"></p>
+</div>
+<p class="fonte">Simulação com probabilidades inventadas e fixas, sem modelo de linguagem por trás. Elaboração própria.</p>
+<script>
+(function () {
+  const inicio = ["O", "pedido", "de", "compra", "foi"];
+  const primeiro = [["aprovado", .58], ["enviado", .22], ["cancelado", .11], ["adiado", .07], ["cantado", .02]];
+  const segundo = [["pelo", .40], ["em", .27], ["ontem", .21], ["sem", .09], ["azul", .03]];
+  const terceiro = {
+    "pelo": [["gerente.", .55], ["setor.", .30], ["sistema.", .12], ["porteiro.", .03]],
+    "em": [["março.", .50], ["reunião.", .30], ["dezembro.", .17], ["silêncio.", .03]],
+    "ontem": [["cedo.", .60], ["mesmo.", .37], ["amanhã.", .03]],
+    "sem": [["assinatura.", .50], ["cotação.", .30], ["ressalvas.", .18], ["pressa.", .02]],
+    "azul": [["claro.", .70], ["marinho.", .28], ["ontem.", .02]]
+  };
+  const raiz = document.getElementById("cf-temp");
+  const controle = raiz.querySelector("#cf-t"), frase = raiz.querySelector("#cf-frase"), barras = raiz.querySelector("#cf-barras"), msg = raiz.querySelector("#cf-msg");
+  let escolhidas = [], contagem = null;
+  const virgula = v => v.toFixed(1).replace(".", ",");
+
+  function candidatos() {
+    const n = escolhidas.length;
+    const base = n === 0 ? primeiro : n === 1 ? segundo : n === 2 ? terceiro[escolhidas[1]] : null;
+    if (!base) return null;
+    const t = +controle.value;
+    const pesos = base.map(c => Math.pow(c[1], 1 / t));
+    const soma = pesos.reduce((a, b) => a + b, 0);
+    return base.map((c, i) => [c[0], pesos[i] / soma]);
+  }
+  function sortear(lista) {
+    let r = Math.random();
+    for (const c of lista) { r -= c[1]; if (r <= 0) return c[0]; }
+    return lista[lista.length - 1][0];
+  }
+  function desenhar() {
+    frase.innerHTML = inicio.concat(escolhidas).map((p, i) => "<span" + (i >= inicio.length ? ' class="nova"' : "") + ">" + p + "</span>").join("") + (escolhidas.length < 3 ? '<span class="vaga">&nbsp;</span>' : "");
+    const lista = candidatos();
+    barras.innerHTML = !lista ? "" : lista.map(c => {
+      const pct = 100 * c[1];
+      const n = contagem ? " · " + (contagem[c[0]] || 0) + "×" : "";
+      return "<b>" + c[0] + '</b><span><i style="width:' + pct.toFixed(1) + '%"></i></span><em>' + (pct < 1 ? "<1" : Math.round(pct)) + "%" + n + "</em>";
+    }).join("");
+    raiz.querySelector("#cf-um").disabled = raiz.querySelector("#cf-cem").disabled = !lista;
+    raiz.querySelector("#cf-tv").textContent = virgula(+controle.value);
+  }
+  function zerar() {
+    escolhidas = [];
+    contagem = null;
+    msg.textContent = "Baixe a temperatura para 0,1 e sorteie. Depois suba para 2,0.";
+    desenhar();
+  }
+  controle.oninput = () => { contagem = null; desenhar(); };
+  raiz.querySelector("#cf-zera").onclick = zerar;
+  raiz.querySelector("#cf-um").onclick = () => {
+    const lista = candidatos();
+    if (!lista) return;
+    escolhidas.push(sortear(lista));
+    contagem = null;
+    msg.textContent = escolhidas.length === 3 ? "Frase completa. Soa bem, mas nada foi conferido." : "A palavra escolhida passa a fazer parte do contexto.";
+    desenhar();
+  };
+  raiz.querySelector("#cf-cem").onclick = () => {
+    const lista = candidatos();
+    if (!lista) return;
+    contagem = {};
+    for (let i = 0; i < 100; i++) { const p = sortear(lista); contagem[p] = (contagem[p] || 0) + 1; }
+    msg.textContent = "Em 100 sorteios, saíram " + Object.keys(contagem).length + " continuações diferentes.";
+    desenhar();
+  };
+  zerar();
+})();
+</script>
+</section>
+<section id="temperatura-quanto-arriscar" class="level2">
+<h2 class="anchored" data-anchor-id="temperatura-quanto-arriscar">Temperatura: quanto arriscar</h2>
+<div class="destaque">
+<p><strong>Temperatura</strong> é um ajuste do sorteio. Baixa, concentra a escolha nos tokens mais prováveis. Alta, dá chance aos improváveis (HOLTZMAN <em>et al.</em>, 2020).</p>
+</div>
+<div class="versus">
+<div>
+<p><img src="../midia/icones/cadeado.png" class="img-fluid" alt=""></p>
+<p><strong>Baixa</strong></p>
+<p>Respostas parecidas entre si.</p>
+<p>Extrair dados, classificar pedidos, redigir texto padrão.</p>
+</div>
+<div class="lado-violeta">
+<p><img src="../midia/icones/rede.png" class="img-fluid" alt=""></p>
+<p><strong>Alta</strong></p>
+<p>Respostas variadas, com mais desvios.</p>
+<p>Levantar nomes para uma campanha ou ideias de pauta.</p>
+</div>
+</div>
+<div class="destaque atencao">
+<p>Temperatura baixa <strong>não torna a resposta verdadeira</strong>. Só faz o modelo repetir com mais constância o que já era provável, certo ou errado.</p>
+</div>
+<div class="fonte">
+<p>Fonte dos exemplos: elaboração própria.</p>
+</div>
+</section>
+<section id="treinamento-como-o-modelo-foi-formado" class="level2">
+<h2 class="anchored" data-anchor-id="treinamento-como-o-modelo-foi-formado">Treinamento: como o modelo foi formado</h2>
+<div class="fluxo">
+<div>
+<p><img src="../midia/icones/pecas.png" class="img-fluid" alt=""></p>
+<p><strong>1. Prever texto</strong><br>
+Em volume enorme, o modelo ajusta bilhões de números internos (<em>parâmetros</em>)</p>
+</div>
+<div>
+<p><img src="../midia/icones/bolha.png" class="img-fluid" alt=""></p>
+<p><strong>2. Seguir instruções</strong><br>
+Aprende com exemplos de pedidos e boas respostas escritos por pessoas</p>
+</div>
+<div>
+<p><img src="../midia/icones/balanca.png" class="img-fluid" alt=""></p>
+<p><strong>3. Preferências</strong><br>
+Pessoas comparam respostas, e o modelo é ajustado para as preferidas</p>
+</div>
+</div>
+<div class="fonte">
+<p>Base: Brown <em>et al.</em> (2020) e Ouyang <em>et al.</em> (2022).</p>
+</div>
+<p>O treinamento termina numa <strong>data de corte</strong>. O que mudou depois, e o que nunca foi publicado, como a política de compras da sua empresa, ele não aprendeu.</p>
+<div class="destaque decisao">
+<p><strong>Na gestão:</strong> para fato recente ou interno, <strong>entregue o documento</strong> ou dê ao agente acesso à fonte.</p>
+</div>
+</section>
+<section id="atenção-ao-contexto-qual-banco" class="level2">
+<h2 class="anchored" data-anchor-id="atenção-ao-contexto-qual-banco">Atenção ao contexto: qual “banco”?</h2>
+<div>
+<svg viewbox="0 0 900 290" style="display:block;width:100%;max-width:1040px;margin:0 auto;font-size:28px;font-weight:700" role="img" aria-label="Na frase O banco aprovou o crédito, a palavra banco se liga a crédito. Na frase Sentei no banco da praça, liga-se a praça.">
+  <g fill="none" style="stroke:var(--maquina)">
+    <path d="M170 75 Q 335 -20 500 75" stroke-width="10"></path>
+    <path d="M170 75 Q 240 30 310 75" stroke-width="4"></path>
+    <path d="M250 215 Q 335 120 420 215" stroke-width="10"></path>
+    <path d="M70 215 Q 160 160 250 215" stroke-width="4"></path>
+  </g>
+  <g text-anchor="middle" style="fill:currentColor">
+    <text x="60" y="108">O</text><text x="170" y="108" style="fill:var(--maquina)">banco</text><text x="310" y="108">aprovou</text><text x="405" y="108">o</text><text x="500" y="108">crédito.</text>
+    <text x="70" y="248">Sentei</text><text x="160" y="248">no</text><text x="250" y="248" style="fill:var(--maquina)">banco</text><text x="330" y="248">da</text><text x="420" y="248">praça.</text>
+  </g>
+  <g style="fill:currentColor;font-weight:400">
+    <text x="600" y="108">banco = instituição</text>
+    <text x="600" y="248">banco = assento</text>
+  </g>
+</svg>
+</div>
+<div class="fonte">
+<p>Esquema: a linha mais grossa indica a palavra que mais pesa na interpretação. Elaboração própria.</p>
+</div>
+<p>O modelo pondera, para cada pedaço, <strong>quanto os outros importam</strong>. Esse mecanismo, a <strong>atenção</strong>, é a base da arquitetura chamada <em>Transformer</em> (VASWANI <em>et al.</em>, 2017).</p>
+<div class="destaque decisao">
+<p><strong>Na gestão:</strong> escreva o contexto. “Feche o mês” pede coisas diferentes na contabilidade e nas vendas.</p>
+</div>
+</section>
+<section id="experimente-o-mapa-dos-significados" class="level2 palco" data-background-color="#101a33">
+<h2 class="palco anchored" data-background-color="#101a33" data-anchor-id="experimente-o-mapa-dos-significados">Experimente: o mapa dos significados</h2>
+<style>
+#cf-mapa canvas { display: block; width: 100%; height: 390px; cursor: grab; touch-action: none; border-radius: 12px; }
+#cf-mapa .cf-leg { display: inline-flex; flex-wrap: wrap; gap: .2em 1em; font-weight: 700; }
+#cf-mapa .cf-info { min-height: 1.4em; margin: .2em 0 0; line-height: 1.3; }
+@media (max-width: 600px) { #cf-mapa canvas { height: 320px; } }
+</style>
+<div class="sim" id="cf-mapa" data-prevent-swipe="">
+  <div class="sim-modos">
+    <label for="cf-palavra">Palavra</label>
+    <select id="cf-palavra"></select>
+    <button type="button" id="cf-gira" aria-pressed="true">Pausar o giro</button>
+    <span class="cf-leg"><span style="color:#33c9ff">● compras</span><span style="color:#c3a3ff">● pessoal</span><span style="color:#ff9ac4">● finanças</span><span style="color:#dbe37a">● praça</span></span>
+  </div>
+  <canvas id="cf-tela" tabindex="0" role="img" aria-label="Mapa em três dimensões em que palavras de sentido próximo ficam perto. Use as setas para girar e a lista para escolher uma palavra."></canvas>
+  <p class="cf-info" id="cf-info" aria-live="polite"></p>
+</div>
+<p class="fonte">Simulação: posições escolhidas à mão para mostrar a ideia. Num modelo real, são milhares de dimensões aprendidas no treinamento. Elaboração própria.</p>
+<script>
+(function () {
+  const cores = ["#33c9ff", "#c3a3ff", "#ff9ac4", "#dbe37a"];
+  const palavras = [
+    ["pedido", 0, -1.7, .6, .4], ["cotação", 0, -2.1, 0, -.2], ["fornecedor", 0, -1.2, .15, -.9], ["estoque", 0, -1.8, -.7, .7], ["nota fiscal", 0, -.8, .25, -.1],
+    ["salário", 1, .4, 1.7, -.5], ["férias", 1, -.6, 1.85, .5], ["admissão", 1, .8, 1.4, .5], ["treinamento", 1, -.1, 1.1, 1.2],
+    ["crédito", 2, .6, -.4, -1.4], ["juros", 2, 0, -1.0, -1.8], ["boleto", 2, -.5, -.4, -1.5], ["saldo", 2, 1.0, -1.1, -1.1],
+    ["banco", 2, 1.2, -.4, -.4],
+    ["praça", 3, 2.0, -.3, .8], ["árvore", 3, 1.9, .5, 1.5], ["jardim", 3, 1.3, 0, 1.8], ["calçada", 3, 2.1, -1.1, .9]
+  ];
+  const raiz = document.getElementById("cf-mapa");
+  const tela = raiz.querySelector("#cf-tela"), sel = raiz.querySelector("#cf-palavra"), info = raiz.querySelector("#cf-info"), botao = raiz.querySelector("#cf-gira");
+  const ctx = tela.getContext("2d");
+  let ay = .5, ax = -.25, giro = !window.matchMedia("(prefers-reduced-motion: reduce)").matches, arrasto = null, escolhida = 13, projetadas = [];
+  palavras.map((p, i) => [p[0], i]).sort((a, b) => a[0].localeCompare(b[0], "pt-BR")).forEach(p => sel.add(new Option(p[0], p[1])));
+  sel.value = escolhida;
+
+  const distancia = (a, b) => Math.hypot(a[2] - b[2], a[3] - b[3], a[4] - b[4]);
+  function vizinhas(i) {
+    return palavras.map((p, k) => [k, distancia(palavras[i], p)]).filter(v => v[0] !== i).sort((a, b) => a[1] - b[1]).slice(0, 3).map(v => v[0]);
+  }
+  function descrever() {
+    info.textContent = "Mais perto de “" + palavras[escolhida][0] + "”: " + vizinhas(escolhida).map(k => palavras[k][0]).join(", ") + "." + (palavras[escolhida][0] === "banco" ? " Fica entre finanças e praça: o resto da frase desempata." : "");
+  }
+  function desenhar() {
+    const w = tela.clientWidth, h = tela.clientHeight;
+    if (!w) return;
+    const d = 2;
+    if (tela.width !== w * d || tela.height !== h * d) { tela.width = w * d; tela.height = h * d; }
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const rx = w / 5.6, ry = h / 4.3;
+    projetadas = palavras.map(p => {
+      const x = p[2] * Math.cos(ay) + p[4] * Math.sin(ay);
+      const z = -p[2] * Math.sin(ay) + p[4] * Math.cos(ay);
+      const y0 = p[3] - .3;
+      const y = y0 * Math.cos(ax) - z * Math.sin(ax);
+      const z2 = y0 * Math.sin(ax) + z * Math.cos(ax);
+      const f = 6 / (6 - z2);
+      return { x: w / 2 + x * rx * f, y: h / 2 - y * ry * f, z: z2, f: f };
+    });
+    const perto = vizinhas(escolhida), a = projetadas[escolhida];
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#ffffff";
+    perto.forEach(k => { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(projetadas[k].x, projetadas[k].y); ctx.stroke(); });
+    const base = w < 600 ? 13 : 23;
+    projetadas.map((p, i) => [p, i]).sort((u, v) => u[0].z - v[0].z).forEach(([p, i]) => {
+      const destaque = i === escolhida || perto.includes(i);
+      ctx.globalAlpha = destaque ? 1 : Math.max(.45, Math.min(1, .75 + p.z * .2));
+      ctx.fillStyle = cores[palavras[i][1]];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, (i === escolhida ? 12 : 8) * p.f, 0, 7);
+      ctx.fill();
+      ctx.font = (destaque ? "700 " : "400 ") + Math.round(base * p.f) + "px 'Source Sans 3', sans-serif";
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.fillText(palavras[i][0], p.x, p.y - 13 * p.f);
+    });
+    ctx.globalAlpha = 1;
+  }
+  function parar() { giro = false; botao.textContent = "Girar"; botao.setAttribute("aria-pressed", "false"); }
+  botao.onclick = () => {
+    giro = !giro;
+    botao.textContent = giro ? "Pausar o giro" : "Girar";
+    botao.setAttribute("aria-pressed", giro);
+  };
+  if (!giro) parar();
+  sel.onchange = () => { escolhida = +sel.value; descrever(); desenhar(); };
+  tela.onpointerdown = e => { arrasto = { x: e.clientX, y: e.clientY, andou: 0 }; try { tela.setPointerCapture(e.pointerId); } catch (erro) {} };
+  tela.onpointermove = e => {
+    if (!arrasto) return;
+    const dx = e.clientX - arrasto.x, dy = e.clientY - arrasto.y;
+    arrasto.andou += Math.abs(dx) + Math.abs(dy);
+    ay += dx * .008;
+    ax = Math.max(-1.1, Math.min(1.1, ax + dy * .008));
+    arrasto.x = e.clientX; arrasto.y = e.clientY;
+    if (arrasto.andou > 6) parar();
+    desenhar();
+  };
+  tela.onpointerup = e => {
+    if (arrasto && arrasto.andou <= 6) {
+      const r = tela.getBoundingClientRect(), k = tela.clientWidth / r.width;
+      const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+      let melhor = null, menor = 34;
+      projetadas.forEach((p, i) => { const q = Math.hypot(p.x - x, p.y - y - 6); if (q < menor) { menor = q; melhor = i; } });
+      if (melhor !== null) { escolhida = melhor; sel.value = melhor; parar(); descrever(); desenhar(); }
+    }
+    arrasto = null;
+  };
+  tela.onpointercancel = () => { arrasto = null; };
+  tela.onkeydown = e => {
+    const passos = { ArrowLeft: [-.2, 0], ArrowRight: [.2, 0], ArrowUp: [0, -.15], ArrowDown: [0, .15] };
+    if (!passos[e.key]) return;
+    e.preventDefault();
+    e.stopPropagation();
+    parar();
+    ay += passos[e.key][0];
+    ax = Math.max(-1.1, Math.min(1.1, ax + passos[e.key][1]));
+    desenhar();
+  };
+  let antes = 0, desenhado = false;
+  function quadro(t) {
+    const r = tela.getBoundingClientRect();
+    if (tela.clientWidth && (!desenhado || (r.bottom > 0 && r.top < innerHeight))) {
+      desenhado = true;
+      if (giro && !arrasto) ay += Math.min(50, t - antes) * .00025;
+      desenhar();
+    }
+    antes = t;
+    requestAnimationFrame(quadro);
+  }
+  descrever();
+  requestAnimationFrame(quadro);
+})();
+</script>
+</section>
+<section id="palavras-viram-posições" class="level2">
+<h2 class="anchored" data-anchor-id="palavras-viram-posições">Palavras viram posições</h2>
+<div class="destaque">
+<p>O modelo representa cada pedaço de texto como uma <strong>lista de números</strong>. Palavras usadas em contextos parecidos ficam com listas próximas (MIKOLOV <em>et al.</em>, 2013).</p>
+</div>
+<div class="cartoes">
+<div>
+<p><img src="../midia/icones/lupa.png" class="img-fluid" alt=""></p>
+<p><strong>Busca por sentido</strong></p>
+<p>Procurar “atraso de entrega” e achar “pedido fora do prazo”.</p>
+</div>
+<div>
+<p><img src="../midia/icones/envelope.png" class="img-fluid" alt=""></p>
+<p><strong>Triagem</strong></p>
+<p>Juntar reclamações parecidas, escritas com palavras diferentes.</p>
+</div>
+<div class="c-risco">
+<p><img src="../midia/icones/alerta.png" class="img-fluid" alt=""></p>
+<p><strong>Limite</strong></p>
+<p>Perto no mapa não é igual: “pago” e “a pagar” aparecem juntos e dizem o oposto.</p>
+</div>
+</div>
+<div class="fonte">
+<p>Exemplos: elaboração própria.</p>
+</div>
+</section>
+<section id="a-janela-de-contexto" class="level2">
+<h2 class="anchored" data-anchor-id="a-janela-de-contexto">A janela de contexto</h2>
+<p><strong>Janela de contexto</strong> é o máximo que o modelo considera de uma vez, em tokens: instruções, conversa, arquivos lidos e a própria resposta.</p>
+<div style="display:flex;height:2.6em;border-radius:12px;overflow:hidden;font-size:.75em;font-weight:700;color:#ffffff;line-height:2.6em;text-align:center;white-space:nowrap" role="img" aria-label="Exemplo de ocupação da janela: instruções 5 por cento, conversa 20, arquivos 55, resultados de ferramentas 12, espaço livre para a resposta 8.">
+<span style="width:5%;background:#7a46e0"></span><span style="width:20%;background:#a86a00;overflow:hidden">Conversa 20%</span><span style="width:55%;background:#3563ee;overflow:hidden">Arquivos lidos 55%</span><span style="width:12%;background:#0d8a6e;overflow:hidden">Ferram. 12%</span><span style="width:8%;background:#7f8db3;overflow:hidden">Livre</span>
+</div>
+<div class="fonte">
+<p>Exemplo fictício de ocupação; a faixa roxa, de 5%, são as instruções. Elaboração própria.</p>
+</div>
+<div class="numeros">
+<div class="c-ok">
+<p><strong>Começo</strong></p>
+<p>informação bem aproveitada</p>
+</div>
+<div class="c-risco">
+<p><strong>Meio</strong></p>
+<p>aproveitamento <strong>pior</strong></p>
+</div>
+<div class="c-ok">
+<p><strong>Fim</strong></p>
+<p>informação bem aproveitada</p>
+</div>
+</div>
+<div class="fonte">
+<p>Achado em testes com textos longos: Liu <em>et al.</em> (2024).</p>
+</div>
+<div class="destaque decisao">
+<p>Entregue o que a tarefa pede, não a pasta inteira. Assunto novo, <strong>conversa nova</strong>.</p>
+</div>
+</section>
+<section id="raciocínio-pensar-antes-de-responder" class="level2">
+<h2 class="anchored" data-anchor-id="raciocínio-pensar-antes-de-responder">Raciocínio: pensar antes de responder</h2>
+<div class="versus">
+<div>
+<p><img src="../midia/icones/bolha.png" class="img-fluid" alt=""></p>
+<p><strong>Resposta direta</strong></p>
+<p>Pergunta entra, resposta sai.</p>
+<p>Serve para reescrever, resumir, traduzir.</p>
+</div>
+<div class="lado-violeta">
+<p><img src="../midia/icones/engrenagem.png" class="img-fluid" alt=""></p>
+<p><strong>Com raciocínio</strong></p>
+<p>O modelo escreve passos intermediários antes de concluir.</p>
+<p>Serve para contas, comparações e planos. Gasta mais tokens e tempo.</p>
+</div>
+</div>
+<p>Escrever os passos melhora o desempenho em problemas com várias etapas (WEI <em>et al.</em>, 2022), e há modelos treinados por reforço para isso (DEEPSEEK-AI, 2025).</p>
+<div class="destaque atencao">
+<p>O raciocínio exibido <strong>nem sempre é o motivo real</strong> da resposta. Em testes, os modelos deram justificativas convincentes sem citar o que de fato os influenciou (TURPIN <em>et al.</em>, 2023). Confira o resultado.</p>
+</div>
+</section>
+<section id="além-do-texto-imagem-áudio-vídeo" class="level2">
+<h2 class="anchored" data-anchor-id="além-do-texto-imagem-áudio-vídeo">Além do texto: imagem, áudio, vídeo</h2>
+<div>
+<svg viewbox="0 0 900 250" style="display:block;width:100%;max-width:1040px;margin:0 auto;font-size:24px;font-weight:700" role="img" aria-label="Uma nota fiscal é cortada em quadrados, e os quadrados viram uma sequência que entra no modelo, como os tokens de texto.">
+  <rect x="20" y="20" width="160" height="200" rx="8" fill="#f4f6fb" stroke="#7f8db3" stroke-width="3"></rect>
+  <g stroke="#35446e" stroke-width="9" stroke-linecap="round">
+    <path d="M40 48H120M40 80H160M40 105H160M40 130H145M110 195H160"></path>
+  </g>
+  <path d="M73 20V220M127 20V220M20 70H180M20 120H180M20 170H180" stroke="#ff5d3d" stroke-width="3" stroke-dasharray="8 6" fill="none"></path>
+  <path d="M205 120H275m-18-14 20 14-20 14" style="stroke:var(--maquina)" stroke-width="6" fill="none"></path>
+  <g style="fill:var(--maquina)">
+    <rect x="300" y="98" width="44" height="44" rx="7"></rect><rect x="352" y="98" width="44" height="44" rx="7" opacity=".8"></rect><rect x="404" y="98" width="44" height="44" rx="7"></rect><rect x="456" y="98" width="44" height="44" rx="7" opacity=".8"></rect><rect x="508" y="98" width="44" height="44" rx="7"></rect><rect x="560" y="98" width="44" height="44" rx="7" opacity=".8"></rect>
+  </g>
+  <path d="M625 120H690m-18-14 20 14-20 14" style="stroke:var(--maquina)" stroke-width="6" fill="none"></path>
+  <rect x="715" y="60" width="140" height="125" rx="30" fill="#4d7cff"></rect>
+  <circle cx="757" cy="115" r="12" fill="#ffffff"></circle><circle cx="813" cy="115" r="12" fill="#ffffff"></circle>
+  <g text-anchor="middle" style="fill:currentColor">
+    <text x="100" y="246">nota fiscal</text><text x="452" y="180">sequência de recortes</text><text x="785" y="220">modelo</text>
+  </g>
+</svg>
+</div>
+<p><strong>Multimodal</strong> é o modelo que recebe mais de um tipo de conteúdo. A imagem pode ser cortada em recortes e lida como sequência, à maneira das palavras (DOSOVITSKIY <em>et al.</em>, 2021).</p>
+<div class="destaque decisao">
+<p><strong>Na gestão:</strong> dá para ler a foto de um comprovante. Valor, data e CNPJ continuam precisando de conferência, sobretudo em foto torta ou apagada.</p>
+</div>
+<div class="fonte">
+<p>Esquema: elaboração própria.</p>
+</div>
+</section>
+<section id="por-que-erra-o-chute-é-premiado" class="level2">
+<h2 class="anchored" data-anchor-id="por-que-erra-o-chute-é-premiado">Por que erra: o chute é premiado</h2>
+<p>Perguntas de fato, resposta curta. Os dois modelos <strong>acertam quase o mesmo</strong>.</p>
+<style>
+.cf-erro p { margin: .3em 0 .15em; font-weight: 700; }
+.cf-erro div { display: flex; height: 2.3em; border-radius: 10px; overflow: hidden; color: #ffffff; font-weight: 700; line-height: 2.3em; text-align: center; white-space: nowrap; font-size: .85em; }
+.cf-erro i { font-style: normal; overflow: hidden; }
+</style>
+<div class="cf-erro">
+<p>Modelo que quase sempre responde</p>
+<div role="img" aria-label="Acerto 24 por cento, erro 75, sem resposta 1."><i style="width:24%;background:#0d8a6e">Acerto 24%</i><i style="width:75%;background:#cc3f22">Erro 75%</i><i style="width:1%;background:#7f8db3"></i></div>
+<p>Modelo que admite não saber</p>
+<div role="img" aria-label="Acerto 22 por cento, erro 26, sem resposta 52."><i style="width:22%;background:#0d8a6e">Acerto 22%</i><i style="width:26%;background:#cc3f22">Erro 26%</i><i style="width:52%;background:#5b6784">Sem resposta 52%</i></div>
+</div>
+<div class="fonte">
+<p>Teste SimpleQA, dois modelos diferentes de um mesmo provedor. Fonte: OpenAI (2025).</p>
+</div>
+<p>Treino e avaliações que contam só acertos <strong>premiam o chute</strong>, como prova de múltipla escolha sem desconto por erro (KALAI <em>et al.</em>, 2025).</p>
+<div class="destaque decisao">
+<p><strong>No pedido:</strong> escreva que “não sei” e “não consta” são respostas aceitas.</p>
+</div>
+</section>
+<section id="atenção-a-referência-que-parece-certa" class="level2">
+<h2 class="anchored" data-anchor-id="atenção-a-referência-que-parece-certa">Atenção: a referência que parece certa</h2>
+<div class="destaque atencao">
+<p><strong>O erro:</strong> um estudante pede a norma que fundamenta um parecer. O modelo responde “Portaria nº 37, de 12 de março de 2024, art. 8º”. A portaria não existe (exemplo fictício).</p>
+</div>
+<p><strong>O mecanismo:</strong> o formato de uma norma é regular e fácil de prever. O número, a data e o artigo saem <strong>um token de cada vez</strong>, sem consulta a registro algum. Isso se chama <strong>alucinação</strong>.</p>
+<div class="cartoes">
+<div class="c-risco">
+<p><img src="../midia/icones/contrato.png" class="img-fluid" alt=""></p>
+<p><strong>Lei e artigo</strong></p>
+<p>Abrir o texto no site oficial.</p>
+</div>
+<div class="c-risco">
+<p><img src="../midia/icones/grafico.png" class="img-fluid" alt=""></p>
+<p><strong>Número</strong></p>
+<p>Abrir a publicação de quem produziu o dado.</p>
+</div>
+<div class="c-risco">
+<p><img src="../midia/icones/folha.png" class="img-fluid" alt=""></p>
+<p><strong>Artigo científico</strong></p>
+<p>Buscar o título exato e o DOI.</p>
+</div>
+</div>
+<div class="fonte">
+<p>Base: Kalai <em>et al.</em> (2025). Exemplo e recomendações: elaboração própria.</p>
+</div>
+</section>
+<section id="desafio-com-e-sem-o-documento" class="level2">
+<h2 class="anchored" data-anchor-id="desafio-com-e-sem-o-documento">Desafio: com e sem o documento</h2>
+<p>Baixe a <a href="../desafios/como-funciona.zip">pasta do desafio</a>, com uma norma de compras fictícia e quatro perguntas.</p>
+<div class="fluxo">
+<div>
+<p><img src="../midia/icones/bolha.png" class="img-fluid" alt=""></p>
+<p><strong>1. Sem anexo</strong><br>
+Pergunte numa conversa e copie as respostas</p>
+</div>
+<div>
+<p><img src="../midia/icones/pasta.png" class="img-fluid" alt=""></p>
+<p><strong>2. Com a norma</strong><br>
+Peça a um agente, com acesso só a essa pasta</p>
+</div>
+<div class="c-pessoa">
+<p><img src="../midia/icones/lupa.png" class="img-fluid" alt=""></p>
+<p><strong>3. Conferir</strong><br>
+Abra a norma e compare</p>
+</div>
+</div>
+<div class="destaque">
+<p><strong>Critério de aceite:</strong> peça “execute conferir.py” e obtenha “Confere”. Uma das perguntas <strong>não tem resposta</strong> na norma. Escreva três linhas sobre o que mudou entre as colunas.</p>
+</div>
+</section>
+<section id="palavras-deste-capítulo" class="level2">
+<h2 class="anchored" data-anchor-id="palavras-deste-capítulo">Palavras deste capítulo</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Palavra</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Token</td>
+<td>Pedaço de texto que o modelo lê e produz</td>
+</tr>
+<tr class="even">
+<td>Parâmetros</td>
+<td>Números internos ajustados no treinamento</td>
+</tr>
+<tr class="odd">
+<td>Data de corte</td>
+<td>Até quando vai o material do treinamento</td>
+</tr>
+<tr class="even">
+<td>Temperatura</td>
+<td>Ajuste de quanto o sorteio arrisca</td>
+</tr>
+<tr class="odd">
+<td>Atenção</td>
+<td>Peso que cada pedaço dá aos outros</td>
+</tr>
+<tr class="even">
+<td>Janela de contexto</td>
+<td>Máximo de tokens considerados de uma vez</td>
+</tr>
+<tr class="odd">
+<td>Raciocínio</td>
+<td>Passos escritos antes da resposta</td>
+</tr>
+<tr class="even">
+<td>Multimodal</td>
+<td>Que recebe texto, imagem, áudio ou vídeo</td>
+</tr>
+<tr class="odd">
+<td>Alucinação</td>
+<td>Conteúdo falso com aparência de verdadeiro</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="referências" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="referências">Referências</h2>
+<div class="referencias">
+<p>BROWN, Tom B. <em>et al</em>. <strong>Language models are few-shot learners</strong>. [<em>S. l.</em>]: arXiv, 2020. Disponível em: <a href="https://arxiv.org/abs/2005.14165" class="uri">https://arxiv.org/abs/2005.14165</a>. Acesso em: 24 dez. 2026.</p>
+<p>DEEPSEEK-AI. DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning. <strong>Nature</strong>, v. 645, p.&nbsp;633-638, 2025. Disponível em: <a href="https://arxiv.org/abs/2501.12948" class="uri">https://arxiv.org/abs/2501.12948</a>. Acesso em: 24 dez. 2026.</p>
+<p>DOSOVITSKIY, Alexey <em>et al</em>. An image is worth 16x16 words: transformers for image recognition at scale. <em>In</em>: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS, 2021. Disponível em: <a href="https://arxiv.org/abs/2010.11929" class="uri">https://arxiv.org/abs/2010.11929</a>. Acesso em: 24 dez. 2026.</p>
+<p>HOLTZMAN, Ari <em>et al</em>. The curious case of neural text degeneration. <em>In</em>: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS, 2020. Disponível em: <a href="https://arxiv.org/abs/1904.09751" class="uri">https://arxiv.org/abs/1904.09751</a>. Acesso em: 24 dez. 2026.</p>
+<p>KALAI, Adam Tauman <em>et al</em>. <strong>Why language models hallucinate</strong>. [<em>S. l.</em>]: arXiv, 2025. Disponível em: <a href="https://arxiv.org/abs/2509.04664" class="uri">https://arxiv.org/abs/2509.04664</a>. Acesso em: 24 dez. 2026.</p>
+<p>LIU, Nelson F. <em>et al</em>. Lost in the middle: how language models use long contexts. <strong>Transactions of the Association for Computational Linguistics</strong>, v. 12, p.&nbsp;157-173, 2024. Disponível em: <a href="https://arxiv.org/abs/2307.03172" class="uri">https://arxiv.org/abs/2307.03172</a>. Acesso em: 24 dez. 2026.</p>
+<p>MIKOLOV, Tomas <em>et al</em>. <strong>Efficient estimation of word representations in vector space</strong>. [<em>S. l.</em>]: arXiv, 2013. Disponível em: <a href="https://arxiv.org/abs/1301.3781" class="uri">https://arxiv.org/abs/1301.3781</a>. Acesso em: 24 dez. 2026.</p>
+<p>OPENAI. <strong>Why language models hallucinate</strong>. [<em>S. l.</em>]: OpenAI, 5 Sept.&nbsp;2025. Disponível em: <a href="https://openai.com/index/why-language-models-hallucinate/" class="uri">https://openai.com/index/why-language-models-hallucinate/</a>. Acesso em: 24 dez. 2026.</p>
+<p>OUYANG, Long <em>et al</em>. <strong>Training language models to follow instructions with human feedback</strong>. [<em>S. l.</em>]: arXiv, 2022. Disponível em: <a href="https://arxiv.org/abs/2203.02155" class="uri">https://arxiv.org/abs/2203.02155</a>. Acesso em: 24 dez. 2026.</p>
+<p>SENNRICH, Rico; HADDOW, Barry; BIRCH, Alexandra. Neural machine translation of rare words with subword units. <em>In</em>: ANNUAL MEETING OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS, 54., 2016. Disponível em: <a href="https://arxiv.org/abs/1508.07909" class="uri">https://arxiv.org/abs/1508.07909</a>. Acesso em: 24 dez. 2026.</p>
+<p>TURPIN, Miles <em>et al</em>. Language models don’t always say what they think: unfaithful explanations in chain-of-thought prompting. <em>In</em>: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 37., 2023. Disponível em: <a href="https://arxiv.org/abs/2305.04388" class="uri">https://arxiv.org/abs/2305.04388</a>. Acesso em: 24 dez. 2026.</p>
+<p>VASWANI, Ashish <em>et al</em>. Attention is all you need. <em>In</em>: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 31., 2017. Disponível em: <a href="https://arxiv.org/abs/1706.03762" class="uri">https://arxiv.org/abs/1706.03762</a>. Acesso em: 24 dez. 2026.</p>
+<p>WEI, Jason <em>et al</em>. <strong>Chain-of-thought prompting elicits reasoning in large language models</strong>. [<em>S. l.</em>]: arXiv, 2022. Disponível em: <a href="https://arxiv.org/abs/2201.11903" class="uri">https://arxiv.org/abs/2201.11903</a>. Acesso em: 24 dez. 2026.</p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+// Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+(function () {
+  const videos = [...document.querySelectorAll("video.cena")];
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    videos.forEach(v => v.removeAttribute("data-autoplay"));
+    return;
+  }
+  if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+  const olho = new IntersectionObserver(itens => itens.forEach(i => {
+    if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+  }), { threshold: 0.5 });
+  videos.forEach(v => olho.observe(v));
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../capitulos/trabalho-tarefas-agentes.html" class="pagination-link" aria-label="Trabalho, tarefas e agentes">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Trabalho, tarefas e agentes</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../capitulos/do-chat-ao-agente.html" class="pagination-link" aria-label="Do chat ao agente">
+        <span class="nav-page-text"><span class="chapter-title">Do chat ao agente</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

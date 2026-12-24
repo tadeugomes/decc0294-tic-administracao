@@ -2,8 +2,7 @@ project:
   type: book
   output-dir: docs
   resources:
-    - "/midia/*.mp4"
-    - "/midia/*.jpg"
+    - "/midia/**"
     - "/dados/**"
     - "/desafios/**"
 
@@ -14,7 +13,29 @@ book:
     - index.qmd
     - part: "Entender a máquina"
       chapters:
+        - capitulos/trabalho-tarefas-agentes.qmd
+        - capitulos/como-funciona.qmd
         - capitulos/do-chat-ao-agente.qmd
+    - part: "Trabalhar com agentes"
+      chapters:
+        - capitulos/delegar.qmd
+        - capitulos/conferir.qmd
+        - capitulos/automatizar.qmd
+        - capitulos/proteger.qmd
+    - part: "Dados como evidência"
+      chapters:
+        - capitulos/consulta.qmd
+        - capitulos/explorar.qmd
+        - capitulos/prever.qmd
+        - capitulos/escala.qmd
+    - part: "Decidir e construir"
+      chapters:
+        - capitulos/decidir.qmd
+        - capitulos/produto.qmd
+        - capitulos/integrar.qmd
+  appendices:
+    - capitulos/oficina.qmd
+    - capitulos/estado-atual.qmd
   search: true
   repo-url: https://github.com/tadeugomes/decc0294-tic-administracao
 

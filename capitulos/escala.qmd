@@ -1,0 +1,407 @@
+---
+title: "Ler em escala"
+subtitle: "A máquina lê tudo. Quem responde pela leitura continua sendo você"
+title-slide-attributes:
+  data-background-image: ../midia/capas/escala.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/escala.jpg){.capa fig-alt="Muitas folhas sendo separadas em quatro pilhas coloridas, com uma lupa sobre algumas."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/escala.html){.botao}
+:::
+
+## Onde está o maior problema? {#o-caso}
+
+Uma loja fictícia recebeu **1.200** comentários de clientes pelo site, por e-mail e pelo WhatsApp. A diretoria vai investir no problema mais citado. Um agente classificou todos:
+
+::: {.numeros}
+::: {.c-pessoa}
+**Entrega**
+
+[388]{.numerao}
+:::
+::: {}
+**Cobrança**
+
+[295]{.numerao}
+:::
+::: {}
+**Produto**
+
+[260]{.numerao}
+:::
+::: {}
+**Atendimento**
+
+[257]{.numerao}
+:::
+:::
+
+::: {.destaque .decisao}
+**O dinheiro vai para a logística?** Ninguém leu os 1.200. Os textos estão em [comentarios.csv](../dados/escala/comentarios.csv).
+:::
+
+::: {.fonte}
+Dados fictícios. A classificação da máquina é **simulada** para este capítulo, com erros programados. Elaboração própria.
+:::
+
+## Ler uma parte basta? {.pergunta background-color="#101a33"}
+
+Alguém classifica à mão **120** comentários e compara com a máquina. Em qual caso o resultado fala pelos 1.200?
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**A.** Os 120 primeiros do arquivo
+:::
+::: {.c-ok}
+![](../midia/icones/rede.png){alt=""}
+
+**B.** 120 sorteados entre todos
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**C.** 120 que parecem difíceis
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**B.** Só o sorteio dá a cada comentário a mesma chance de entrar. Neste arquivo, os 120 primeiros são **todos do site**, onde a máquina acerta mais. Os difíceis, escolhidos a dedo, servem para melhorar as regras, mas não para medir o acerto geral.
+
+</details>
+
+## Experimente: você contra a máquina {.palco background-color="#101a33"}
+
+{{< include _escala-codificar.qmd >}}
+
+## O livro de códigos
+
+Antes de classificar, escreva o que cada categoria quer dizer. **Análise de conteúdo** é descrever mensagens por procedimentos sistemáticos, como a classificação em categorias definidas (BARDIN, 1977).
+
+::: {.cartoes style="font-size:.78em"}
+::: {}
+![](../midia/icones/produto.png){alt=""}
+
+**Entrega**
+
+Atraso, endereço, pedido que não chega, caixa violada.
+:::
+::: {.c-pessoa}
+![](../midia/icones/moedas.png){alt=""}
+
+**Cobrança**
+
+Valor, duplicidade, estorno, boleto, cupom.
+:::
+::: {.c-violeta}
+![](../midia/icones/ferramenta.png){alt=""}
+
+**Produto**
+
+Defeito, peça faltando, diferente do anunciado.
+:::
+::: {.c-ok}
+![](../midia/icones/bolha.png){alt=""}
+
+**Atendimento**
+
+Demora ou grosseria de quem atende, **quando essa é a queixa**.
+:::
+:::
+
+::: {.destaque .decisao}
+**Regra de desempate:** vale o problema que **originou** o contato. "Cobraram duas vezes e ninguém resolve" é **Cobrança**.
+:::
+
+## Do livro de códigos ao total
+
+::: {.fluxo style="font-size:.8em"}
+::: {.c-pessoa}
+![](../midia/icones/contrato.png){alt=""}
+
+**1. Regras**\
+Você escreve o livro
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**2. Amostra**\
+Você classifica uma parte sorteada
+:::
+::: {}
+![](../midia/icones/modelo.png){alt=""}
+
+**3. Tudo**\
+A máquina classifica os 1.200 sem ver as suas respostas
+:::
+::: {.c-ok}
+![](../midia/icones/balanca.png){alt=""}
+
+**4. Comparação**\
+Concordância, erros e canais
+:::
+::: {.c-risco}
+![](../midia/icones/ferramenta.png){alt=""}
+
+**5. Correção**\
+Ajuste a regra e repita com outra amostra
+:::
+:::
+
+::: {.destaque .decisao style="font-size:.86em"}
+**Pedido ao agente:** "Classifique cada linha de `comentarios.csv` em uma das categorias de `livro-de-codigos.md`. Grave id e categoria num arquivo novo e não altere o original." A sua coluna vem **antes**, e a máquina não a lê.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Como sortear a amostra
+
+{{< include _escala-fig-sorteio.qmd >}}
+
+Peça o sorteio por programa, com uma **semente**: um número que permite repetir e auditar o sorteio. No sorteio de 120, vieram 47 do site, 25 de e-mail e 48 do WhatsApp.
+
+::: {.destaque .decisao}
+**Registre no relatório:** de onde saiu a amostra, quantos itens, com que semente e quem classificou.
+:::
+
+::: {.fonte}
+Cada retângulo é um comentário, na ordem do arquivo. Elaboração própria.
+:::
+
+## Atenção: a amostra cômoda
+
+::: {.numeros}
+::: {.c-risco}
+**120 primeiros**
+
+[94,2%]{.numerao}
+
+de acerto da máquina
+:::
+::: {.c-ok}
+**120 sorteados**
+
+[87,5%]{.numerao}
+
+de concordância
+:::
+::: {}
+**Todos os 1.200**
+
+[86,7%]{.numerao}
+
+de acerto
+:::
+:::
+
+::: {.destaque .atencao}
+**Amostra de conveniência** é a que se pega por estar à mão. O mecanismo do erro: o arquivo veio ordenado por canal, os primeiros são todos do site, e o site é o canal fácil. Ler mais linhas do começo não corrige.
+:::
+
+::: {.fonte}
+O acerto nos 1.200 só é conhecido porque o conjunto é fictício. No trabalho real, você tem apenas a amostra.
+:::
+
+## Quanto pessoa e máquina concordam
+
+{{< include _escala-fig-matriz.qmd >}}
+
+A **concordância percentual** é a diagonal dividida pelo total: **105** de 120, ou **87,5%**. Fora dela estão os desacordos, e a linha mostra para onde foram.
+
+::: {.fonte}
+Amostra sorteada de 120 comentários fictícios. Elaboração própria.
+:::
+
+## Kappa: descontar o acaso
+
+Duas pessoas que marcassem categorias ao acaso também concordariam às vezes. O **kappa de Cohen** desconta essa parte (COHEN, 1960).
+
+```{=html}
+<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6em;font-size:1.5em;font-weight:800;margin:.6em 0;text-align:center">
+  <span>κ =</span>
+  <span style="display:inline-block"><span style="display:block;border-bottom:4px solid currentColor;padding:0 .4em">observada − ao acaso</span><span style="display:block">1 − ao acaso</span></span>
+  <span>=</span>
+  <span style="display:inline-block"><span style="display:block;border-bottom:4px solid currentColor;padding:0 .4em"><span class="ok">0,875</span> − <span class="pessoa">0,272</span></span><span style="display:block">1 − <span class="pessoa">0,272</span></span></span>
+  <span>= 0,83</span>
+</div>
+```
+
+**Ao acaso (0,272):** para cada categoria, multiplique a fração que a pessoa usou pela fração que a máquina usou, e some.
+
+::: {.destaque .decisao}
+Kappa **1** é acordo total; **0** é o que o acaso daria. Krippendorff (2018), tratando de medidas que descontam o acaso, sugere exigir 0,80 ou mais antes de confiar. Aqui passou. O capítulo mostra por que isso **não basta**.
+:::
+
+## Uma amostra tem margem
+
+Outro sorteio de 120 daria outro número. O **intervalo de confiança** diz a faixa compatível com o que se viu.
+
+```{=html}
+<svg viewBox="0 0 1160 150" role="img" aria-label="Intervalo de 95 por cento: de 80,4 a 92,3 por cento, com 87,5 observado" style="width:100%;height:auto;font-size:27px" fill="currentColor">
+  <line x1="60" y1="80" x2="1100" y2="80" stroke="var(--linha)" stroke-width="6"/>
+  <g font-size="21" fill="var(--fraco)" text-anchor="middle"><text x="60" y="130">70%</text><text x="406.7" y="130">80%</text><text x="753.3" y="130">90%</text><text x="1100" y="130">100%</text></g>
+  <rect x="420.5" y="62" width="412.6" height="36" rx="18" fill="var(--maquina)" opacity=".85"/>
+  <circle cx="666.7" cy="80" r="22" fill="var(--pessoa)"/>
+  <g font-weight="800" text-anchor="middle"><text x="420" y="40">80,4%</text><text x="667" y="40" fill="var(--pessoa)">87,5%</text><text x="833" y="40">92,3%</text></g>
+</svg>
+```
+
+Intervalo de 95% para uma proporção, pelo método de Wilson, recomendado no manual do NIST (NIST/SEMATECH, [s. d.]).
+
+::: {.destaque .decisao}
+**Diga "cerca de 8 a 9 em cada 10"**, e não "87,5%". Para estreitar a faixa, aumente a amostra. Para saber como vai um canal, ele precisa de amostra própria.
+:::
+
+## Onde a máquina erra
+
+{{< include _escala-fig-canais.qmd >}}
+
+::: {.destaque .atencao}
+**Viés** é erro que pende para um lado, sempre sobre o mesmo grupo. No WhatsApp, a mensagem é curta, sem acento e com ironia. A máquina lê "cade meu estorno? ja falei com 3 atendentes" e marca **Atendimento**.
+:::
+
+::: {.fonte}
+Acerto da máquina simulada contra a referência, nos 1.200. Elaboração própria.
+:::
+
+## O erro muda a decisão
+
+{{< include _escala-fig-totais.qmd >}}
+
+::: {.destaque .decisao}
+**O maior problema é a cobrança (380), e não a entrega (388 pela máquina, 360 pela referência).** O investimento iria para o lugar errado, com 87,5% de concordância e kappa 0,83.
+:::
+
+::: {.fonte}
+Total por categoria nos 1.200 comentários fictícios. Elaboração própria.
+:::
+
+## Concordar não é acertar
+
+::: {.versus}
+::: {.lado-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**Os dois podem errar juntos**
+
+"Que atendimento maravilhoso, só o robô fala" é ironia. Quem lê depressa marca elogio, pessoa ou máquina.
+:::
+::: {.lado-pessoa}
+![](../midia/icones/pessoa.png){alt=""}
+
+**A pessoa também erra**
+
+Cansaço e regra vaga mudam a classificação. A referência é uma leitura, e não a verdade.
+:::
+:::
+
+::: {.destaque .decisao}
+**Leia os desacordos um a um.** Cada um responde a uma pergunta: errou a máquina, errou a pessoa ou a regra está ambígua? Só a terceira resposta se corrige no livro de códigos.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O que a pesquisa já mediu
+
+::: {.versus}
+::: {.lado-ok}
+**A favor**
+
+Em quatro conjuntos de publicações em rede social e notícias (6.183 textos), um modelo de linguagem superou anotadores contratados por plataforma em várias tarefas de classificação (GILARDI; ALIZADEH; KUBLI, 2023).
+:::
+::: {.lado-risco}
+**Cautela**
+
+Em outro estudo, a classificação mudou conforme o pedido e a repetição, e a consistência ficou abaixo do exigido em pesquisa. O autor não recomenda o uso sem supervisão (REISS, 2023).
+:::
+:::
+
+Os dois estudos são de 2023 e testaram um sistema daquele ano. Valem como método: **o resultado depende da tarefa, do texto e do pedido**.
+
+::: {.destaque .decisao}
+Não importe a taxa de acerto de um artigo. **Meça nos seus textos.**
+:::
+
+## Antes de enviar os textos
+
+::: {.destaque .atencao}
+Comentário de cliente costuma trazer nome, telefone, endereço e documento. O que o agente lê segue para o servidor de quem fornece o modelo.
+:::
+
+::: {.fluxo}
+::: {.c-risco}
+![](../midia/icones/cadeado.png){alt=""}
+
+**Retire o identificável**\
+Dado pessoal é informação sobre pessoa identificada ou identificável (art. 5º, I)
+:::
+::: {.c-pessoa}
+![](../midia/icones/balanca.png){alt=""}
+
+**Envie o mínimo**\
+Só o necessário para a finalidade (art. 6º, III)
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**Confirme a autorização**\
+Quem responde pelo dado aprovou esta ferramenta?
+:::
+:::
+
+::: {.fonte}
+Fonte: Brasil (2018), Lei nº 13.709, arts. 5º e 6º.
+:::
+
+## Desafio: a sua vez de medir
+
+Baixe a [pasta do desafio](../desafios/escala.zip): 200 comentários e uma `amostra.csv` com 40 já sorteados.
+
+1. Escreva o `livro-de-codigos.md`, com as quatro categorias e a regra de desempate.
+2. **Você** classifica os 40, na coluna `pessoa` de um arquivo `codificacao.csv`.
+3. Depois, o agente preenche a coluna `maquina` sem ler a sua.
+4. Peça um `resposta.csv` com `concordancia` (em %) e `kappa`, e depois: "execute conferir.py e mostre a saída".
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere". Anexe duas linhas sobre o desacordo mais frequente e a mudança na regra.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Livro de códigos | Categorias, definições e regras de desempate |
+| Amostra sorteada | Parte em que todo item tem a mesma chance de entrar |
+| Amostra de conveniência | A parte que estava mais à mão |
+| Concordância percentual | Proporção de itens com a mesma categoria |
+| Kappa de Cohen | Concordância descontado o acaso |
+| Intervalo de confiança | Faixa compatível com o resultado da amostra |
+| Viés | Erro que pende sempre para o mesmo lado ou grupo |
+
+## Referências
+
+::: {.referencias style="overflow-wrap:anywhere"}
+BARDIN, Laurence. **Análise de conteúdo**. Lisboa: Edições 70, 1977.
+
+BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: <https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm>. Acesso em: 24 dez. 2026.
+
+COHEN, Jacob. A coefficient of agreement for nominal scales. **Educational and Psychological Measurement**, v. 20, n. 1, p. 37-46, 1960. DOI: 10.1177/001316446002000104.
+
+GILARDI, Fabrizio; ALIZADEH, Meysam; KUBLI, Maël. ChatGPT outperforms crowd workers for text-annotation tasks. **Proceedings of the National Academy of Sciences**, v. 120, n. 30, e2305016120, 2023. DOI: 10.1073/pnas.2305016120.
+
+KRIPPENDORFF, Klaus. **Content analysis**: an introduction to its methodology. 4. ed. Thousand Oaks: Sage, 2018.
+
+NIST/SEMATECH. Confidence intervals. *In*: NIST/SEMATECH. **e-Handbook of statistical methods**, 7.2.4.1. [*S. l.*], [s. d.]. Disponível em: <https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm>. Acesso em: 24 dez. 2026.
+
+REISS, Michael V. **Testing the reliability of ChatGPT for text annotation and classification**: a cautionary remark. [*S. l.*]: arXiv, 2023. arXiv:2304.11085. Disponível em: <https://arxiv.org/abs/2304.11085>. Acesso em: 24 dez. 2026.
+:::

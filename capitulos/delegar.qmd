@@ -1,0 +1,516 @@
+---
+title: "Delegar: contexto, instruções e habilidades"
+subtitle: "O que a máquina precisa receber para fazer o seu trabalho"
+title-slide-attributes:
+  data-background-image: ../midia/capas/delegar.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/delegar.jpg){.capa fig-alt="Uma pessoa entrega um pedido a um modelo sentado a uma mesa com documentos. Outros documentos ficaram no chão, fora da mesa."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/delegar.html){.botao}
+:::
+
+## O café acabou {#delegar-caso}
+
+Quem cuida da copa de uma empresa (fictícia) pede ao agente: **"faça a lista de reposição"**. A planilha de estoque está na pasta.
+
+::: {.numeros}
+::: {}
+**Saldo de café**
+
+[8]{.numerao}
+
+pacotes na prateleira
+:::
+::: {.c-risco}
+**O agente pediu**
+
+[20]{.numerao}
+
+um número que parece razoável
+:::
+::: {.c-ok}
+**A casa compraria**
+
+[24]{.numerao}
+
+duas caixas fechadas de 12
+:::
+:::
+
+::: {.destaque .decisao}
+A regra da casa: estoque **mínimo de 30** pacotes, e o fornecedor só vende **caixa com 12**. Nada disso estava na planilha. Onde deveria estar?
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Qual informação muda a conta? {.pergunta background-color="#101a33"}
+
+Saldo de café: **8 pacotes**. Quanto comprar? Só **duas** das quatro informações mudam a resposta.
+
+::: {.cartoes style="font-size:.76em"}
+::: {}
+![](../midia/icones/pessoa.png){alt=""}
+
+**A.** O nome de quem faz o café
+:::
+::: {}
+![](../midia/icones/balanca.png){alt=""}
+
+**B.** O estoque mínimo é 30
+:::
+::: {}
+![](../midia/icones/produto.png){alt=""}
+
+**C.** A cor da embalagem
+:::
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**D.** A caixa tem 12 pacotes
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**B e D.** Faltam 30 − 8 = 22 pacotes. Em caixas de 12, são **2 caixas** (24 pacotes), e o saldo vai a 32. A e C só ocupam espaço.
+
+</details>
+
+## Quatro decisões de quem delega
+
+A estrutura **4D** descreve a fluência no uso de IA em quatro competências (DAKAN; FELLER; ANTHROPIC, 2025, tradução nossa).
+
+::: {.cartoes style="font-size:.8em"}
+::: {.c-pessoa}
+![](../midia/icones/balanca.png){alt=""}
+
+**Delegação**
+
+Fixar o objetivo e decidir se, quando e como usar IA.
+
+*A lista vai para o agente. A compra, não.*
+:::
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Descrição**
+
+Descrever o objetivo para obter respostas úteis.
+
+*Mínimo, caixa fechada, teto de gasto.*
+:::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Discernimento**
+
+Avaliar com precisão a utilidade do que a IA fez.
+
+*24 pacotes: a conta fecha?*
+:::
+::: {.c-violeta}
+![](../midia/icones/escudo.png){alt=""}
+
+**Diligência**
+
+Responder pelo que se faz com a IA e pela forma de fazer.
+
+*Quem assina o pedido é você.*
+:::
+:::
+
+Os autores distinguem três modos: **automação** (a IA executa a tarefa pedida), **colaboração** (pensam juntos) e **agência** (a pessoa configura a IA para agir depois, por conta própria).
+
+::: {.fonte}
+Fonte das definições: Dakan, Feller e Anthropic (2025), CC BY-NC-SA 4.0. Exemplos: elaboração própria.
+:::
+
+## Um pedido completo tem quatro partes
+
+::: {.destaque .decisao}
+**Papel** · "Você prepara a reposição da copa. Quem aprova a compra é a coordenação administrativa."
+:::
+
+::: {.destaque}
+**Contexto** · "O saldo está em estoque.csv. Mínimo e tamanho da caixa estão em regras-da-casa.txt."
+:::
+
+::: {.destaque}
+**Tarefa** · "Liste o que está abaixo do mínimo e calcule quantas caixas fechadas comprar."
+:::
+
+::: {.destaque .conferido}
+**Critério** · "O saldo final de cada item fica igual ou acima do mínimo. Total até R\$ 600. Grave em pedido.csv."
+:::
+
+Guias de fabricantes recomendam separar identidade, instruções, exemplos e contexto (OPENAI, [s. d.]).
+
+## O critério precisa ser conferível
+
+::: {.versus}
+::: {.lado-risco}
+**Não se confere**
+
+"Faça uma lista caprichada."
+
+"Seja cuidadoso com o orçamento."
+
+"Não exagere nas quantidades."
+:::
+::: {.lado-ok}
+**Confere-se**
+
+"Uma linha por item abaixo do mínimo."
+
+"Total até R\$ 600. Se passar, pare e pergunte."
+
+"Menor número de caixas que atinja o mínimo."
+:::
+:::
+
+::: {.destaque .atencao}
+**Atenção:** o modelo não devolve a pergunta que você deixou sem resposta; ele **completa a lacuna** com o que é mais comum em textos parecidos. "Não exagere" vira um número qualquer, escrito com a mesma segurança de um número certo.
+:::
+
+::: {.destaque .decisao}
+**Teste:** dá para apontar uma resposta que descumpre a frase? Se não dá, ela não é critério.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O que cabe na mesa {.palco background-color="#101a33"}
+
+```{=html}
+<video class="cena" src="../midia/mesa-de-contexto.mp4" poster="../midia/mesa-de-contexto.jpg" controls muted loop playsinline data-autoplay preload="metadata" aria-label="Animação. Regras, conversa antiga e edital chegam a uma mesa com capacidade de 60 mil tokens. As três propostas não cabem e caem. A pessoa resume a conversa, abre espaço e as propostas passam a ser vistas pelo modelo."></video>
+```
+
+A **janela de contexto** é a mesa: o que está fora dela não entra na resposta.
+
+::: {.fonte}
+Fonte: Elaboração própria. Tamanhos ilustrativos.
+:::
+
+## Contexto: tudo o que o modelo recebe
+
+::: {.destaque}
+**Contexto** é o conjunto de *tokens* (pedaços de texto) que o modelo recebe quando vai responder. A **engenharia de contexto** escolhe o que entra nesse conjunto (RAJASEKARAN et al., 2025).
+:::
+
+::: {.cartoes style="font-size:.85em"}
+::: {}
+![](../midia/icones/pecas.png){alt=""}
+
+**Entra**
+
+Regras, pedido, conversa, arquivos lidos e resultado de ferramentas.
+:::
+::: {.c-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**Excesso também atrapalha**
+
+Quanto maior o contexto, pior o modelo tende a recuperar um detalhe que está nele.
+:::
+::: {.c-ok}
+![](../midia/icones/alvo.png){alt=""}
+
+**Regra prática**
+
+O menor conjunto de informação boa que leve ao resultado.
+:::
+:::
+
+::: {.destaque .decisao}
+**Na reposição:** o saldo, o mínimo e a caixa entram. A ata da reunião de março fica na gaveta.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Rajasekaran et al. (2025).
+:::
+
+## Experimente: monte a mesa
+
+{{< include _delegar-mesa.qmd >}}
+
+## Instrução permanente: AGENTS.md
+
+::: {.lado}
+::: {}
+**AGENTS.md** é um arquivo de texto, em formato aberto, com instruções para agentes (AGENTS.MD, [s. d.]). O opencode o lê na pasta do projeto, e há um global para todos os projetos (OPENCODE, [s. d.]a).
+
+```markdown
+# Copa da empresa
+- Antes de calcular, leia regras-da-casa.txt.
+- Compre somente caixas fechadas.
+- Se o total passar de R$ 600, pare e pergunte.
+- Mostre a conta de cada linha.
+```
+
+Escreve-se **uma vez**. O pedido do dia fica curto: "faça a reposição".
+:::
+::: {}
+![](../midia/icones/contrato.png){alt=""}
+:::
+:::
+
+::: {.destaque .atencao}
+A instrução orienta, mas **não bloqueia**: o modelo pode descumpri-la. O que não pode acontecer se resolve com permissão e conferência.
+:::
+
+## Memória: o que sobra para amanhã
+
+O modelo **não guarda** a conversa de ontem. O que parece memória é texto guardado fora e **recolocado na mesa**.
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/bolha.png){alt=""}
+
+**Conversa**\
+Fica na janela enquanto couber
+:::
+::: {.c-risco}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Compactação**\
+A conversa longa vira resumo; detalhes se perdem
+:::
+::: {.c-ok}
+![](../midia/icones/folha.png){alt=""}
+
+**Anotações**\
+O agente grava um arquivo e o relê depois
+:::
+::: {.c-pessoa}
+![](../midia/icones/pasta.png){alt=""}
+
+**Regras**\
+Você escreve no AGENTS.md
+:::
+:::
+
+::: {.destaque .decisao}
+**Decisão:** o que não pode se perder vai para um arquivo que você abre e lê. Uma regra dita no início de uma conversa longa pode sumir no resumo.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Rajasekaran et al. (2025).
+:::
+
+## Habilidade: o procedimento na gaveta
+
+Uma **habilidade** (*skill*) é uma pasta com instruções, programas e materiais que o agente descobre e carrega quando precisa (ZHANG; LAZUKA; MURAG, 2025).
+
+```markdown
+---
+name: reposicao
+description: Calcula a reposição da copa. Usar quando pedirem lista de compra.
+---
+1. Leia estoque.csv e regras-da-casa.txt.
+2. Para cada item abaixo do mínimo, calcule o número de caixas.
+3. Grave pedido.csv e mostre o total.
+```
+
+::: {.numeros}
+::: {}
+**Sempre na mesa**
+
+[~100]{.numerao}
+
+*tokens*: nome e descrição
+:::
+::: {.c-pessoa}
+**Quando a tarefa pede**
+
+[< 5 mil]{.numerao}
+
+o arquivo SKILL.md inteiro
+:::
+::: {.c-ok}
+**Só se for citado**
+
+[0]{.numerao}
+
+até lá, os anexos ficam fora
+:::
+:::
+
+::: {.fonte}
+Arquivo `.opencode/skills/reposicao/SKILL.md` (OPENCODE, [s. d.]b). Tamanhos recomendados: Agent Skills ([s. d.]).
+:::
+
+## Pedido, AGENTS.md ou habilidade?
+
+| Onde escrever | Quando o agente lê | O que colocar | Na reposição |
+|---|---|---|---|
+| [No pedido]{.pessoa} | Nesta conversa | O que muda a cada vez | "Só os itens de café da manhã" |
+| [No AGENTS.md]{.maquina} | Em toda sessão da pasta | O que vale sempre | "Compre só caixas fechadas" |
+| [Numa habilidade]{.ok} | Quando a tarefa pede | Rotina com vários passos | Os passos da reposição |
+
+::: {.destaque}
+**Por que separar?** Tudo o que está no AGENTS.md ocupa a mesa em **toda** sessão. A habilidade só ocupa quando é usada.
+:::
+
+::: {.destaque .decisao}
+**Regra:** repetiu a mesma correção duas vezes? Ela deixou de ser do pedido e passou a ser do arquivo.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Atenção: habilidade dos outros
+
+::: {.destaque .atencao}
+Uma habilidade pronta, baixada da internet, traz **instruções e programas** que o seu agente vai seguir. Os autores do formato recomendam instalar só de fonte confiável e, na dúvida, **ler todos os arquivos antes** (ZHANG; LAZUKA; MURAG, 2025).
+:::
+
+::: {.cartoes style="font-size:.9em"}
+::: {.c-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**O erro**
+
+Instalar "gerador de relatório" sem abrir a pasta.
+:::
+::: {.c-risco}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**O mecanismo**
+
+O modelo lê a instrução alheia como lê a sua, e executa o programa que ela mandar.
+:::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**O antídoto**
+
+Ler o SKILL.md e os programas. Desconfiar de endereço externo.
+:::
+:::
+
+::: {.fonte}
+Fonte: adaptado de Zhang, Lazuka e Murag (2025).
+:::
+
+## Dividir em passos, com parada
+
+Uma tarefa grande pedida de uma vez esconde o erro no texto final. **Encadear pedidos**, com verificação entre eles, permite ver onde a tarefa saiu do caminho (SCHLUNTZ; ZHANG, 2024).
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Ler**\
+saldos.csv
+:::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Parada**\
+Os 6 itens vieram?
+:::
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**2. Calcular**\
+caixas.csv
+:::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Parada**\
+Café: 2 caixas?
+:::
+::: {.c-pessoa}
+![](../midia/icones/envelope.png){alt=""}
+
+**3. Pedir**\
+você envia
+:::
+:::
+
+::: {.destaque .decisao}
+**Três regras:** cada passo grava um arquivo; o critério é escrito **antes** de rodar; a parada fica antes do passo que custa dinheiro ou não se desfaz.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Schluntz e Zhang (2024). Exemplo: elaboração própria.
+:::
+
+## Onde escrever cada frase? {.pergunta background-color="#101a33"}
+
+1. "Hoje, inclua só o que acaba antes do feriado."
+2. "Nunca envie pedido a fornecedor sem a minha aprovação."
+3. "Para fechar o mês: somar as notas, comparar com o extrato e listar as diferenças."
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **No pedido.** Vale só hoje.
+2. **No AGENTS.md**, e também nas permissões do agente. A frase orienta; a permissão bloqueia.
+3. **Numa habilidade.** É uma rotina com passos, usada uma vez por mês.
+
+</details>
+
+## Desafio: a reposição da copa
+
+Baixe a [pasta do desafio](../desafios/delegar.zip), descompacte e abra num agente com acesso **apenas a essa pasta**. Os dados são fictícios.
+
+1. Escreva você o `AGENTS.md`, com ao menos três regras que possam ser descumpridas.
+2. Crie a habilidade em `.opencode/skills/reposicao/SKILL.md`, com nome e descrição.
+3. Numa **sessão nova**, escreva só: "faça a reposição da copa". O agente deve gravar `pedido.csv`.
+4. Peça: "execute conferir.py e mostre a saída".
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere". Se não responder, corrija o AGENTS.md ou a habilidade, **não o pedido**, e rode em sessão nova.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Delegação | Decidir o que vai para a IA, quando e como |
+| Contexto | Tudo o que o modelo recebe para responder |
+| Janela de contexto | O tamanho máximo do contexto, em *tokens* |
+| Compactação | Resumo da conversa longa para liberar espaço |
+| AGENTS.md | Arquivo de instruções que o agente lê na pasta |
+| Habilidade (*skill*) | Procedimento carregado quando a tarefa pede |
+| Critério | Condição que permite dizer se o resultado serve |
+
+## Referências
+
+```{=html}
+<style>
+/* celular: endereços longos e blocos de código não podem alargar a página */
+.referencias a { overflow-wrap: anywhere; }
+@media (max-width: 600px) { main .lado { grid-template-columns: minmax(0, 1fr); } main .lado > * { min-width: 0; } }
+</style>
+```
+
+::: {.referencias}
+AGENT SKILLS. **Specification**. [*S. l.*], [s. d.]. Disponível em: <https://agentskills.io/specification>. Acesso em: 24 dez. 2026.
+
+AGENTS.MD. **AGENTS.md**: a simple, open format for guiding coding agents. [*S. l.*], [s. d.]. Disponível em: <https://agents.md/>. Acesso em: 24 dez. 2026.
+
+DAKAN, Rick; FELLER, Joseph; ANTHROPIC. **The AI Fluency Framework**. [*S. l.*], 2025. Disponível em: <https://www-cdn.anthropic.com/334975cdec18f744b4fa511dc8518bd8d119d29d.pdf>. Acesso em: 24 dez. 2026.
+
+OPENAI. **Prompt engineering**. [*S. l.*], [s. d.]. Disponível em: <https://developers.openai.com/api/docs/guides/prompt-engineering>. Acesso em: 24 dez. 2026.
+
+OPENCODE. **Rules**. [*S. l.*], [s. d.]a. Disponível em: <https://opencode.ai/docs/rules/>. Acesso em: 24 dez. 2026.
+
+OPENCODE. **Agent skills**. [*S. l.*], [s. d.]b. Disponível em: <https://opencode.ai/docs/skills/>. Acesso em: 24 dez. 2026.
+
+RAJASEKARAN, Prithvi *et al*. **Effective context engineering for AI agents**. [*S. l.*]: Anthropic, 29 Sept. 2025. Disponível em: <https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents>. Acesso em: 24 dez. 2026.
+
+SCHLUNTZ, Erik; ZHANG, Barry. **Building effective agents**. [*S. l.*]: Anthropic, 19 Dec. 2024. Disponível em: <https://www.anthropic.com/engineering/building-effective-agents>. Acesso em: 24 dez. 2026.
+
+ZHANG, Barry; LAZUKA, Keith; MURAG, Mahesh. **Equipping agents for the real world with Agent Skills**. [*S. l.*]: Anthropic, 16 Oct. 2025. Disponível em: <https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills>. Acesso em: 24 dez. 2026.
+:::

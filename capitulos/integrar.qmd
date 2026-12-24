@@ -1,0 +1,446 @@
+---
+title: "Integrar e apresentar"
+subtitle: "Um trabalho que outra pessoa abre, refaz e confere"
+title-slide-attributes:
+  data-background-image: ../midia/capas/integrar.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/integrar.jpg){.capa fig-alt="Peças coloridas de um projeto se juntam numa pasta, examinada por uma lupa e marcada como conferida."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/integrar.html){.botao}
+:::
+
+## Dois projetos, o mesmo problema {#o-caso}
+
+```{=html}
+<style>
+.cartoes.quatro { grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); font-size: .92em; }
+.referencias a { overflow-wrap: anywhere; }
+</style>
+```
+
+O setor de atendimento quer registrar reclamações sem perder prazo. Duas equipes (fictícias) entregam propostas.
+
+::: {.versus}
+::: {.lado-violeta}
+**Equipe Vitrine**
+
+8 funcionalidades, tela bonita.
+
+Demonstração de um caso ensaiado.
+
+Arquivos só no computador de quem fez.
+:::
+::: {}
+**Equipe Simples**
+
+1 funcionalidade, tela sem enfeite.
+
+Recusa um prazo inválido na frente de todos.
+
+Pasta com teste registrado e o que ainda falha.
+:::
+:::
+
+::: {.destaque .decisao}
+**Qual o setor deveria colocar para funcionar?** Guarde a resposta e o motivo.
+:::
+
+## O que convence? {.pergunta background-color="#101a33"}
+
+Antes de abrir, ordene do que mais pesa ao que menos pesa na sua opinião:
+
+1. Número de funcionalidades.
+2. Aparência da tela.
+3. Outra pessoa conseguir repetir o resultado.
+4. O autor dizer o que não funciona.
+
+<details>
+<summary>Abrir a resposta deste capítulo</summary>
+
+**3, depois 4.** Quantidade e aparência não dizem se o trabalho resolve o problema. Um resultado que só o autor consegue repetir ainda não é do setor.
+
+</details>
+
+## As peças se juntam {.palco background-color="#101a33"}
+
+```{=html}
+<video class="cena" src="../midia/pecas-do-projeto.mp4" poster="../midia/pecas-do-projeto.jpg" controls muted loop playsinline data-autoplay preload="metadata" aria-label="Animação. Seis peças, problema, dados, agente, conferência, decisão e produto, entram uma a uma numa pasta. Outra pessoa abre a pasta, refaz o caminho e marca como conferido."></video>
+```
+
+Nenhuma peça vale sozinha. O projeto é a **ligação** entre elas, guardada numa pasta.
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O que cada parte do livro traz
+
+::: {.cartoes .quatro}
+::: {}
+![](../midia/icones/modelo.png){alt=""}
+
+**Entender a máquina**
+
+O que o modelo faz, o que o agente faz e onde erram.
+:::
+::: {.c-pessoa}
+![](../midia/icones/cadeado.png){alt=""}
+
+**Trabalhar com agentes**
+
+Delegar, conferir, dar permissão e proteger dados.
+:::
+::: {.c-ok}
+![](../midia/icones/grafico.png){alt=""}
+
+**Dados como evidência**
+
+Números que saem de um registro e podem ser refeitos.
+:::
+::: {.c-violeta}
+![](../midia/icones/balanca.png){alt=""}
+
+**Decidir e construir**
+
+Critério, assinatura, produto e teste com usuário.
+:::
+:::
+
+::: {.destaque .decisao}
+**O projeto integrador** escolhe **um** problema e atravessa as quatro partes.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O projeto: quatro condições
+
+::: {.cartoes .quatro}
+::: {}
+![](../midia/icones/alvo.png){alt=""}
+
+**Problema real**
+
+De um processo que alguém executa, com tempo ou erro que se mede.
+:::
+::: {.c-pessoa}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Usuário pelo cargo**
+
+Uma pessoa que possa testar, ou fazer o papel dela.
+:::
+::: {.c-risco}
+![](../midia/icones/escudo.png){alt=""}
+
+**Dados protegidos**
+
+Fictícios, ou sem nome, CPF e contato. Nada sigiloso no modelo.
+:::
+::: {.c-ok}
+![](../midia/icones/contrato.png){alt=""}
+
+**Decisão com dono**
+
+Algo que se decide com o resultado, e quem assina.
+:::
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O que entregar
+
+| Arquivo | Responde a | Quem abre confere |
+|---|---|---|
+| `LEIA-ME.md` | O que é e como abrir? | Abre seguindo só o texto |
+| `ficha.md` | Quem tem o problema? | Cargo, passos, tempo |
+| `produto.html` | O que foi construído? | Caso certo e caso errado |
+| `teste.md` | Funcionou para outra pessoa? | Achados classificados |
+| `devolutiva.md` | O que se decide e quem assina? | Critérios e sensibilidade |
+| `criterios.csv` | Onde está a prova? | Trecho em cada arquivo |
+
+::: {.destaque}
+Junto vai o histórico: um *commit* no **GitHub Desktop** por mudança, com mensagem que diz o que passou a funcionar.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Critério verificável
+
+::: {.destaque}
+**Critério verificável** é uma condição que outra pessoa confere, com o que está na pasta, e chega à mesma resposta (elaboração própria).
+:::
+
+::: {.versus}
+::: {.lado-risco}
+**Opinião**
+
+"O sistema é fácil de usar."
+
+"Os dados estão corretos."
+
+"Funciona bem."
+:::
+::: {.lado-ok}
+**Verificável**
+
+"Outra pessoa registra uma reclamação em até 3 passos."
+
+"O total de 40 registros bate com a planilha."
+
+"Prazo no passado gera aviso com o nome do campo."
+:::
+:::
+
+No Scrum, essa régua combinada antes se chama **definição de pronto** (SCHWABER; SUTHERLAND, 2020).
+
+::: {.fonte}
+Exemplos fictícios. Elaboração própria.
+:::
+
+## Experimente: seja a banca
+
+{{< include _integrar-banca.qmd >}}
+
+## A demonstração em quatro blocos
+
+::: {.fluxo}
+::: {.c-pessoa}
+![](../midia/icones/alvo.png){alt=""}
+
+**1. Problema**\
+Quem tem, como faz hoje, quanto custa
+:::
+::: {}
+![](../midia/icones/produto.png){alt=""}
+
+**2. O que foi feito**\
+O que entra, o que ficou de fora e por quê
+:::
+::: {.c-ok}
+![](../midia/icones/computador.png){alt=""}
+
+**3. Ao vivo**\
+Um caso certo e um caso errado
+:::
+::: {.c-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**4. O que falha**\
+Achados sem solução e o próximo passo
+:::
+:::
+
+::: {.destaque .decisao}
+**Comece pelo problema.** Quem ouve precisa saber para que serve antes de ver a tela.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O dado errado faz parte
+
+| Caso | Entrada no registro de reclamação | O que mostrar |
+|---|---|---|
+| Completo | Pedido atrasado, prazo daqui a 5 dias | Grava e mostra o número |
+| Formato | Prazo "semana que vem" | "Informe o prazo como data." |
+| Sentido | Prazo anterior à abertura | "O prazo não pode ser anterior à abertura." |
+| Vazio | Sem descrição | "Descreva a reclamação." |
+
+::: {.destaque .conferido}
+Mostrar a recusa prova que a regra foi construída, e não apenas prometida.
+:::
+
+::: {.fonte}
+Casos fictícios. Elaboração própria.
+:::
+
+## Quando a demonstração falha
+
+::: {.lado}
+::: {}
+1. **Leia a mensagem** em voz alta.
+2. **Diga a causa provável**, sem inventar certeza.
+3. **Mostre o plano B:** o caso gravado no `teste.md` ou uma tela capturada antes.
+4. **Registre** como achado e corrija depois.
+:::
+::: {}
+![](../midia/icones/alerta.png){alt=""}
+:::
+:::
+
+::: {.destaque .decisao}
+**Quem avalia julga a leitura do erro.** Uma falha explicada informa mais do que uma demonstração que só mostra o que foi ensaiado.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Avaliar o trabalho de um colega
+
+::: {.destaque}
+Na **avaliação por pares**, a pessoa considera "the amount, level, value, worth, quality, or success" do que foi produzido por colegas de condição semelhante (TOPPING, 1998, p. 250).
+:::
+
+Em português: quantidade, nível, valor, qualidade ou êxito. Aqui, a resposta é **sim ou não, mais o que se viu**.
+
+| Pergunta | Ajuda | Não ajuda |
+|---|---|---|
+| O problema ficou claro? | "Sim: 40 reclamações por semana, 3 fora do prazo" | "Ficou bom" |
+| A demonstração funcionou? | "Não: aceitou prazo anterior à abertura" | "Mais ou menos" |
+| Disse o que não funciona? | "Sim: ainda não anexa foto" | "Sim" |
+
+::: {.fonte}
+Quadro: elaboração própria.
+:::
+
+## A devolutiva que ajuda
+
+Uma devolutiva útil responde a três perguntas (HATTIE; TIMPERLEY, 2007).
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/alvo.png){alt=""}
+
+**Aonde quer chegar?**
+
+"Registrar sem perder prazo."
+:::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Como está agora?**
+
+"Registra, mas aceita data impossível."
+:::
+::: {.c-pessoa}
+![](../midia/icones/chave.png){alt=""}
+
+**Qual o próximo passo?**
+
+"Comparar o prazo com a data de abertura e testar de novo."
+:::
+:::
+
+::: {.destaque .decisao}
+**Critique o trabalho, e não a pessoa:** cite o caso, o número ou a mensagem que você viu.
+:::
+
+::: {.fonte}
+Exemplos: elaboração própria.
+:::
+
+## Atenção: só o caminho feliz
+
+::: {.destaque .atencao}
+**O erro:** ensaiar até a demonstração ficar perfeita, sempre com o mesmo dado.
+
+**Por que engana:** o ensaio remove os casos que quebram. Quem assiste conclui que o produto funciona, quando só **aquele caso** funciona.
+:::
+
+::: {.numeros}
+::: {.c-risco}
+**Casos mostrados**
+
+[1]{.numerao}
+
+o ensaiado
+:::
+::: {}
+**Casos que o setor terá**
+
+[40]{.numerao}
+
+reclamações por semana
+:::
+::: {.c-ok}
+**Mínimo para mostrar**
+
+[2]{.numerao}
+
+um certo e um errado
+:::
+:::
+
+::: {.fonte}
+Números fictícios. Elaboração própria.
+:::
+
+## Atenção: antes de abrir a pasta
+
+::: {.destaque .atencao}
+Uma pasta publicada leva junto tudo o que está nela, inclusive o **histórico** dos *commits*. Apagar o arquivo depois não apaga a versão antiga.
+:::
+
+::: {.fluxo}
+::: {}
+**1. Listar**\
+Que arquivos têm dado de pessoa?
+:::
+::: {}
+**2. Trocar**\
+Nome por código, dado real por fictício
+:::
+::: {.c-pessoa}
+**3. Olhar**\
+A aba de mudanças antes de cada *commit*
+:::
+::: {.c-ok}
+**4. Só então**\
+Enviar ao GitHub
+:::
+:::
+
+::: {.destaque .decisao}
+**Na dúvida, a pasta fica privada.** Publicar é uma decisão sua, e de quem responde pelos dados.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Desafio: a pasta que se defende
+
+Baixe a [pasta do desafio](../desafios/integrar.zip) e copie os três arquivos para a pasta do seu projeto.
+
+1. Reúna os arquivos da tela "O que entregar".
+2. Em `criterios.csv`, escreva cada critério, o arquivo que o prova e um trecho copiado dele.
+3. Preencha os quatro blocos do `roteiro.md`.
+4. Peça: "execute conferir.py e mostre a saída".
+5. Entregue a pasta a um colega. Ele segue o `LEIA-ME.md` sem a sua ajuda.
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere" **e** o colega abre o produto e repete um caso certo e um errado. O programa procura as provas; o colega diz se elas convencem.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Projeto integrador | Um problema que atravessa dados, agente, decisão e produto |
+| Critério verificável | Condição que outra pessoa confere e chega à mesma resposta |
+| Evidência | Arquivo ou trecho que sustenta uma afirmação |
+| Definição de pronto | Régua combinada antes para aceitar o que foi feito |
+| Caminho feliz | O caso em que tudo é digitado certo |
+| Avaliação por pares | Exame do trabalho por colega, com critério escrito |
+| Devolutiva | Resposta que diz a meta, o estado e o próximo passo |
+
+## Referências
+
+::: {.referencias}
+HATTIE, John; TIMPERLEY, Helen. The power of feedback. **Review of Educational Research**, v. 77, n. 1, p. 81-112, 2007. DOI: 10.3102/003465430298487.
+
+SCHWABER, Ken; SUTHERLAND, Jeff. **The Scrum Guide**. [*S. l.*], Nov. 2020. Disponível em: <https://scrumguides.org/scrum-guide.html>. Acesso em: 24 dez. 2026.
+
+TOPPING, Keith. Peer assessment between students in colleges and universities. **Review of Educational Research**, v. 68, n. 3, p. 249-276, 1998. DOI: 10.3102/00346543068003249.
+:::

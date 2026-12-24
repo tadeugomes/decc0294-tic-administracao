@@ -1,0 +1,505 @@
+---
+title: "Como um modelo de linguagem funciona"
+subtitle: "Por que escreve tão bem e ainda assim erra"
+title-slide-attributes:
+  data-background-image: ../midia/capas/como-funciona.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/como-funciona.jpg){.capa fig-alt="Uma esteira leva pedaços de texto até um modelo de inteligência artificial, que mostra candidatos ao próximo pedaço com barras de probabilidade."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/como-funciona.html){.botao}
+:::
+
+## O número que veio do nada {#o-caso}
+
+Rafael cuida do estoque de um escritório (caso fictício). Ele pergunta ao assistente e **esquece de anexar a planilha**.
+
+```{=html}
+<style>
+.cf-balao { max-width: 34em; border-radius: 22px; padding: .45em 1em; margin: .5em 0; line-height: 1.35; }
+.cf-balao b { display: block; font-size: .75em; }
+.cf-balao.eu { margin-left: auto; background: #7a5200; color: #ffffff; border-bottom-right-radius: 4px; }
+.cf-balao.ia { background: #2a4bb8; color: #ffffff; border-bottom-left-radius: 4px; }
+</style>
+<div class="cf-balao eu"><b>Rafael</b>Quantas cadeiras precisamos repor este mês?</div>
+<div class="cf-balao ia"><b>Modelo</b>Recomendo repor 48 cadeiras, considerando o consumo médio dos últimos meses e uma margem de segurança.</div>
+```
+
+::: {.fonte}
+Diálogo ilustrativo. Elaboração própria.
+:::
+
+::: {.destaque .decisao}
+A frase é clara, educada e segura. **Rafael pode assinar esse pedido?**
+:::
+
+## De onde veio o 48? {.pergunta background-color="#101a33"}
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/banco.png){alt=""}
+
+**A**
+
+Do sistema de estoque da empresa
+:::
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**B**
+
+De um arquivo de respostas prontas
+:::
+::: {}
+![](../midia/icones/pecas.png){alt=""}
+
+**C**
+
+De um cálculo do que costuma vir depois
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**C.** Sem planilha e sem ferramenta, o modelo não tinha dado algum de estoque. Ele produziu a continuação **plausível** para aquela pergunta, e um número plausível faz parte dela.
+
+</details>
+
+## A esteira de tokens {.palco background-color="#101a33"}
+
+```{=html}
+<video class="cena" src="../midia/esteira-de-tokens.mp4" poster="../midia/esteira-de-tokens.jpg" controls muted loop playsinline data-autoplay preload="metadata" aria-label="Animação. As peças O, pedido e foi chegam por uma esteira ao modelo. O modelo mostra três candidatos com probabilidades, aprovado, enviado e cancelado, escolhe um e o coloca na fila. O ciclo se repete."></video>
+```
+
+O modelo lê o texto, estima a chance de cada **próximo pedaço**, escolhe um e recomeça.
+
+::: {.fonte}
+Probabilidades ilustrativas. Elaboração própria.
+:::
+
+## Token: o pedaço que o modelo lê
+
+::: {.destaque}
+**Token** é a unidade de texto que o modelo lê e produz. Pode ser uma palavra, parte dela ou um sinal. Dividir em partes menores que a palavra permite escrever até palavras raras (SENNRICH; HADDOW; BIRCH, 2016).
+:::
+
+```{=html}
+<div style="display:flex;flex-wrap:wrap;gap:.25em;margin:.6em 0;font-size:1.25em;font-weight:700;color:#101a33" role="img" aria-label="A frase O pregão eletrônico foi homologado dividida em pedaços.">
+<span style="background:#c3a3ff;border-radius:10px;padding:0 .45em">O</span>
+<span style="background:#8fb0ff;border-radius:10px;padding:0 .45em">preg</span>
+<span style="background:#7fd8ff;border-radius:10px;padding:0 .45em">ão</span>
+<span style="background:#ff9ac4;border-radius:10px;padding:0 .45em">eletr</span>
+<span style="background:#c3a3ff;border-radius:10px;padding:0 .45em">ônico</span>
+<span style="background:#8fb0ff;border-radius:10px;padding:0 .45em">foi</span>
+<span style="background:#7fd8ff;border-radius:10px;padding:0 .45em">homolog</span>
+<span style="background:#ff9ac4;border-radius:10px;padding:0 .45em">ado</span>
+<span style="background:#c3a3ff;border-radius:10px;padding:0 .45em">.</span>
+</div>
+```
+
+::: {.fonte}
+Divisão ilustrativa. Cada modelo tem o seu próprio divisor. Elaboração própria.
+:::
+
+::: {.numeros}
+::: {}
+[5]{.numerao}
+
+palavras na frase
+:::
+::: {}
+[9]{.numerao}
+
+tokens nesta divisão
+:::
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** serviços por programação costumam cobrar por token. Mandar um contrato inteiro para perguntar uma cláusula custa mais que mandar a cláusula.
+:::
+
+## Experimente: a próxima palavra {.palco background-color="#101a33"}
+
+{{< include _como-funciona-temperatura.qmd >}}
+
+## Temperatura: quanto arriscar
+
+::: {.destaque}
+**Temperatura** é um ajuste do sorteio. Baixa, concentra a escolha nos tokens mais prováveis. Alta, dá chance aos improváveis (HOLTZMAN *et al.*, 2020).
+:::
+
+::: {.versus}
+::: {}
+![](../midia/icones/cadeado.png){alt=""}
+
+**Baixa**
+
+Respostas parecidas entre si.
+
+Extrair dados, classificar pedidos, redigir texto padrão.
+:::
+::: {.lado-violeta}
+![](../midia/icones/rede.png){alt=""}
+
+**Alta**
+
+Respostas variadas, com mais desvios.
+
+Levantar nomes para uma campanha ou ideias de pauta.
+:::
+:::
+
+::: {.destaque .atencao}
+Temperatura baixa **não torna a resposta verdadeira**. Só faz o modelo repetir com mais constância o que já era provável, certo ou errado.
+:::
+
+::: {.fonte}
+Fonte dos exemplos: elaboração própria.
+:::
+
+## Treinamento: como o modelo foi formado
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pecas.png){alt=""}
+
+**1. Prever texto**\
+Em volume enorme, o modelo ajusta bilhões de números internos (*parâmetros*)
+:::
+::: {}
+![](../midia/icones/bolha.png){alt=""}
+
+**2. Seguir instruções**\
+Aprende com exemplos de pedidos e boas respostas escritos por pessoas
+:::
+::: {}
+![](../midia/icones/balanca.png){alt=""}
+
+**3. Preferências**\
+Pessoas comparam respostas, e o modelo é ajustado para as preferidas
+:::
+:::
+
+::: {.fonte}
+Base: Brown *et al.* (2020) e Ouyang *et al.* (2022).
+:::
+
+O treinamento termina numa **data de corte**. O que mudou depois, e o que nunca foi publicado, como a política de compras da sua empresa, ele não aprendeu.
+
+::: {.destaque .decisao}
+**Na gestão:** para fato recente ou interno, **entregue o documento** ou dê ao agente acesso à fonte.
+:::
+
+## Atenção ao contexto: qual "banco"?
+
+```{=html}
+<div>
+<svg viewBox="0 0 900 290" style="display:block;width:100%;max-width:1040px;margin:0 auto;font-size:28px;font-weight:700" role="img" aria-label="Na frase O banco aprovou o crédito, a palavra banco se liga a crédito. Na frase Sentei no banco da praça, liga-se a praça.">
+  <g fill="none" style="stroke:var(--maquina)">
+    <path d="M170 75 Q 335 -20 500 75" stroke-width="10"></path>
+    <path d="M170 75 Q 240 30 310 75" stroke-width="4"></path>
+    <path d="M250 215 Q 335 120 420 215" stroke-width="10"></path>
+    <path d="M70 215 Q 160 160 250 215" stroke-width="4"></path>
+  </g>
+  <g text-anchor="middle" style="fill:currentColor">
+    <text x="60" y="108">O</text><text x="170" y="108" style="fill:var(--maquina)">banco</text><text x="310" y="108">aprovou</text><text x="405" y="108">o</text><text x="500" y="108">crédito.</text>
+    <text x="70" y="248">Sentei</text><text x="160" y="248">no</text><text x="250" y="248" style="fill:var(--maquina)">banco</text><text x="330" y="248">da</text><text x="420" y="248">praça.</text>
+  </g>
+  <g style="fill:currentColor;font-weight:400">
+    <text x="600" y="108">banco = instituição</text>
+    <text x="600" y="248">banco = assento</text>
+  </g>
+</svg>
+</div>
+```
+
+::: {.fonte}
+Esquema: a linha mais grossa indica a palavra que mais pesa na interpretação. Elaboração própria.
+:::
+
+O modelo pondera, para cada pedaço, **quanto os outros importam**. Esse mecanismo, a **atenção**, é a base da arquitetura chamada *Transformer* (VASWANI *et al.*, 2017).
+
+::: {.destaque .decisao}
+**Na gestão:** escreva o contexto. "Feche o mês" pede coisas diferentes na contabilidade e nas vendas.
+:::
+
+## Experimente: o mapa dos significados {.palco background-color="#101a33"}
+
+{{< include _como-funciona-mapa.qmd >}}
+
+## Palavras viram posições
+
+::: {.destaque}
+O modelo representa cada pedaço de texto como uma **lista de números**. Palavras usadas em contextos parecidos ficam com listas próximas (MIKOLOV *et al.*, 2013).
+:::
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/lupa.png){alt=""}
+
+**Busca por sentido**
+
+Procurar "atraso de entrega" e achar "pedido fora do prazo".
+:::
+::: {}
+![](../midia/icones/envelope.png){alt=""}
+
+**Triagem**
+
+Juntar reclamações parecidas, escritas com palavras diferentes.
+:::
+::: {.c-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**Limite**
+
+Perto no mapa não é igual: "pago" e "a pagar" aparecem juntos e dizem o oposto.
+:::
+:::
+
+::: {.fonte}
+Exemplos: elaboração própria.
+:::
+
+## A janela de contexto
+
+**Janela de contexto** é o máximo que o modelo considera de uma vez, em tokens: instruções, conversa, arquivos lidos e a própria resposta.
+
+```{=html}
+<div style="display:flex;height:2.6em;border-radius:12px;overflow:hidden;font-size:.75em;font-weight:700;color:#ffffff;line-height:2.6em;text-align:center;white-space:nowrap" role="img" aria-label="Exemplo de ocupação da janela: instruções 5 por cento, conversa 20, arquivos 55, resultados de ferramentas 12, espaço livre para a resposta 8.">
+<span style="width:5%;background:#7a46e0"></span><span style="width:20%;background:#a86a00;overflow:hidden">Conversa 20%</span><span style="width:55%;background:#3563ee;overflow:hidden">Arquivos lidos 55%</span><span style="width:12%;background:#0d8a6e;overflow:hidden">Ferram. 12%</span><span style="width:8%;background:#7f8db3;overflow:hidden">Livre</span>
+</div>
+```
+
+::: {.fonte}
+Exemplo fictício de ocupação; a faixa roxa, de 5%, são as instruções. Elaboração própria.
+:::
+
+::: {.numeros}
+::: {.c-ok}
+**Começo**
+
+informação bem aproveitada
+:::
+::: {.c-risco}
+**Meio**
+
+aproveitamento **pior**
+:::
+::: {.c-ok}
+**Fim**
+
+informação bem aproveitada
+:::
+:::
+
+::: {.fonte}
+Achado em testes com textos longos: Liu *et al.* (2024).
+:::
+
+::: {.destaque .decisao}
+Entregue o que a tarefa pede, não a pasta inteira. Assunto novo, **conversa nova**.
+:::
+
+## Raciocínio: pensar antes de responder
+
+::: {.versus}
+::: {}
+![](../midia/icones/bolha.png){alt=""}
+
+**Resposta direta**
+
+Pergunta entra, resposta sai.
+
+Serve para reescrever, resumir, traduzir.
+:::
+::: {.lado-violeta}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Com raciocínio**
+
+O modelo escreve passos intermediários antes de concluir.
+
+Serve para contas, comparações e planos. Gasta mais tokens e tempo.
+:::
+:::
+
+Escrever os passos melhora o desempenho em problemas com várias etapas (WEI *et al.*, 2022), e há modelos treinados por reforço para isso (DEEPSEEK-AI, 2025).
+
+::: {.destaque .atencao}
+O raciocínio exibido **nem sempre é o motivo real** da resposta. Em testes, os modelos deram justificativas convincentes sem citar o que de fato os influenciou (TURPIN *et al.*, 2023). Confira o resultado.
+:::
+
+## Além do texto: imagem, áudio, vídeo
+
+```{=html}
+<div>
+<svg viewBox="0 0 900 250" style="display:block;width:100%;max-width:1040px;margin:0 auto;font-size:24px;font-weight:700" role="img" aria-label="Uma nota fiscal é cortada em quadrados, e os quadrados viram uma sequência que entra no modelo, como os tokens de texto.">
+  <rect x="20" y="20" width="160" height="200" rx="8" fill="#f4f6fb" stroke="#7f8db3" stroke-width="3"></rect>
+  <g stroke="#35446e" stroke-width="9" stroke-linecap="round">
+    <path d="M40 48H120M40 80H160M40 105H160M40 130H145M110 195H160"></path>
+  </g>
+  <path d="M73 20V220M127 20V220M20 70H180M20 120H180M20 170H180" stroke="#ff5d3d" stroke-width="3" stroke-dasharray="8 6" fill="none"></path>
+  <path d="M205 120H275m-18-14 20 14-20 14" style="stroke:var(--maquina)" stroke-width="6" fill="none"></path>
+  <g style="fill:var(--maquina)">
+    <rect x="300" y="98" width="44" height="44" rx="7"></rect><rect x="352" y="98" width="44" height="44" rx="7" opacity=".8"></rect><rect x="404" y="98" width="44" height="44" rx="7"></rect><rect x="456" y="98" width="44" height="44" rx="7" opacity=".8"></rect><rect x="508" y="98" width="44" height="44" rx="7"></rect><rect x="560" y="98" width="44" height="44" rx="7" opacity=".8"></rect>
+  </g>
+  <path d="M625 120H690m-18-14 20 14-20 14" style="stroke:var(--maquina)" stroke-width="6" fill="none"></path>
+  <rect x="715" y="60" width="140" height="125" rx="30" fill="#4d7cff"></rect>
+  <circle cx="757" cy="115" r="12" fill="#ffffff"></circle><circle cx="813" cy="115" r="12" fill="#ffffff"></circle>
+  <g text-anchor="middle" style="fill:currentColor">
+    <text x="100" y="246">nota fiscal</text><text x="452" y="180">sequência de recortes</text><text x="785" y="220">modelo</text>
+  </g>
+</svg>
+</div>
+```
+
+**Multimodal** é o modelo que recebe mais de um tipo de conteúdo. A imagem pode ser cortada em recortes e lida como sequência, à maneira das palavras (DOSOVITSKIY *et al.*, 2021).
+
+::: {.destaque .decisao}
+**Na gestão:** dá para ler a foto de um comprovante. Valor, data e CNPJ continuam precisando de conferência, sobretudo em foto torta ou apagada.
+:::
+
+::: {.fonte}
+Esquema: elaboração própria.
+:::
+
+## Por que erra: o chute é premiado
+
+Perguntas de fato, resposta curta. Os dois modelos **acertam quase o mesmo**.
+
+```{=html}
+<style>
+.cf-erro p { margin: .3em 0 .15em; font-weight: 700; }
+.cf-erro div { display: flex; height: 2.3em; border-radius: 10px; overflow: hidden; color: #ffffff; font-weight: 700; line-height: 2.3em; text-align: center; white-space: nowrap; font-size: .85em; }
+.cf-erro i { font-style: normal; overflow: hidden; }
+</style>
+<div class="cf-erro">
+<p>Modelo que quase sempre responde</p>
+<div role="img" aria-label="Acerto 24 por cento, erro 75, sem resposta 1."><i style="width:24%;background:#0d8a6e">Acerto 24%</i><i style="width:75%;background:#cc3f22">Erro 75%</i><i style="width:1%;background:#7f8db3"></i></div>
+<p>Modelo que admite não saber</p>
+<div role="img" aria-label="Acerto 22 por cento, erro 26, sem resposta 52."><i style="width:22%;background:#0d8a6e">Acerto 22%</i><i style="width:26%;background:#cc3f22">Erro 26%</i><i style="width:52%;background:#5b6784">Sem resposta 52%</i></div>
+</div>
+```
+
+::: {.fonte}
+Teste SimpleQA, dois modelos diferentes de um mesmo provedor. Fonte: OpenAI (2025).
+:::
+
+Treino e avaliações que contam só acertos **premiam o chute**, como prova de múltipla escolha sem desconto por erro (KALAI *et al.*, 2025).
+
+::: {.destaque .decisao}
+**No pedido:** escreva que "não sei" e "não consta" são respostas aceitas.
+:::
+
+## Atenção: a referência que parece certa
+
+::: {.destaque .atencao}
+**O erro:** um estudante pede a norma que fundamenta um parecer. O modelo responde "Portaria nº 37, de 12 de março de 2024, art. 8º". A portaria não existe (exemplo fictício).
+:::
+
+**O mecanismo:** o formato de uma norma é regular e fácil de prever. O número, a data e o artigo saem **um token de cada vez**, sem consulta a registro algum. Isso se chama **alucinação**.
+
+::: {.cartoes}
+::: {.c-risco}
+![](../midia/icones/contrato.png){alt=""}
+
+**Lei e artigo**
+
+Abrir o texto no site oficial.
+:::
+::: {.c-risco}
+![](../midia/icones/grafico.png){alt=""}
+
+**Número**
+
+Abrir a publicação de quem produziu o dado.
+:::
+::: {.c-risco}
+![](../midia/icones/folha.png){alt=""}
+
+**Artigo científico**
+
+Buscar o título exato e o DOI.
+:::
+:::
+
+::: {.fonte}
+Base: Kalai *et al.* (2025). Exemplo e recomendações: elaboração própria.
+:::
+
+## Desafio: com e sem o documento
+
+Baixe a [pasta do desafio](../desafios/como-funciona.zip), com uma norma de compras fictícia e quatro perguntas.
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/bolha.png){alt=""}
+
+**1. Sem anexo**\
+Pergunte numa conversa e copie as respostas
+:::
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**2. Com a norma**\
+Peça a um agente, com acesso só a essa pasta
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**3. Conferir**\
+Abra a norma e compare
+:::
+:::
+
+::: {.destaque}
+**Critério de aceite:** peça "execute conferir.py" e obtenha "Confere". Uma das perguntas **não tem resposta** na norma. Escreva três linhas sobre o que mudou entre as colunas.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Token | Pedaço de texto que o modelo lê e produz |
+| Parâmetros | Números internos ajustados no treinamento |
+| Data de corte | Até quando vai o material do treinamento |
+| Temperatura | Ajuste de quanto o sorteio arrisca |
+| Atenção | Peso que cada pedaço dá aos outros |
+| Janela de contexto | Máximo de tokens considerados de uma vez |
+| Raciocínio | Passos escritos antes da resposta |
+| Multimodal | Que recebe texto, imagem, áudio ou vídeo |
+| Alucinação | Conteúdo falso com aparência de verdadeiro |
+
+## Referências {.smaller}
+
+::: {.referencias}
+BROWN, Tom B. *et al*. **Language models are few-shot learners**. [*S. l.*]: arXiv, 2020. Disponível em: <https://arxiv.org/abs/2005.14165>. Acesso em: 24 dez. 2026.
+
+DEEPSEEK-AI. DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning. **Nature**, v. 645, p. 633-638, 2025. Disponível em: <https://arxiv.org/abs/2501.12948>. Acesso em: 24 dez. 2026.
+
+DOSOVITSKIY, Alexey *et al*. An image is worth 16x16 words: transformers for image recognition at scale. *In*: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS, 2021. Disponível em: <https://arxiv.org/abs/2010.11929>. Acesso em: 24 dez. 2026.
+
+HOLTZMAN, Ari *et al*. The curious case of neural text degeneration. *In*: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS, 2020. Disponível em: <https://arxiv.org/abs/1904.09751>. Acesso em: 24 dez. 2026.
+
+KALAI, Adam Tauman *et al*. **Why language models hallucinate**. [*S. l.*]: arXiv, 2025. Disponível em: <https://arxiv.org/abs/2509.04664>. Acesso em: 24 dez. 2026.
+
+LIU, Nelson F. *et al*. Lost in the middle: how language models use long contexts. **Transactions of the Association for Computational Linguistics**, v. 12, p. 157-173, 2024. Disponível em: <https://arxiv.org/abs/2307.03172>. Acesso em: 24 dez. 2026.
+
+MIKOLOV, Tomas *et al*. **Efficient estimation of word representations in vector space**. [*S. l.*]: arXiv, 2013. Disponível em: <https://arxiv.org/abs/1301.3781>. Acesso em: 24 dez. 2026.
+
+OPENAI. **Why language models hallucinate**. [*S. l.*]: OpenAI, 5 Sept. 2025. Disponível em: <https://openai.com/index/why-language-models-hallucinate/>. Acesso em: 24 dez. 2026.
+
+OUYANG, Long *et al*. **Training language models to follow instructions with human feedback**. [*S. l.*]: arXiv, 2022. Disponível em: <https://arxiv.org/abs/2203.02155>. Acesso em: 24 dez. 2026.
+
+SENNRICH, Rico; HADDOW, Barry; BIRCH, Alexandra. Neural machine translation of rare words with subword units. *In*: ANNUAL MEETING OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS, 54., 2016. Disponível em: <https://arxiv.org/abs/1508.07909>. Acesso em: 24 dez. 2026.
+
+TURPIN, Miles *et al*. Language models don't always say what they think: unfaithful explanations in chain-of-thought prompting. *In*: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 37., 2023. Disponível em: <https://arxiv.org/abs/2305.04388>. Acesso em: 24 dez. 2026.
+
+VASWANI, Ashish *et al*. Attention is all you need. *In*: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 31., 2017. Disponível em: <https://arxiv.org/abs/1706.03762>. Acesso em: 24 dez. 2026.
+
+WEI, Jason *et al*. **Chain-of-thought prompting elicits reasoning in large language models**. [*S. l.*]: arXiv, 2022. Disponível em: <https://arxiv.org/abs/2201.11903>. Acesso em: 24 dez. 2026.
+:::

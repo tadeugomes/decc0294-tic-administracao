@@ -1,0 +1,275 @@
+---
+title: "Estado atual das ferramentas e normas"
+subtitle: "Apêndice. Conferido em fontes oficiais em 24 dez. 2026"
+title-slide-attributes:
+  data-background-image: ../midia/capas/estado-atual.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/estado-atual.jpg){.capa fig-alt="Computador, nuvem, moedas e um contrato examinados por uma lupa: ferramentas, preços e normas de hoje."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/estado-atual.html){.botao}
+:::
+
+## Quem faz modelos e onde ver o preço
+
+```{=html}
+<style>.fonte a { overflow-wrap: anywhere; }</style>
+```
+
+::: {.destaque .atencao}
+Nomes, preços e limites **mudam em semanas**. Esta é uma fotografia de 24 dez. 2026. Antes de decidir, abra a página oficial.
+:::
+
+| Empresa | Famílias ou modelos | Página oficial |
+|---|---|---|
+| Anthropic | Claude: Fable, Opus, Sonnet, Haiku | [preços](https://platform.claude.com/docs/en/about-claude/pricing) |
+| OpenAI | GPT-6: Astra, Sol, Terra, Luna | [preços](https://developers.openai.com/api/docs/pricing) |
+| Google | Gemini 4 e 3 | [preços](https://aistudio.google.com/docs/pricing) |
+| DeepSeek | deepseek-flash, deepseek-v4-pro | [preços](https://api-docs.deepseek.com/quick_start/pricing) |
+| Mistral | Large 4, Small 4, Mistral 5 | [modelos](https://docs.mistral.ai/getting-started/models/models_overview/) |
+| Meta | Muse, com versões de pesos abertos | [modelos](https://dev.meta.ai/) |
+
+O preço é por **milhão de tokens** (pedaços de texto), em dólar, separado em **entrada** (o que se envia) e **saída** (o que o modelo escreve).
+
+::: {.fonte}
+Fonte: páginas oficiais ligadas na tabela. Acesso em: 24 dez. 2026. Lista não exaustiva.
+:::
+
+## Preços: Anthropic e OpenAI
+
+| Modelo | Entrada (US\$) | Saída (US\$) |
+|---|---:|---:|
+| Claude Fable 5.2 | 8,00 | 40,00 |
+| Claude Opus 5.6 | 4,00 | 20,00 |
+| Claude Sonnet 5.6 | 2,00 | 10,00 |
+| Claude Haiku 5.5 (pedidos até 100 mil tokens) | 0,10 | 0,50 |
+| GPT-6.3 Astra | 8,00 | 40,00 |
+| GPT-6.2 Sol | 2,00 | 10,00 |
+| GPT-6.1 Terra | 1,00 | 5,00 |
+| GPT-6 Luna | 0,10 | 0,50 |
+
+::: {.fonte}
+Por milhão de tokens, uso por API. Acima de 100 mil tokens, o Haiku 5.5 custa 0,50 e 2,50. OpenAI: faixa de contexto curto. Fontes: <https://platform.claude.com/docs/en/about-claude/pricing> e <https://developers.openai.com/api/docs/pricing>. Acesso em: 24 dez. 2026.
+:::
+
+## Preços: Google e DeepSeek
+
+| Modelo | Entrada (US\$) | Saída (US\$) |
+|---|---:|---:|
+| Gemini 4 Carbon | 4,00 | 20,00 |
+| Gemini 4 Neon | 3,00 | 15,00 |
+| Gemini 4 Hydrogen | 1,50 | 7,50 |
+| Gemini 3.8 Flash (até 31 dez. 2026) | 0,75 | 3,75 |
+| Gemini 3.8 Flash (a partir de 1º jan. 2027) | 1,50 | 7,50 |
+| Gemini 3.5 Flash-Lite | 0,30 | 2,50 |
+| deepseek-flash (fora do pico / pico) | 0,15 / 0,30 | 0,60 / 1,20 |
+| deepseek-v4-pro (fora do pico / pico) | 0,66 / 1,32 | 1,98 / 3,96 |
+
+::: {.fonte}
+Por milhão de tokens, uso por API. DeepSeek: entrada sem reaproveitamento (*cache miss*). Fontes: <https://aistudio.google.com/docs/pricing> e <https://api-docs.deepseek.com/quick_start/pricing>. Acesso em: 24 dez. 2026.
+:::
+
+## A conta de cem pedidos
+
+Cada pedido envia **3 mil** tokens e recebe **mil**. Em cem pedidos: 0,3 milhão de entrada e 0,1 milhão de saída.
+
+::: {.numeros}
+::: {.c-risco}
+**Claude Fable 5.2**
+
+[US\$ 6,40]{.numerao}
+
+0,3 × 8 + 0,1 × 40
+:::
+::: {}
+**Claude Sonnet 5.6**
+
+[US\$ 1,60]{.numerao}
+
+0,3 × 2 + 0,1 × 10
+:::
+::: {.c-ok}
+**Claude Haiku 5.5**
+
+[US\$ 0,08]{.numerao}
+
+0,3 × 0,10 + 0,1 × 0,50
+:::
+:::
+
+::: {.destaque .decisao}
+**Entre o primeiro e o último há 80 vezes.** Teste a tarefa no modelo menor; suba apenas se o resultado não passar na conferência. Assinatura mensal é cobrada de outro modo.
+:::
+
+::: {.fonte}
+Cálculo próprio com os preços das telas anteriores, sem descontos.
+:::
+
+## opencode
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/ferramenta.png){alt=""}
+
+**O que é**
+
+Agente de programação de código aberto, sob licença MIT.
+:::
+::: {.c-pessoa}
+![](../midia/icones/computador.png){alt=""}
+
+**Onde roda**
+
+Terminal, aplicativo de mesa e web. Windows, macOS e Linux.
+:::
+::: {.c-ok}
+![](../midia/icones/modelo.png){alt=""}
+
+**Que modelo usa**
+
+Você escolhe o provedor. Há serviços pagos do próprio projeto, opcionais.
+:::
+:::
+
+::: {.destaque}
+No Windows com processador x64, o aplicativo exige instruções SSE4.2 e POPCNT, presentes em processadores dos últimos anos.
+:::
+
+::: {.fonte}
+Fontes: <https://opencode.ai/docs/> e <https://opencode.ai/download>. Acesso em: 24 dez. 2026.
+:::
+
+## Atenção: gratuito não quer dizer privado
+
+Modelos sem cobrança, listados pelo opencode **por tempo limitado**, e o que a página diz sobre os dados:
+
+| Modelo gratuito | O que acontece com o que você envia |
+|---|---|
+| DeepSeek V4.1 Flash, Hy4.1 Flash | Sem retenção |
+| Muse Ember 1.1 | Não treina o modelo; guardado por 30 dias |
+| Big Pickle, Tidepool, Iceman | Pode ser usado para melhorar o modelo |
+| Flint 1.1 | Pode ser usado para melhorar; guardado por 30 dias |
+| Nemotron 3.5 | Só para experimentar: não envie dado pessoal ou sigiloso |
+
+::: {.destaque .atencao}
+**Regra prática:** em modelo gratuito, só dado **fictício**. A lista e as condições mudam: leia antes de usar.
+:::
+
+::: {.fonte}
+Fonte: <https://opencode.ai/docs/console/models/>. Acesso em: 24 dez. 2026. A página não declara a política de outros modelos gratuitos da lista.
+:::
+
+## GitHub Desktop
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**O que é**
+
+Aplicativo gratuito e de código aberto para registrar versões com o Git sem digitar comandos.
+:::
+::: {.c-pessoa}
+![](../midia/icones/computador.png){alt=""}
+
+**Windows**
+
+Windows 10 de 64 bits ou mais recente.
+:::
+::: {.c-violeta}
+![](../midia/icones/computador.png){alt=""}
+
+**macOS**
+
+Versão 12.0 ou mais recente.
+:::
+:::
+
+::: {.destaque}
+O sistema Linux não está na lista de sistemas atendidos.
+:::
+
+::: {.fonte}
+Fontes: <https://docs.github.com/en/desktop/overview/about-github-desktop> e <https://docs.github.com/en/desktop/overview/supported-operating-systems-for-github-desktop>. Acesso em: 24 dez. 2026.
+:::
+
+## Leis em vigor
+
+| Norma | De que trata |
+|---|---|
+| [Lei nº 13.709/2018](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) (LGPD) | Tratamento de dados pessoais; o art. 20 dá direito a pedir revisão de decisão automatizada |
+| [Lei nº 15.352/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15352.htm) | Transforma a ANPD em **Agência** Nacional de Proteção de Dados |
+| [Lei nº 15.211/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm) (ECA Digital) | Proteção de crianças e adolescentes em ambientes digitais; em vigor desde 17 mar. 2026 |
+
+**Regulamentos da ANPD** ([lista oficial](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd)):
+
+| Resolução | Tema |
+|---|---|
+| nº 2/2022 | Agentes de tratamento de pequeno porte |
+| nº 15/2024 | Comunicação de incidente de segurança |
+| nº 19/2024 | Transferência internacional de dados |
+| nº 37/2026 | Agenda regulatória de 2027 e 2028 |
+
+::: {.fonte}
+Fontes: ligações nas tabelas (Planalto e gov.br/anpd). Acesso em: 24 dez. 2026.
+:::
+
+## Setor público
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/escudo.png){alt=""}
+
+**Portaria MGI nº 3.485/2026**
+
+No Ministério da Gestão: revisão crítica do que a IA gera; dado sigiloso ou pessoal só com análise de risco e salvaguardas.
+:::
+::: {.c-pessoa}
+![](../midia/icones/balanca.png){alt=""}
+
+**Resolução CNJ nº 615/2025**
+
+No Judiciário: a IA apoia, com supervisão humana; não substitui quem julga.
+:::
+:::
+
+::: {.destaque .decisao}
+**Cada órgão pode ter regra própria.** Procure a norma interna antes de usar um dado de trabalho.
+:::
+
+::: {.fonte}
+Fontes: <https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/abril/mgi-institui-politica-de-governanca-de-inteligencia-artificial-no-ambito-do-ministerio> e <https://www.trf1.jus.br/sjgo/noticias/cnj-regulamenta-uso-da-inteligencia-artificial-no-judiciario>. Acesso em: 24 dez. 2026. Mudanças posteriores na resolução do CNJ não foram conferidas.
+:::
+
+## Em tramitação: o projeto de lei de IA
+
+O **PL nº 2.338/2023** ainda **não é lei**.
+
+::: {.fluxo}
+::: {.c-ok}
+**Senado**\
+Aprovou e enviou à Câmara em 17 mar. 2025
+:::
+::: {.c-ok}
+**Câmara**\
+Urgência aprovada em 16 dez. 2026
+:::
+::: {.c-pessoa}
+**Plenário**\
+Pareceres preliminares apresentados; sem votação até 21 dez. 2026
+:::
+::: {}
+**Falta**\
+Votar no Plenário e cumprir as etapas seguintes
+:::
+:::
+
+::: {.destaque}
+**Também na fila:** a agenda da ANPD para 2027 e 2028 prevê regras sobre uso de dados por IA generativa, revisão de decisões automatizadas, crianças e *chatbots*.
+:::
+
+::: {.fonte}
+Fontes: <https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262>, <https://www25.senado.leg.br/web/atividade/materias/-/materia/157233> e <https://www.gov.br/anpd/pt-br/assuntos/noticias/ia-e-ambiente-digital-seguro-estao-entre-as-prioridades-da-agenda-regulatoria-da-anpd-para-2027-2028>. Acesso em: 24 dez. 2026.
+:::

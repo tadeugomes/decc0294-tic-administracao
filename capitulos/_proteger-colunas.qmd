@@ -1,0 +1,75 @@
+```{=html}
+<div class="sim" id="proteger-sim">
+  <p style="margin:0 0 .3em"><strong>Tarefa:</strong> "quantos dias de afastamento houve em cada setor?" Toque nos botões para escolher o que vai ao modelo.</p>
+  <div class="sim-acoes" id="proteger-botoes" style="margin:0 0 .4em" role="group" aria-label="Colunas enviadas ao modelo"></div>
+  <div style="overflow-x:auto">
+    <table data-quarto-disable-processing="true" style="width:100%;margin:0;font-size:.85em;line-height:1.15">
+      <thead><tr id="proteger-cab"></tr></thead>
+      <tbody id="proteger-corpo"></tbody>
+    </table>
+  </div>
+  <p id="proteger-leitura" aria-live="polite" style="margin:.4em 0 0;border-left:8px solid var(--risco);padding:.15em .7em;min-height:2.6em"></p>
+</div>
+<p class="fonte">Simulação com oito pessoas fictícias. O teste conta quantas linhas têm a mesma combinação de colunas, a ideia do k-anonimato (SWEENEY, 2002). Elaboração própria.</p>
+<script>
+(function () {
+  const colunas = [
+    { id: "nome", r: "Nome", on: true, direto: true },
+    { id: "cpf", r: "CPF", on: true, direto: true },
+    { id: "setor", r: "Setor", on: true },
+    { id: "cargo", r: "Cargo", on: true },
+    { id: "ano", r: "Nascimento", on: true },
+    { id: "dias", r: "Dias", on: true, medida: true }
+  ];
+  const linhas = [
+    ["Ana L.", "Compras", "Analista", 1988, 3], ["Beto C.", "Compras", "Analista", 1985, 0],
+    ["Caio S.", "Compras", "Assistente", 1996, 12], ["Dora M.", "Compras", "Assistente", 1993, 1],
+    ["Eva N.", "Vendas", "Analista", 1979, 0], ["Gil P.", "Vendas", "Analista", 1971, 30],
+    ["Ivo R.", "Vendas", "Assistente", 1999, 2], ["Lia T.", "Vendas", "Assistente", 1991, 5]
+  ].map((l, i) => ({ nome: l[0], cpf: "000.000.000-0" + (i + 1), setor: l[1], cargo: l[2], ano: l[3], dias: l[4] }));
+  const raiz = document.getElementById("proteger-sim");
+  const botoes = raiz.querySelector("#proteger-botoes"), cab = raiz.querySelector("#proteger-cab");
+  const corpo = raiz.querySelector("#proteger-corpo"), leitura = raiz.querySelector("#proteger-leitura");
+  let faixa = false;
+  const valor = (l, id) => id === "ano" && faixa ? (Math.floor(l.ano / 10) * 10) + "–" + (Math.floor(l.ano / 10) * 10 + 9) : l[id];
+  function alternavel(rotulo, ligado, acao) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.addEventListener("click", () => { acao(); desenhar(); });
+    botoes.appendChild(b);
+    return b;
+  }
+  const bts = colunas.map(c => alternavel(c.r, c.on, () => { c.on = !c.on; }));
+  const bf = alternavel("Ano em faixa", false, () => { faixa = !faixa; });
+  bf.className = "pessoa-b";
+  function pintar(b, rotulo, ligado) {
+    b.textContent = (ligado ? "✓ " : "+ ") + rotulo;
+    b.setAttribute("aria-pressed", String(ligado));
+    b.style.opacity = ligado ? 1 : .55;
+  }
+  function desenhar() {
+    colunas.forEach((c, i) => pintar(bts[i], c.r, c.on));
+    pintar(bf, "Ano em faixa", faixa);
+    cab.innerHTML = colunas.map(c => "<th>" + c.r + "</th>").join("");
+    corpo.innerHTML = linhas.map(l => "<tr>" + colunas.map(c => c.on
+      ? "<td" + (c.direto ? ' style="color:var(--risco);font-weight:700"' : "") + ">" + valor(l, c.id) + "</td>"
+      : '<td style="color:var(--linha)">▇▇▇</td>').join("") + "</tr>").join("");
+    const diretos = colunas.filter(c => c.on && c.direto).map(c => c.r);
+    const quase = colunas.filter(c => c.on && !c.direto && !c.medida);
+    const grupos = {};
+    linhas.forEach(l => { const k = quase.map(c => valor(l, c.id)).join("|"); grupos[k] = (grupos[k] || 0) + 1; });
+    const menor = Math.min(...Object.values(grupos));
+    const setor = colunas[2].on, dias = colunas[5].on;
+    let texto, cor = "--risco";
+    if (diretos.length) texto = "Identificação direta: " + diretos.join(" e ") + " dizem quem é cada linha. A tarefa não precisa disso.";
+    else if (menor < 2) texto = "Sem nome, mas há linha única: quem conhece a equipe aponta a pessoa e lê os dias de afastamento dela.";
+    else if (!setor || !dias) texto = "Protegido, mas a tarefa não se faz: faltam o setor ou os dias.";
+    else if (quase.length > 1) { cor = "--pessoa"; texto = "Cada combinação aparece em " + menor + " linhas ou mais. Melhor, e ainda há coluna que a tarefa não usa."; }
+    else { cor = "--ok"; texto = "Só o necessário: setor e dias. Cada setor reúne 4 pessoas. Confira ainda se o total pode ser calculado sem enviar nada."; }
+    leitura.textContent = texto;
+    leitura.style.borderLeftColor = "var(" + cor + ")";
+  }
+  desenhar();
+})();
+</script>
+```

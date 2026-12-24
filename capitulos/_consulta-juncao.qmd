@@ -1,0 +1,107 @@
+```{=html}
+<style>
+#cons-sim { font-size: .66em; }
+#cons-sim .cons-baixo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8em; align-items: start; margin-top: .4em; }
+@media (max-width: 700px) { #cons-sim .cons-baixo { grid-template-columns: 1fr; } }
+#cons-sim .cons-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.25fr); gap: .8em; align-items: start; }
+#cons-sim table { width: 100%; border-collapse: collapse; margin: 0; font-size: 1em; line-height: 1.25; font-variant-numeric: tabular-nums; }
+#cons-sim caption { caption-side: top; text-align: left; font-weight: 800; color: inherit; padding: 0 0 .15em; }
+#cons-sim th, #cons-sim td { border: 0; border-bottom: 1px solid var(--linha); padding: 0 .35em; text-align: left; white-space: nowrap; }
+#cons-sim td.n, #cons-sim th.n { text-align: right; }
+#cons-sim tr.cons-dup td { background: rgb(255 93 61 / .2); }
+#cons-sim tr.cons-sem td { background: rgb(255 176 32 / .26); }
+#cons-sim tr.cons-fora td { opacity: .3; text-decoration: line-through; }
+#cons-sim .cons-nums { display: flex; gap: .5em; margin-top: .5em; }
+#cons-sim .cons-nums div { flex: 1; border: 2px solid var(--linha); border-radius: 12px; text-align: center; padding: .2em; }
+#cons-sim .cons-nums b { display: block; font-size: 1.45em; font-variant-numeric: tabular-nums; }
+#cons-sim .cons-nums div.cons-ruim { border-color: var(--risco); color: var(--risco); }
+#cons-sim .cons-nums div.cons-bom { border-color: var(--ok); color: var(--ok); }
+#cons-sim pre { box-sizing: border-box; margin: 0; padding: .4em .7em; background: #101a33; color: #dbe4ff; border-radius: 10px; font-size: .88em; line-height: 1.25; white-space: pre-wrap; width: 100%; box-shadow: none; }
+#cons-sim .cons-aviso { margin: 0; font-weight: 700; min-height: 2.5em; line-height: 1.25; }
+@media (max-width: 700px) { #cons-sim .cons-grade { grid-template-columns: 1fr; } }
+</style>
+<div class="sim" id="cons-sim">
+  <div class="sim-modos">
+    <span role="radiogroup" aria-label="Tipo de junção"><label><input type="radio" name="cons-j" value="interna" checked> Junção interna</label>&ensp;<label><input type="radio" name="cons-j" value="esquerda"> À esquerda</label></span>
+    <label><input type="checkbox" id="cons-limpo"> Tirar a linha repetida do cadastro</label>
+    <label>Filtro: <select id="cons-reg"><option value="">todas as regiões</option><option>Norte</option><option>Sul</option><option>Centro</option><option>Leste</option></select></label>
+  </div>
+  <div class="cons-grade">
+    <table id="cons-p" data-quarto-disable-processing="true"><tbody></tbody></table>
+    <table id="cons-c" data-quarto-disable-processing="true"><tbody></tbody></table>
+    <div><table id="cons-r" data-quarto-disable-processing="true"><tbody></tbody></table></div>
+  </div>
+  <div class="cons-nums" aria-live="polite">
+    <div id="cons-n1"></div><div id="cons-n2"></div><div id="cons-n3"></div>
+  </div>
+  <div class="cons-baixo">
+    <p class="cons-aviso" id="cons-aviso" aria-live="polite"></p>
+    <pre id="cons-sql"></pre>
+  </div>
+</div>
+<p class="fonte">Simulação sobre um recorte de 8 pedidos fictícios (<code>dados/consulta/recorte-*.csv</code>). Coral: linha repetida. Âmbar: sem par no cadastro. Elaboração própria.</p>
+<script>
+(function () {
+  const DADOS = {"pedidos": [["P1", "C1", 400], ["P2", "C2", 900], ["P3", "C3", 650], ["P4", "C2", 700], ["P5", "C9", 500], ["P6", "C4", 300], ["P7", "", 250], ["P8", "C1", 800]], "clientes": [["C1", "Bacuri", "Norte"], ["C2", "Jussara", "Sul"], ["C2", "JUSSARA LTDA", "Sul"], ["C3", "Cajá", "Centro"], ["C4", "Murici", "Leste"]]};
+  const raiz = document.getElementById("cons-sim");
+  const $ = s => raiz.querySelector(s);
+  const br = n => n.toLocaleString("pt-BR");
+  const total = DADOS.pedidos.reduce((s, p) => s + p[2], 0);
+
+  function tabela(el, titulo, cab, linhas, nums) {
+    el.innerHTML = "<caption>" + titulo + "</caption><thead><tr>" + cab.map((c, i) => "<th" + (nums.includes(i) ? ' class="n"' : "") + ">" + c + "</th>").join("") +
+      "</tr></thead><tbody>" + linhas.map(l => '<tr class="' + (l.cls || "") + '">' + l.v.map((v, i) => "<td" + (nums.includes(i) ? ' class="n"' : "") + ">" + v + "</td>").join("") + "</tr>").join("") + "</tbody>";
+  }
+  function desenhar() {
+    const esquerda = $("input[name=cons-j]:checked").value === "esquerda";
+    const limpo = $("#cons-limpo").checked;
+    const reg = $("#cons-reg").value;
+    const vistos = new Set();
+    const clientes = DADOS.clientes.map(c => {
+      const rep = vistos.has(c[0]);
+      vistos.add(c[0]);
+      return { c: c, rep: rep };
+    });
+    const usados = clientes.filter(x => !(limpo && x.rep));
+    const saida = [];
+    DADOS.pedidos.forEach(p => {
+      const pares = usados.filter(x => x.c[0] === p[1]);
+      if (pares.length === 0) { if (esquerda) saida.push({ p: p, r: null, n: 1 }); return; }
+      pares.forEach((x, i) => saida.push({ p: p, r: x.c[2], n: i + 1 }));
+    });
+    const filtrada = reg ? saida.filter(l => l.r === reg) : saida;
+    const semPar = DADOS.pedidos.filter(p => !usados.some(x => x.c[0] === p[1]));
+
+    tabela($("#cons-p"), "pedidos", ["pedido", "cliente", "valor"],
+      DADOS.pedidos.map(p => ({ v: [p[0], p[1] || "—", br(p[2])], cls: semPar.includes(p) ? "cons-sem" : "" })), [2]);
+    tabela($("#cons-c"), "clientes", ["id", "nome", "região"],
+      clientes.map(x => ({ v: [x.c[0], x.c[1], x.c[2]], cls: x.rep ? (limpo ? "cons-fora" : "cons-dup") : "" })), []);
+    tabela($("#cons-r"), "resultado da junção", ["pedido", "região", "valor"],
+      filtrada.map(l => ({ v: [l.p[0], l.r || "(vazio)", br(l.p[2])], cls: l.n > 1 ? "cons-dup" : (l.r ? "" : "cons-sem") })), [2]);
+
+    const soma = filtrada.reduce((s, l) => s + l.p[2], 0);
+    const repetidas = filtrada.filter(l => l.n > 1).length;
+    const certoTodos = !reg && esquerda && limpo;
+    const cartao = (id, rotulo, valor, cls) => { const d = $(id); d.className = cls; d.innerHTML = rotulo + "<b>" + valor + "</b>"; };
+    const estado = reg ? "" : (soma === total && repetidas === 0 ? "cons-bom" : "cons-ruim");
+    cartao("#cons-n1", "linhas (pedidos: 8)", filtrada.length, reg ? "" : (filtrada.length === 8 && repetidas === 0 ? "cons-bom" : "cons-ruim"));
+    cartao("#cons-n2", "soma (pedidos: " + br(total) + ")", br(soma), estado);
+    cartao("#cons-n3", "linhas repetidas", repetidas, repetidas ? "cons-ruim" : "");
+
+    let aviso;
+    if (certoTodos) aviso = "Conferido: 8 linhas e R$ " + br(total) + ", iguais à tabela de pedidos. Os 2 pedidos sem cadastro aparecem e podem ser cobrados de quem cadastra.";
+    else if (reg) aviso = "O filtro age depois da junção. Linha com região vazia nunca passa por ele, mesmo na junção à esquerda.";
+    else if (repetidas && !esquerda) aviso = "Dois erros ao mesmo tempo: pedidos do C2 contados duas vezes e pedidos sem cadastro fora.";
+    else if (repetidas) aviso = "Ninguém ficou de fora, mas os pedidos do C2 entram duas vezes: a soma infla.";
+    else aviso = "Sem repetição, mas a junção interna descartou 2 pedidos sem aviso: faltam R$ " + br(total - soma) + ".";
+    $("#cons-aviso").textContent = aviso;
+
+    const tab = limpo ? "(SELECT DISTINCT id_cliente, regiao FROM clientes) AS c" : "clientes AS c";
+    $("#cons-sql").textContent = "SELECT p.pedido, c.regiao, p.valor\nFROM pedidos AS p\n" + (esquerda ? "LEFT JOIN " : "JOIN ") + tab +
+      "\n  ON p.id_cliente = c.id_cliente" + (reg ? "\nWHERE c.regiao = '" + reg + "'" : "") + ";";
+  }
+  raiz.querySelectorAll("input, select").forEach(e => e.addEventListener("change", desenhar));
+  desenhar();
+})();
+</script>
+```

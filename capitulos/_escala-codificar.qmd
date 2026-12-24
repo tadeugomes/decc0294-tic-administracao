@@ -1,0 +1,92 @@
+```{=html}
+<style>
+#esc-sim .esc-topo { display: flex; justify-content: space-between; gap: 1em; flex-wrap: wrap; font-weight: 700; }
+#esc-sim .esc-texto { background: #101a33; color: #fff; border-radius: 18px; padding: .7em 1em; margin: .3em 0; font-size: 1.4em; line-height: 1.25; min-height: 3em; display: flex; flex-direction: column; justify-content: center; }
+#esc-sim .esc-texto small { font-size: .55em; color: #b4bfe0; font-weight: 700; }
+#esc-sim .sim-acoes { margin-top: .2em; justify-content: center; }
+#esc-sim .sim-acoes button { font-size: 1.15em; }
+#esc-sim button:disabled { opacity: .4; cursor: default; }
+#esc-sim .esc-volta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6em; margin-top: .4em; min-height: 3.6em; }
+#esc-sim .esc-volta div { border: 3px solid var(--linha); border-radius: 12px; text-align: center; padding: .2em; line-height: 1.25; }
+#esc-sim .esc-volta b { display: block; font-size: 1.3em; }
+#esc-sim .esc-fim { margin: .3em 0 0; min-height: 2.6em; font-weight: 700; line-height: 1.3; }
+@media (max-width: 600px) { #esc-sim .esc-volta { grid-template-columns: 1fr; } }
+</style>
+<div class="sim" id="esc-sim">
+  <div class="esc-topo"><span id="esc-passo"></span><span id="esc-placar" aria-live="polite"></span></div>
+  <div class="esc-texto" id="esc-texto" aria-live="polite"></div>
+  <div class="sim-acoes" id="esc-acoes"></div>
+  <div class="esc-volta" id="esc-volta" aria-live="polite"></div>
+  <p class="esc-fim" id="esc-fim" aria-live="polite"></p>
+</div>
+<p class="fonte">Dez comentários fictícios do arquivo do capítulo. Os rótulos da máquina são simulados. A referência é a codificação feita com o livro de códigos. Elaboração própria.</p>
+<script>
+(function () {
+  const DADOS = [["site","A encomenda 8884 foi deixada no endereço errado.",0,0],["WhatsApp","cade meu estorno?? ja falei com 3 atendentes",1,3],["e-mail","A panela do pedido 7491 descascou no primeiro uso.",2,2],["WhatsApp","11 dias esperando, parabens pela rapidez",0,0],["WhatsApp","cobraram 2x e ninguem resolve",1,0],["site","Abri um chamado há 17 dias e ninguém respondeu.",3,3],["WhatsApp","faltou peça, como monto isso?",2,0],["e-mail","Cancelei o pedido 9693 e a parcela continua sendo cobrada.",1,1],["WhatsApp","que atendimento maravilhoso, so o robo fala",3,3],["WhatsApp","adorei pagar duas vezes, obrigado",1,1]];
+  const CATS = ["Entrega", "Cobrança", "Produto", "Atendimento"];
+  const raiz = document.getElementById("esc-sim");
+  const $ = s => raiz.querySelector(s);
+  let n, respostas, respondido;
+  const kappa = pares => {
+    const t = pares.length;
+    const po = pares.filter(p => p[0] === p[1]).length / t;
+    let pe = 0;
+    CATS.forEach((c, i) => { pe += pares.filter(p => p[0] === i).length * pares.filter(p => p[1] === i).length; });
+    pe /= t * t;
+    return pe === 1 ? 1 : (po - pe) / (1 - pe);
+  };
+  const num = v => v.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+
+  function botao(rotulo, acao, pai) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = rotulo;
+    b.onclick = acao;
+    pai.appendChild(b);
+    return b;
+  }
+  function mostrar() {
+    const [canal, texto] = DADOS[n];
+    respondido = false;
+    $("#esc-passo").textContent = "Comentário " + (n + 1) + " de " + DADOS.length;
+    const c = $("#esc-texto");
+    c.innerHTML = "<small></small><span></span>";
+    c.firstChild.textContent = canal;
+    c.lastChild.textContent = "“" + texto + "”";
+    const a = $("#esc-acoes");
+    a.innerHTML = "";
+    CATS.forEach((cat, i) => botao(cat, () => responder(i), a));
+    $("#esc-volta").innerHTML = "";
+    $("#esc-fim").textContent = "Classifique pelo problema que originou o contato.";
+  }
+  function responder(i) {
+    if (respondido) return;
+    respondido = true;
+    const [, , ref, maq] = DADOS[n];
+    respostas.push([i, maq, ref]);
+    $("#esc-acoes").querySelectorAll("button").forEach(b => { b.disabled = true; });
+    const caixa = (rotulo, cat, cls) => '<div class="' + cls + '">' + rotulo + "<b>" + CATS[cat] + "</b></div>";
+    $("#esc-volta").innerHTML = caixa("você", i, i === ref ? "ok" : "pessoa") + caixa("máquina", maq, maq === ref ? "ok" : "risco") + caixa("referência", ref, "maquina");
+    const iguais = respostas.filter(r => r[0] === r[1]).length;
+    $("#esc-placar").textContent = "você e a máquina concordam em " + iguais + " de " + respostas.length;
+    const fim = $("#esc-fim");
+    if (n + 1 < DADOS.length) {
+      fim.textContent = "";
+      botao("Próximo comentário", () => { n++; mostrar(); }, fim);
+    } else {
+      const vm = respostas.map(r => [r[0], r[1]]), vr = respostas.map(r => [r[0], r[2]]), mr = respostas.map(r => [r[1], r[2]]);
+      const a = p => p.filter(x => x[0] === x[1]).length;
+      fim.textContent = "Você × máquina: " + a(vm) + "/10 (kappa " + num(kappa(vm)) + "). Você × referência: " + a(vr) + "/10. Máquina × referência: " + a(mr) + "/10. ";
+      botao("Recomeçar", comecar, fim);
+    }
+  }
+  function comecar() {
+    n = 0;
+    respostas = [];
+    $("#esc-placar").textContent = "";
+    mostrar();
+  }
+  comecar();
+})();
+</script>
+```

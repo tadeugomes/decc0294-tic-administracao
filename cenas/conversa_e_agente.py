@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from comum import *
 
-nova_cena(14)
+nova_cena(12)
 P_PESSOA, P_MODELO, P_PASTA = (-5.2, -0.4, 0), (4.8, -0.4, 0), (0.0, -0.6, 0)
 caixa((16.0, 7.0, 0.3), (0, -0.4, -0.16), "piso", raio=0.1)
 pessoa(P_PESSOA)
@@ -48,7 +48,7 @@ n4 = texto("lê os arquivos", (2.2, -0.4, 3.0), 0.56, "maquina"); visivel(n4, 8.
 novo = folha((0, 0, 0), "folha", "maquina")
 trajeto(novo, 11.0, 12.0, (3.6, -0.4, 1.6), (0.0, -0.5, 0.65), 1.8)
 visivel(novo, 11.0)
-n5 = texto("grava o resultado", (2.2, -0.4, 3.0), 0.56, "maquina"); visivel(n5, 11.0, 12.3)
+n5 = texto("grava o resultado", (4.6, -0.4, 3.0), 0.56, "maquina"); visivel(n5, 11.0, 12.3)
 marca = vazio("marca", (-3.9, -0.4, 2.2))
 cilindro(0.5, 0.15, (0, 0, 0), "ok", marca).rotation_euler = (math.radians(58), 0, 0)
 texto("OK", (0, -0.12, 0.08), 0.45, "folha", marca)

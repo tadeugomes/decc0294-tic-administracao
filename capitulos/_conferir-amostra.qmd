@@ -1,0 +1,68 @@
+```{=html}
+<div class="sim" id="conferir-amostra">
+  <div class="sim-modos">
+    <label for="conferir-k">Documentos errados (sem você saber)</label>
+    <select id="conferir-k"><option value="2">2</option><option value="4" selected>4</option><option value="10">10</option><option value="20">20</option></select>
+    <label for="conferir-n">Quantos abrir</label>
+    <input type="range" id="conferir-n" min="10" max="200" step="10" value="20">
+    <output id="conferir-n-v" for="conferir-n"></output>
+    <button type="button" id="conferir-sortear">Sortear de novo</button>
+  </div>
+  <svg id="conferir-grade" viewBox="0 0 1000 270" role="img" aria-label="Duzentos documentos; os abertos na amostra ficam destacados"></svg>
+  <p id="conferir-leitura" aria-live="polite" style="margin:.4em 0 0"></p>
+</div>
+<p class="fonte">Simulação com 200 documentos e amostra sorteada ao acaso. A probabilidade é calculada pela distribuição hipergeométrica. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("conferir-amostra"), svg = raiz.querySelector("#conferir-grade");
+  const k = raiz.querySelector("#conferir-k"), n = raiz.querySelector("#conferir-n");
+  const leitura = raiz.querySelector("#conferir-leitura");
+  const NS = "http://www.w3.org/2000/svg", TOTAL = 200;
+  const cel = [];
+  for (let i = 0; i < TOTAL; i++) {
+    const r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", 4 + (i % 25) * 39.8); r.setAttribute("y", 4 + Math.floor(i / 25) * 33);
+    r.setAttribute("width", 30); r.setAttribute("height", 26); r.setAttribute("rx", 4);
+    svg.appendChild(r); cel.push(r);
+  }
+  let ordem = [], errados = new Set();
+  function embaralhar() {
+    const v = Array.from({ length: TOTAL }, (_, i) => i);
+    for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; }
+    return v;
+  }
+  function sortear() {
+    ordem = embaralhar();
+    errados = new Set(embaralhar().slice(0, +k.value));
+    desenhar();
+  }
+  // chance de a amostra conter ao menos um errado: 1 - C(T-K, n) / C(T, n)
+  function chance(K, amostra) {
+    let nenhum = 1;
+    for (let i = 0; i < K; i++) nenhum *= Math.max(0, TOTAL - amostra - i) / (TOTAL - i);
+    return 1 - nenhum;
+  }
+  function desenhar() {
+    const amostra = +n.value, K = +k.value;
+    raiz.querySelector("#conferir-n-v").textContent = amostra + " de " + TOTAL;
+    const abertos = new Set(ordem.slice(0, amostra));
+    let achados = 0;
+    cel.forEach((r, i) => {
+      const aberto = abertos.has(i), erro = errados.has(i);
+      if (aberto && erro) achados++;
+      r.style.fill = aberto ? (erro ? "var(--risco)" : "var(--ok)") : "var(--linha)";
+      r.style.stroke = !aberto && erro ? "var(--risco)" : "none";
+      r.style.strokeWidth = 3;
+      r.style.strokeDasharray = "5 3";
+    });
+    const p = chance(K, amostra) * 100;
+    leitura.innerHTML = "Nesta amostra: <strong>" + achados + " de " + K + "</strong> errados encontrados (contorno tracejado: passou sem ser visto).<br>" +
+      "Chance de a amostra mostrar ao menos um erro: <strong style=\"color:var(--pessoa)\">" + p.toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "%</strong>.";
+  }
+  k.addEventListener("change", sortear);
+  n.addEventListener("input", desenhar);
+  raiz.querySelector("#conferir-sortear").addEventListener("click", sortear);
+  sortear();
+})();
+</script>
+```

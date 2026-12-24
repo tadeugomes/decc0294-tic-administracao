@@ -36,7 +36,9 @@ def compactar(pasta):
 
 def main():
     subprocess.run([sys.executable, str(RAIZ / "ferramentas" / "verificar.py")], check=True)
-    compactar(RAIZ / "desafios" / "compras")
+    for desafio in sorted((RAIZ / "desafios").iterdir()):
+        if desafio.is_dir():
+            compactar(desafio)
     # o livro vem primeiro: ele limpa docs/ antes de a apresentação entrar em docs/apresentacao
     for perfil in ("livro", "slides"):
         subprocess.run(["quarto", "render", "--profile", perfil], cwd=RAIZ, check=True)

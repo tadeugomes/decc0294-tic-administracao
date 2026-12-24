@@ -1,11 +1,10 @@
 project:
-  type: default
+  type: website
   output-dir: docs/apresentacao
   render:
     - "capitulos/*.qmd"
   resources:
-    - "/midia/*.mp4"
-    - "/midia/*.jpg"
+    - "/midia/**"
     - "/dados/**"
     - "/desafios/**"
 

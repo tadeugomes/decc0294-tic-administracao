@@ -1,0 +1,65 @@
+```{=html}
+<style>
+#expm-sim label { margin: 0; }
+#expm-sim input[type="range"] { width: 8em; vertical-align: middle; }
+#expm-sim .expm-nums { display: flex; flex-wrap: wrap; gap: .6em; margin-top: .4em; }
+#expm-sim .expm-nums div { flex: 1 1 8em; border-radius: 12px; border: 3px solid var(--linha); text-align: center; padding: .2em; line-height: 1.25; }
+#expm-sim .expm-nums b { display: block; font-size: 1.9em; font-variant-numeric: tabular-nums; }
+</style>
+<div class="sim" id="expm-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Atrasos longos: <input type="range" id="expm-k" min="0" max="6" step="1" value="6"> <b id="expm-kv"></b></label>
+    <label>Maior atraso: <input type="range" id="expm-m" min="30" max="60" step="1" value="30"> <b id="expm-mv"></b></label>
+    <button type="button" id="expm-volta">Dados reais</button>
+  </div>
+  <svg id="expm-svg" viewBox="0 0 1100 290" role="img" aria-label="Um ponto por entrega, com média e mediana"></svg>
+  <div class="expm-nums" aria-live="polite">
+    <div style="border-color: var(--pessoa); color: var(--pessoa)">média<b id="expm-med"></b></div>
+    <div style="border-color: var(--risco); color: var(--risco)">mediana<b id="expm-mdn"></b></div>
+    <div>entregas<b id="expm-n"></b></div>
+    <div>passaram de 7 dias<b id="expm-at"></b></div>
+  </div>
+</div>
+<p class="fonte">Simulação sobre as 34 entregas em até 7 dias da TransNorte, mais os atrasos que você escolher (<code>dados/explorar/entregas.csv</code>). Elaboração própria.</p>
+<script>
+(function () {
+  const DADOS = {"normais": [3, 2, 3, 3, 3, 3, 2, 3, 3, 4, 4, 3, 3, 3, 2, 4, 2, 4, 3, 2, 2, 3, 3, 2, 2, 3, 3, 3, 4, 3, 3, 4, 4, 4], "atrasos": [12, 14, 17, 19, 24, 30]};
+  const raiz = document.getElementById("expm-sim");
+  const $ = s => raiz.querySelector(s);
+  const br = (n, c) => n.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+  const X = d => 40 + d * 17;
+
+  function desenhar() {
+    const k = +$("#expm-k").value;
+    const extras = DADOS.atrasos.slice(0, k);
+    if (k === 6) extras[5] = +$("#expm-m").value;
+    $("#expm-m").disabled = k < 6;
+    $("#expm-kv").textContent = k;
+    $("#expm-mv").textContent = k === 6 ? extras[5] + " dias" : "—";
+    const v = DADOS.normais.concat(extras).sort((a, b) => a - b);
+    const n = v.length;
+    const media = v.reduce((s, x) => s + x, 0) / n;
+    const mediana = n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2;
+    let s = '<line x1="30" y1="232" x2="1070" y2="232" stroke="var(--linha)" stroke-width="3"/>';
+    for (let d = 0; d <= 60; d += 5) s += '<text x="' + X(d) + '" y="284" text-anchor="middle" font-size="21" fill="var(--fraco)">' + d + "</text>";
+    const pilha = {};
+    v.forEach(d => {
+      pilha[d] = (pilha[d] || 0) + 1;
+      s += '<circle cx="' + X(d) + '" cy="' + (234 - pilha[d] * 10.6) + '" r="6.4" fill="var(--maquina)"/>';
+    });
+    s += '<line x1="' + X(media) + '" y1="24" x2="' + X(media) + '" y2="232" stroke="var(--pessoa)" stroke-width="5" stroke-dasharray="9 6"/>';
+    s += '<text x="' + (X(media) + 10) + '" y="40" font-size="26" font-weight="800" fill="var(--pessoa)">média</text>';
+    s += '<path d="M' + X(mediana) + ' 235 l-12 22 h24 z" fill="var(--risco)"/>';
+    s += '<text x="' + (X(mediana) + 18) + '" y="260" font-size="24" font-weight="800" fill="var(--risco)">mediana</text>';
+    $("#expm-svg").innerHTML = s;
+    $("#expm-med").textContent = br(media, 1) + " dias";
+    $("#expm-mdn").textContent = br(mediana, mediana % 1 ? 1 : 0) + " dias";
+    $("#expm-n").textContent = n;
+    $("#expm-at").textContent = br(100 * v.filter(x => x > 7).length / n, 0) + "%";
+  }
+  raiz.querySelectorAll("input").forEach(e => e.addEventListener("input", desenhar));
+  $("#expm-volta").addEventListener("click", () => { $("#expm-k").value = 6; $("#expm-m").value = 30; desenhar(); });
+  desenhar();
+})();
+</script>
+```

@@ -1,0 +1,17 @@
+Reembolso de despesas (regra fictícia)
+
+Cada pedido tem: valor (em reais), tem_nota (sim ou nao), dias (desde a compra)
+e categoria (transporte, refeicao ou outra).
+
+Aplique na ordem:
+1. Sem nota fiscal: recusar.
+2. Mais de 30 dias desde a compra: recusar.
+3. Categoria "outra": gerente.
+4. Refeição acima de R$ 80: gerente.
+5. Valor acima de R$ 200: gerente.
+6. Nos demais casos: aprovar.
+
+"Mais de" e "acima de" não incluem o próprio número.
+
+Formato dos casos (arquivo casos.csv):
+valor,tem_nota,dias,categoria,esperado

@@ -1,0 +1,88 @@
+```{=html}
+<div class="sim" id="pro-sim">
+<style>
+  #pro-sim .pro-grade { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1em; align-items: start; }
+  @media (max-width: 600px) { #pro-sim .pro-grade { grid-template-columns: 1fr; } }
+  #pro-sim .pro-item { display: flex; align-items: center; gap: .5em; margin: 0 0 .25em; padding: .1em .5em; border: 2px solid var(--linha); border-radius: 10px; cursor: pointer; line-height: 1.3; }
+  #pro-sim .pro-item.sel { border-color: var(--pessoa); background: rgb(255 176 32 / .16); }
+  #pro-sim .pro-item b { flex: none; }
+  #pro-sim .pro-item span { flex: 1; }
+  #pro-sim .pro-item small { flex: none; font-variant-numeric: tabular-nums; }
+  #pro-sim .pro-barra { height: .7em; border: 2px solid var(--linha); border-radius: 999px; overflow: hidden; margin: .4em 0; }
+  #pro-sim .pro-barra div { height: 100%; background: var(--pessoa); }
+  #pro-sim .pro-barra.cheio div { background: var(--risco); }
+  #pro-sim .pro-aviso { font-weight: 700; margin: .3em 0 0; min-height: 2.7em; line-height: 1.3; }
+  #pro-sim text { fill: currentColor; font-weight: 700; }
+  #pro-svg { max-height: 12em; }
+</style>
+<div class="pro-grade">
+  <div id="pro-lista"></div>
+  <div>
+    <svg viewBox="0 0 360 250" id="pro-svg" role="img" aria-label="Gráfico de valor por esforço das seis histórias"></svg>
+    <div class="pro-barra" id="pro-barra"><div></div></div>
+    <p class="pro-aviso" id="pro-aviso" aria-live="polite"></p>
+  </div>
+</div>
+<div class="sim-acoes"><button type="button" id="pro-ordem">Sugerir por valor ÷ esforço</button><button type="button" id="pro-limpar">Limpar</button></div>
+</div>
+<p class="fonte">Simulação com notas fictícias de 1 a 8. Limite de esforço da versão 1: 8. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("pro-sim");
+  const itens = [
+    ["H1", "Três preços e o mapa", 8, 3], ["H2", "Marcar o menor preço", 6, 1], ["H3", "Avisar preço vazio", 5, 2],
+    ["H4", "Diferença maior − menor", 4, 1], ["H5", "Exportar em PDF", 3, 5], ["H6", "Ler o PDF recebido", 4, 6]
+  ];
+  const LIMITE = 8, sel = new Set();
+  const lista = raiz.querySelector("#pro-lista"), svg = raiz.querySelector("#pro-svg");
+  const barra = raiz.querySelector("#pro-barra"), aviso = raiz.querySelector("#pro-aviso");
+  lista.innerHTML = itens.map(([id, nome, v, e]) =>
+    '<label class="pro-item"><input type="checkbox" id="pro-' + id + '" value="' + id + '"><b>' + id + '</b><span>' + nome +
+    '</span><small>v ' + v + ' · e ' + e + '</small></label>').join("");
+  const caixas = Array.from(lista.querySelectorAll("input"));
+
+  function desenhar() {
+    let valor = 0, esforco = 0;
+    itens.forEach(([id, , v, e], i) => {
+      const marcado = sel.has(id);
+      caixas[i].checked = marcado;
+      caixas[i].parentElement.classList.toggle("sel", marcado);
+      if (marcado) { valor += v; esforco += e; }
+    });
+    let g = '<path d="M36 10V214H352" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>' +
+      '<text x="194" y="242" font-size="16" text-anchor="middle">esforço →</text>' +
+      '<text transform="translate(18 112) rotate(-90)" font-size="16" text-anchor="middle">valor →</text>';
+    itens.forEach(([id, , v, e]) => {
+      const x = 36 + e * 40, y = 214 - v * 23;
+      g += '<circle cx="' + x + '" cy="' + y + '" r="17" style="fill:' + (sel.has(id) ? "#ffb020" : "transparent") +
+        ';stroke:' + (sel.has(id) ? "#ffb020" : "#7f8db3") + ';stroke-width:3"/>' +
+        '<text x="' + x + '" y="' + (y + 6) + '" font-size="16" text-anchor="middle"' + (sel.has(id) ? ' style="fill:#101a33"' : "") + '>' + id + '</text>';
+    });
+    svg.innerHTML = g;
+    barra.firstElementChild.style.width = Math.min(100, esforco / LIMITE * 100) + "%";
+    barra.classList.toggle("cheio", esforco > LIMITE);
+    let msg = "Esforço " + esforco + " de " + LIMITE + " · valor " + valor + ". ";
+    if (esforco > LIMITE) msg += "Não cabe: tire alguma história.";
+    else if (sel.size && !sel.has("H1")) msg += "Sem a H1 não há mapa: o caso não se resolve.";
+    else if (sel.has("H1") && !sel.has("H3")) msg += "Sem a H3, um campo vazio passa em silêncio.";
+    else if (sel.has("H1")) msg += "O caso se resolve do começo ao fim.";
+    else msg += "Marque o que entra na versão 1.";
+    aviso.textContent = msg;
+  }
+  caixas.forEach(c => c.addEventListener("change", () => {
+    if (c.checked) sel.add(c.value); else sel.delete(c.value);
+    desenhar();
+  }));
+  raiz.querySelector("#pro-ordem").addEventListener("click", () => {
+    sel.clear();
+    let soma = 0;
+    itens.slice().sort((a, b) => b[2] / b[3] - a[2] / a[3]).forEach(([id, , , e]) => {
+      if (soma + e <= LIMITE) { sel.add(id); soma += e; }
+    });
+    desenhar();
+  });
+  raiz.querySelector("#pro-limpar").addEventListener("click", () => { sel.clear(); desenhar(); });
+  desenhar();
+})();
+</script>
+```

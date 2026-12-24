@@ -1,0 +1,101 @@
+```{=html}
+<style>
+#expe-sim .expe-linha[hidden] { display: none; }
+#expe-sim #expe-dois { font-size: .9em; }
+#expe-sim #expe-dois input[type="range"] { width: 6em; }
+#expe-sim #expe-svg { max-height: 290px; }
+@media (max-width: 600px) { #expe-svg text { font-size: 30px; } #expm-svg text { font-size: 30px; } }
+#expe-sim label { margin: 0; }
+#expe-sim input[type="range"] { width: 7em; vertical-align: middle; }
+#expe-sim button { font-size: .9em; }
+#expe-sim .expe-linha { display: flex; flex-wrap: wrap; gap: .4em 1em; align-items: center; min-height: 2.1em; }
+#expe-sim .expe-aviso { margin: .2em 0 0; font-weight: 700; min-height: 1.4em; }
+</style>
+<div class="sim" id="expe-sim" data-prevent-swipe>
+  <div class="sim-modos" role="radiogroup" aria-label="Tipo de gráfico">
+    <label><input type="radio" name="expe-modo" value="um" checked> Um eixo: vendas</label>
+    <label><input type="radio" name="expe-modo" value="dois"> Dois eixos: vendas e anúncios</label>
+  </div>
+  <div class="expe-linha" id="expe-um">
+    <label>O eixo começa em <input type="range" id="expe-base" min="0" max="495" step="5" value="495"> <b id="expe-basev"></b></label>
+  </div>
+  <div class="expe-linha" id="expe-dois" hidden>
+    <label><span class="maquina">Vendas</span> desde <input type="range" id="expe-ev" min="0" max="495" step="5" value="495"> <b id="expe-evv"></b></label>
+    <label><span class="pessoa">Anúncios</span> desde <input type="range" id="expe-ea" min="0" max="18" step="1" value="17"> <b id="expe-eav"></b></label>
+    <button type="button" data-p="0,0,36">Os dois do zero</button>
+    <button type="button" data-p="495,17,35">"Andam juntos"</button>
+    <button type="button" data-p="0,19,33">"Venda parada"</button>
+  </div>
+  <svg id="expe-svg" viewBox="0 0 1100 320" role="img" aria-label="Gráfico de vendas e anúncios por mês"></svg>
+  <p class="expe-aviso" id="expe-aviso" aria-live="polite"></p>
+</div>
+<p class="fonte">Simulação com vendas e gasto com anúncios fictícios de 2026, em R$ mil (<code>dados/explorar/mensal.csv</code>). Os dados não mudam, só os eixos.</p>
+<script>
+(function () {
+  const DADOS = {"meses": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], "vendas": [502, 500, 505, 504, 509, 508, 511, 514, 512, 517, 519, 521], "anuncios": [20, 19, 21, 22, 23, 23, 25, 27, 26, 29, 31, 32]};
+  const raiz = document.getElementById("expe-sim");
+  const $ = s => raiz.querySelector(s);
+  const br = (n, c) => n.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+  const X = i => 120 + i * 78;
+  let teto = 35;
+  const txt = (x, y, t, extra) => '<text x="' + x + '" y="' + y + '" font-size="21" ' + (extra || "") + ">" + t + "</text>";
+
+  function desenhar() {
+    const um = $("input[name=expe-modo]:checked").value === "um";
+    $("#expe-um").hidden = !um;
+    $("#expe-dois").hidden = um;
+    const V = DADOS.vendas, A = DADOS.anuncios;
+    const real = 100 * (V[11] - V[0]) / V[0];
+    let s = '<line x1="80" y1="280" x2="1030" y2="280" stroke="currentColor" stroke-width="2"/>';
+    DADOS.meses.forEach((m, i) => { s += txt(X(i), 310, m, 'text-anchor="middle" fill="var(--fraco)"'); });
+    const eixo = (x, min, max, cor, ancora) => {
+      for (let k = 0; k <= 4; k++) {
+        const v = min + (max - min) * k / 4;
+        s += txt(x, 287 - 250 * k / 4, br(v, v % 1 ? 1 : 0), 'text-anchor="' + ancora + '" fill="' + cor + '"');
+      }
+    };
+    if (um) {
+      const base = +$("#expe-base").value;
+      $("#expe-basev").textContent = base;
+      const Y = v => 280 - 250 * (v - base) / (525 - base);
+      eixo(70, base, 525, "var(--fraco)", "end");
+      V.forEach((v, i) => {
+        s += '<rect x="' + (X(i) - 27) + '" y="' + Y(v) + '" width="54" height="' + (280 - Y(v)) + '" fill="var(--maquina)"/>';
+        if (i === 0 || i === 11) s += txt(X(i), Y(v) - 8, v, 'text-anchor="middle" font-weight="800"');
+      });
+      const desenho = 100 * (V[11] - V[0]) / (V[0] - base);
+      const fator = desenho / real;
+      $("#expe-aviso").innerHTML = "Nos dados, dezembro é " + br(real, 1) + "% maior que janeiro. No desenho, a barra é <span class=\"" + (fator > 1.05 ? "risco" : "ok") + "\">" + br(desenho, desenho < 10 ? 1 : 0) + "% maior</span> (" + br(fator, fator < 10 ? 1 : 0) + " vezes o efeito real).";
+    } else {
+      const ev = +$("#expe-ev").value, ea = +$("#expe-ea").value;
+      $("#expe-evv").textContent = ev;
+      $("#expe-eav").textContent = ea;
+      const YV = v => 280 - 250 * (v - ev) / (525 - ev), YA = v => 280 - 250 * (v - ea) / (teto - ea);
+      eixo(70, ev, 525, "var(--maquina)", "end");
+      eixo(1040, ea, teto, "var(--pessoa)", "start");
+      const linha = (vals, Y, cor, traco) => '<polyline fill="none" stroke="' + cor + '" stroke-width="6" ' + traco + ' points="' + vals.map((v, i) => X(i) + "," + Y(v)).join(" ") + '"/>';
+      s += linha(V, YV, "var(--maquina)", "") + linha(A, YA, "var(--pessoa)", 'stroke-dasharray="12 7"');
+      s += txt(X(6), YV(V[6]) - 16, "vendas", 'text-anchor="middle" font-weight="800" fill="var(--maquina)"');
+      s += txt(X(7), Math.min(300, YA(A[7]) + 34), "anúncios", 'text-anchor="middle" font-weight="800" fill="var(--pessoa)"');
+      const dv = (YV(V[0]) - YV(V[11])) / 250, da = (YA(A[0]) - YA(A[11])) / 250;
+      let leitura;
+      if (Math.abs(dv - da) < 0.12) leitura = "O desenho sugere que as duas sobem juntas.";
+      else if (dv > da) leitura = "O desenho sugere que as vendas sobem mais que os anúncios.";
+      else leitura = "O desenho sugere que o anúncio dispara e a venda quase não reage.";
+      $("#expe-aviso").textContent = leitura + " Nos dados: vendas +" + br(real, 1) + "%, anúncios +" + br(100 * (A[11] - A[0]) / A[0], 0) + "%, sempre.";
+    }
+    $("#expe-svg").innerHTML = s;
+  }
+  raiz.querySelectorAll("input").forEach(e => e.addEventListener("input", desenhar));
+  raiz.querySelectorAll("input[type=radio]").forEach(e => e.addEventListener("change", desenhar));
+  raiz.querySelectorAll("button[data-p]").forEach(b => b.addEventListener("click", () => {
+    const p = b.dataset.p.split(",");
+    $("#expe-ev").value = p[0];
+    $("#expe-ea").value = p[1];
+    teto = +p[2];
+    desenhar();
+  }));
+  desenhar();
+})();
+</script>
+```

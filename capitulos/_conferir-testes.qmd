@@ -1,0 +1,63 @@
+```{=html}
+<div class="sim" id="conferir-testes">
+  <p style="margin:0 0 .3em"><strong>Regra de reembolso:</strong> sem nota fiscal ou com mais de 30 dias, recusar. Até R$ 200, aprovar. Acima disso, enviar ao gerente.</p>
+  <table data-quarto-disable-processing="true" style="width:100%;margin:0">
+    <thead><tr><th>Usar</th><th>Caso de teste</th><th>Esperado</th><th style="text-align:center">Versão A</th><th style="text-align:center">Versão B</th><th style="text-align:center">Versão C</th></tr></thead>
+    <tbody id="conferir-casos"></tbody>
+  </table>
+  <div class="sim-acoes"><button type="button" id="conferir-rodar">Rodar os testes</button><span id="conferir-veredito" aria-live="polite"></span></div>
+</div>
+<p class="fonte">Simulação: três versões fixas de um programa que um agente poderia ter escrito para a mesma regra. Elaboração própria.</p>
+<script>
+(function () {
+  const casos = [
+    { t: "R$ 80, com nota, 5 dias", v: 80, nota: true, d: 5, ok: "aprovar", on: true },
+    { t: "R$ 900, com nota, 10 dias", v: 900, nota: true, d: 10, ok: "gerente", on: true },
+    { t: "R$ 200, com nota, 3 dias", v: 200, nota: true, d: 3, ok: "aprovar", on: false },
+    { t: "R$ 50, com nota, 45 dias", v: 50, nota: true, d: 45, ok: "recusar", on: false },
+    { t: "R$ 50, sem nota, 2 dias", v: 50, nota: false, d: 2, ok: "recusar", on: false }
+  ];
+  const versoes = [
+    c => (!c.nota || c.d > 30) ? "recusar" : c.v <= 200 ? "aprovar" : "gerente",
+    c => (!c.nota || c.d > 30) ? "recusar" : c.v < 200 ? "aprovar" : "gerente",
+    c => !c.nota ? "recusar" : c.v <= 200 ? "aprovar" : c.d > 30 ? "recusar" : "gerente"
+  ];
+  const raiz = document.getElementById("conferir-testes");
+  const corpo = raiz.querySelector("#conferir-casos"), veredito = raiz.querySelector("#conferir-veredito");
+  casos.forEach((c, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = '<td><input type="checkbox" id="conferir-c' + i + '"' + (c.on ? " checked" : "") + '></td>' +
+      '<td><label for="conferir-c' + i + '">' + c.t + '</label></td><td>' + c.ok + '</td>' +
+      '<td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td>';
+    corpo.appendChild(tr);
+    tr.querySelector("input").addEventListener("change", e => { c.on = e.target.checked; limpar(); });
+  });
+  function limpar() {
+    veredito.textContent = "";
+    corpo.querySelectorAll("tr").forEach(tr => [3, 4, 5].forEach(j => { tr.cells[j].textContent = ""; }));
+  }
+  raiz.querySelector("#conferir-rodar").addEventListener("click", () => {
+    limpar();
+    const passa = [true, true, true];
+    let usados = 0;
+    casos.forEach((c, i) => {
+      if (!c.on) return;
+      usados++;
+      versoes.forEach((f, j) => {
+        const certo = f(c) === c.ok;
+        const celula = corpo.rows[i].cells[3 + j];
+        celula.textContent = certo ? "passou" : "falhou";
+        celula.style.color = certo ? "var(--ok)" : "var(--risco)";
+        celula.style.fontWeight = "700";
+        if (!certo) passa[j] = false;
+      });
+    });
+    if (!usados) { veredito.textContent = "Marque ao menos um caso."; return; }
+    const aprovadas = ["A", "B", "C"].filter((_, j) => passa[j]);
+    veredito.textContent = aprovadas.length > 1
+      ? "Passaram " + aprovadas.join(", ") + ". Os testes não separam as versões."
+      : "Só a versão " + aprovadas[0] + " passou. Os casos escolhidos separam o certo do errado.";
+  });
+})();
+</script>
+```

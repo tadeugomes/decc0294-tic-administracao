@@ -1,0 +1,466 @@
+---
+title: "Do registro à consulta"
+subtitle: "Como uma pergunta vira número, e como saber se o número está certo"
+title-slide-attributes:
+  data-background-image: ../midia/capas/consulta.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/consulta.jpg){.capa fig-alt="Duas tabelas grandes ligadas por uma chave dourada."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/consulta.html){.botao}
+:::
+
+## Um total que não fecha {#o-caso}
+
+A Distribuidora Buriti (fictícia) vai reforçar a equipe de vendas da região que mais vende. A gerente pediu a um agente o total de setembro por região.
+
+::: {.numeros}
+::: {.c-pessoa}
+**Sul**
+
+[78.940]{.numerao}
+:::
+::: {}
+**Norte**
+
+[69.110]{.numerao}
+:::
+::: {}
+**Leste**
+
+[28.180]{.numerao}
+:::
+::: {}
+**Centro**
+
+[25.630]{.numerao}
+:::
+:::
+
+::: {.destaque .atencao}
+O relatório soma **R\$ 201.860**. A planilha de pedidos, somada direto, dá **R\$ 192.010**. Os dois vieram dos mesmos arquivos: [pedidos.csv](../dados/consulta/pedidos.csv) e [clientes.csv](../dados/consulta/clientes.csv).
+:::
+
+::: {.fonte}
+Valores em reais. Fonte: dados fictícios deste capítulo. Elaboração própria.
+:::
+
+## De onde saíram R\$ 9.850 a mais? {.pergunta background-color="#101a33"}
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**A.** A máquina errou a conta de somar.
+:::
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**B.** A planilha de pedidos está com valores errados.
+:::
+::: {}
+![](../midia/icones/chave.png){alt=""}
+
+**C.** A ligação entre as duas planilhas contou pedidos a mais ou a menos.
+:::
+:::
+
+Escolha antes de abrir. O que você olharia primeiro?
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**C.** A soma está certa sobre as linhas que recebeu. O problema está nas linhas: **15 pedidos entraram duas vezes** (+ R\$ 20.760), porque um cliente aparece duas vezes no cadastro, e **9 pedidos ficaram de fora** (− R\$ 10.910), porque o cliente deles não está lá.
+
+</details>
+
+## Duas tabelas, uma chave {.palco background-color="#101a33"}
+
+```{=html}
+<video class="cena" src="../midia/duas-tabelas.mp4" poster="../midia/duas-tabelas.jpg" controls muted loop playsinline data-autoplay preload="metadata" aria-label="Animação. A tabela de pedidos e a tabela de clientes se encaixam pela coluna id do cliente. Cada pedido recebe a região. Quando o cadastro tem um cliente repetido, o pedido dele aparece duas vezes no resultado."></video>
+```
+
+O pedido guarda o **código do cliente**. A região está em outra tabela. Para somar por região, é preciso **juntar** as duas pelo código.
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Tabela, registro e campo
+
+```{=html}
+<svg viewBox="0 0 1160 310" role="img" aria-label="Tabela de pedidos com uma linha destacada como registro e uma coluna destacada como campo" style="width:100%;height:auto;font-size:24px" fill="currentColor">
+  <rect x="20" y="20" width="760" height="270" rx="14" fill="var(--folha)" stroke="var(--linha)"/>
+  <rect x="400" y="20" width="200" height="270" fill="var(--pessoa)" opacity=".22"/>
+  <rect x="20" y="128" width="760" height="54" fill="var(--maquina)" opacity=".24"/>
+  <g font-weight="800"><text x="50" y="56">pedido</text><text x="220" y="56">data</text><text x="425" y="56">id_cliente</text><text x="640" y="56">valor</text></g>
+  <line x1="20" y1="74" x2="780" y2="74" stroke="currentColor" stroke-width="2"/>
+  <g><text x="50" y="110">P001</text><text x="220" y="110">2026-09-01</text><text x="425" y="110">C29</text><text x="640" y="110">1.010</text>
+  <text x="50" y="164">P002</text><text x="220" y="164">2026-09-01</text><text x="425" y="164">C17</text><text x="640" y="164">990</text>
+  <text x="50" y="218">P003</text><text x="220" y="218">2026-09-01</text><text x="425" y="218">C10</text><text x="640" y="218">510</text>
+  <text x="50" y="272">…</text><text x="220" y="272">…</text><text x="425" y="272">…</text><text x="640" y="272">…</text></g>
+  <path d="M782 155 H840" stroke="var(--maquina)" stroke-width="5"/>
+  <text x="855" y="150" font-weight="800" fill="var(--maquina)">registro</text><text x="855" y="180">uma linha: um pedido</text>
+  <path d="M600 248 H840" stroke="var(--pessoa)" stroke-width="5"/>
+  <text x="855" y="246" font-weight="800" fill="var(--pessoa)">campo</text><text x="855" y="276">uma coluna: um atributo</text>
+  <text x="855" y="56" font-weight="800">tabela</text><text x="855" y="86">180 pedidos, 4 campos</text>
+</svg>
+```
+
+No **modelo relacional**, os dados ficam em tabelas ligadas por valores em comum (CODD, 1970).
+
+::: {.destaque .decisao}
+**Primeira pergunta sobre qualquer tabela:** o que **uma linha** representa? Se for um pedido, contar linhas conta pedidos, e não clientes.
+:::
+
+::: {.fonte}
+Três primeiras linhas de `pedidos.csv`, dados fictícios. Elaboração própria.
+:::
+
+## A chave liga as tabelas
+
+::: {.versus}
+::: {}
+![](../midia/icones/chave.png){alt=""}
+
+**Chave primária**
+
+Identifica **cada linha** da própria tabela. Não pode se repetir nem ficar vazia.
+
+Em **clientes**: o campo **id_cliente**.
+:::
+::: {.lado-violeta}
+![](../midia/icones/rede.png){alt=""}
+
+**Chave estrangeira**
+
+Guarda, em outra tabela, a chave primária. **Pode repetir**: um cliente faz muitos pedidos.
+
+Em **pedidos**: o campo **id_cliente**.
+:::
+:::
+
+::: {.destaque .atencao}
+No cadastro da Buriti, o código `C02` está em **duas linhas**: "Mercadinho Jussara" e "MERCADINHO JUSSARA LTDA". Ali ele deixou de ser chave.
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** exija um código único para cliente, produto e fornecedor. Nome digitado não serve de chave.
+:::
+
+::: {.fonte}
+Conceitos de chave primária e estrangeira: Codd (1970). Exemplo: elaboração própria.
+:::
+
+## Experimente: junte e filtre
+
+{{< include _consulta-juncao.qmd >}}
+
+## Junção interna ou à esquerda
+
+::: {.versus}
+::: {.lado-risco}
+**Interna** (**JOIN**)
+
+Só sai a linha que **achou par**.
+
+Na Buriti, sem a repetição: **171** dos 180 pedidos.
+
+O que ficou de fora não gera aviso.
+:::
+::: {.lado-ok}
+**À esquerda** (**LEFT JOIN**)
+
+Saem **todas** as linhas da primeira tabela. Sem par, os campos da segunda vêm vazios.
+
+Na Buriti: os **180** pedidos, 9 sem região.
+:::
+:::
+
+**Junção** (*join*) é a operação que põe, ao lado de cada linha de uma tabela, os campos da linha de outra com o **mesmo valor de chave**. Na junção à esquerda, o banco acrescenta uma linha para cada registro sem par, com os campos da outra tabela vazios, ou `NULL` (SQLITE, [s. d.]).
+
+::: {.destaque .decisao}
+**Quando usar a da esquerda:** sempre que a soma precisa bater com a tabela de origem. A falta de cadastro aparece, em vez de sumir.
+:::
+
+## Atenção: a junção que multiplica
+
+::: {.destaque .atencao}
+A junção devolve **uma linha para cada par** que encontra. Se o cadastro tem duas linhas `C02`, cada pedido do `C02` sai **duas vezes**. Nenhuma mensagem de erro aparece.
+:::
+
+::: {.numeros}
+::: {}
+**Pedidos em setembro**
+
+[180]{.numerao}
+:::
+::: {.c-risco}
+**Sem par, fora**
+
+[− 9]{.numerao}
+:::
+::: {.c-risco}
+**Do C02, em dobro**
+
+[+ 15]{.numerao}
+:::
+::: {.c-pessoa}
+**Linhas somadas**
+
+[186]{.numerao}
+:::
+:::
+
+Os 15 pedidos valem R\$ 20.760. Como o cliente é do Sul, a região passou de R\$ 58.180 para R\$ 78.940 e **tomou o primeiro lugar** do Norte.
+
+::: {.destaque .decisao}
+**Contagem maior que a original é chave repetida.** Contagem menor é linha sem par. Contagem igual ainda pode esconder as duas coisas: confira também a soma.
+:::
+
+## Quatro perguntas antes de somar
+
+::: {.cartoes style="font-size:.78em"}
+::: {}
+![](../midia/icones/lupa.png){alt=""}
+
+**Completude**
+
+[98,3%]{.numerao}
+
+177 de 180 pedidos têm código de cliente.
+:::
+::: {.c-risco}
+![](../midia/icones/pecas.png){alt=""}
+
+**Unicidade**
+
+[31 × 30]{.numerao}
+
+31 linhas no cadastro para 30 clientes.
+:::
+::: {.c-pessoa}
+![](../midia/icones/alerta.png){alt=""}
+
+**Validade**
+
+[6]{.numerao}
+
+pedidos com código que não existe no cadastro. Outros 3 estão sem código.
+:::
+::: {.c-violeta}
+![](../midia/icones/folha.png){alt=""}
+
+**Consistência**
+
+[2]{.numerao}
+
+nomes diferentes para a mesma loja.
+:::
+:::
+
+Um grupo de trabalho da DAMA UK propõe seis dimensões de qualidade: estas quatro, mais **exatidão** (o valor corresponde ao fato?) e **atualidade** (ele chega a tempo?) (DAMA UK, 2013). As duas últimas não saem só do arquivo.
+
+::: {.fonte}
+Medidas calculadas sobre os dados fictícios deste capítulo.
+:::
+
+## A consulta tem cinco partes
+
+```{=html}
+<style>
+.cons-sql { display: grid; grid-template-columns: auto 1fr; gap: .28em .8em; margin: .4em 0; font-size: .82em; align-items: stretch; }
+.cons-sql code { display: block; background: #101a33; color: #dbe4ff; border-radius: 10px; padding: .25em .8em; white-space: pre-wrap; font-size: .95em; line-height: 1.35; }
+.cons-sql div { border-left: 7px solid var(--maquina); background: var(--folha); border-radius: 10px; padding: .25em .7em; display: flex; align-items: center; }
+.cons-sql div.p { border-left-color: var(--pessoa); }
+@media (max-width: 600px) { .cons-sql { grid-template-columns: 1fr; } }
+</style>
+<div class="cons-sql">
+<code>SELECT COALESCE(c.regiao, 'sem cadastro'),
+       COUNT(*), SUM(p.valor)</code><div><span><b>O que ver:</b> região, número de pedidos e soma.</span></div>
+<code>FROM pedidos p</code><div><span><b>De onde:</b> a tabela que manda na contagem.</span></div>
+<code>LEFT JOIN (SELECT DISTINCT id_cliente, regiao
+           FROM clientes) c
+  ON p.id_cliente = c.id_cliente</code><div class="p"><span><b>Com o quê:</b> a segunda tabela e a chave. <code style="display:inline;padding:0 .3em">DISTINCT</code> tira a linha repetida.</span></div>
+<code>GROUP BY 1</code><div><span><b>Agrupado como:</b> uma linha por região.</span></div>
+<code>ORDER BY SUM(p.valor) DESC</code><div><span><b>Em que ordem:</b> da maior soma para a menor.</span></div>
+</div>
+```
+
+**SQL** é a linguagem de consulta a bancos de tabelas. Um sexto pedaço, o `WHERE`, filtra quais linhas entram. `COALESCE` troca o vazio por um texto.
+
+::: {.fonte}
+Consulta executada em SQLite sobre os dados fictícios. Elaboração própria.
+:::
+
+## O agente escreve, você confere
+
+::: {.fluxo}
+::: {.c-pessoa}
+![](../midia/icones/bolha.png){alt=""}
+
+**1. Você descreve**\
+Tabelas, campos e o que cada um quer dizer
+:::
+::: {}
+![](../midia/icones/modelo.png){alt=""}
+
+**2. O agente escreve**\
+A consulta, **sem executar**
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**3. Você lê**\
+As partes, em especial junção e filtro
+:::
+::: {.c-ok}
+![](../midia/icones/balanca.png){alt=""}
+
+**4. Vocês conferem**\
+Contagem e soma contra a origem
+:::
+:::
+
+::: {.destaque .decisao}
+**Pedido que funciona:** "Em `pedidos.csv`, uma linha é um pedido. Em `clientes.csv`, uma linha deveria ser um cliente. Escreva a consulta SQL do total por região. Não perca nem repita pedidos. Antes de executar, explique cada parte em português e diga quantas linhas espera."
+:::
+
+::: {.destaque}
+Quem assina o número é quem o entrega, mesmo quando a máquina escreveu a consulta.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Consulta que roda não é consulta certa
+
+O BIRD é um teste que compara o resultado da consulta escrita a partir de uma pergunta com o de uma consulta de referência: 12.751 perguntas sobre 95 bancos de dados (LI et al., 2023).
+
+::: {.numeros}
+::: {.c-pessoa}
+**Pessoas especialistas**
+
+[92,96%]{.numerao}
+
+de resultados iguais à referência
+:::
+::: {}
+**Melhor sistema do artigo, em 2023**
+
+[40,08%]{.numerao}
+
+de resultados iguais à referência
+:::
+:::
+
+::: {.fonte}
+Fonte: Li et al. (2023).
+:::
+
+Os sistemas mudam depressa, e esse percentual envelhece. O que não muda: **a consulta errada roda, devolve número e não avisa**.
+
+::: {.destaque .atencao}
+O nome de um campo não conta o que ele significa. "data" é a do pedido, a da entrega ou a do pagamento? Sem essa informação, a máquina adivinha.
+:::
+
+## Três contagens antes de acreditar
+
+::: {.numeros}
+::: {.c-ok}
+**Linhas**
+
+[180 → 180]{.numerao}
+
+antes e depois da junção
+:::
+::: {.c-ok}
+**Soma**
+
+[192.010]{.numerao}
+
+igual à da tabela de pedidos
+:::
+::: {.c-pessoa}
+**Sem par**
+
+[9]{.numerao}
+
+declarados: R\$ 10.910
+:::
+:::
+
+::: {.destaque .conferido}
+**O número só sai da sua mesa** quando as três contas fecham. As linhas sem par vão escritas no relatório, com a causa e quem vai corrigir o cadastro.
+:::
+
+::: {.fluxo}
+::: {}
+**3 pedidos sem código**\
+Quem registra o pedido precisa preencher
+:::
+::: {}
+**6 códigos sem cadastro**\
+Clientes novos: cadastrar antes de faturar
+:::
+::: {}
+**1 cliente em duas linhas**\
+Unificar no cadastro, e não na planilha do mês
+:::
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, sobre os dados fictícios deste capítulo.
+:::
+
+## O total, região por região
+
+{{< include _consulta-fig-regioes.qmd >}}
+
+::: {.destaque .decisao}
+**A decisão mudou.** O reforço iria para o Sul. Com o total conferido, o **Norte** (R\$ 69.110) está à frente do Sul (R\$ 58.180).
+:::
+
+::: {.fonte}
+Total de setembro, em reais. Fonte: `pedidos.csv` e `clientes.csv`, dados fictícios deste capítulo.
+:::
+
+## Desafio: o fechamento de outubro
+
+Baixe a [pasta do desafio](../desafios/consulta.zip), com 150 pedidos e o cadastro de outubro. Abra num agente com acesso **apenas a essa pasta**.
+
+1. Peça a consulta **sem executar** e leia as partes.
+2. Peça as contagens: linhas antes e depois da junção, linhas sem par e chaves repetidas.
+3. Peça um `resultado.csv` com as colunas `regiao`, `pedidos` e `total`. Pedido sem cadastro entra como `sem cadastro`.
+4. Peça: "execute conferir.py e mostre a saída".
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere". Acrescente duas linhas suas: o que estava errado no cadastro e a quem você pediria a correção.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Tabela, registro, campo | Conjunto de dados; uma linha; uma coluna |
+| Chave primária | Campo que identifica cada linha e não se repete |
+| Chave estrangeira | Campo que guarda a chave de outra tabela |
+| Junção | Liga linhas de duas tabelas pelo mesmo valor de chave |
+| Junção interna, à esquerda | Só o que tem par; tudo da primeira tabela |
+| Consulta SQL | Pedido de dados escrito na linguagem dos bancos |
+| Completude, unicidade | Campos preenchidos; nada registrado duas vezes |
+
+## Referências
+
+::: {.referencias style="overflow-wrap:anywhere"}
+CODD, E. F. A relational model of data for large shared data banks. **Communications of the ACM**, v. 13, n. 6, p. 377-387, 1970. DOI: 10.1145/362384.362685.
+
+DAMA UK. **The six primary dimensions for data quality assessment**: defining data quality dimensions. [*S. l.*]: DAMA UK, 2013.
+
+LI, Jinyang *et al*. Can LLM already serve as a database interface? A big bench for large-scale database grounded text-to-SQLs. *In*: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 37., 2023. **Proceedings** [...]. Disponível em: <https://arxiv.org/abs/2305.03111>. Acesso em: 24 dez. 2026.
+
+SQLITE. **SELECT**. [*S. l.*], [s. d.]. Disponível em: <https://www.sqlite.org/lang_select.html>. Acesso em: 24 dez. 2026.
+:::

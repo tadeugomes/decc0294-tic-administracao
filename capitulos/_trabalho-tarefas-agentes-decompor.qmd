@@ -1,0 +1,136 @@
+```{=html}
+<style>
+#tta-sim .tta-linha { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2em .8em; align-items: center; padding: .04em 0; border-bottom: 1px solid var(--linha); }
+#tta-sim .tta-nome { cursor: pointer; line-height: 1.2; background: none; border: 0; border-radius: 6px; color: inherit; font-weight: 400; text-align: left; padding: .1em 0; }
+#tta-sim .tta-nome b { font-variant-numeric: tabular-nums; }
+#tta-sim .tta-botoes { display: flex; gap: .3em; flex-wrap: wrap; justify-content: flex-end; }
+#tta-sim .tta-botoes button { font-size: .85em; padding: .05em .7em; border-color: var(--cor); color: var(--cor); }
+#tta-sim .tta-botoes button[aria-pressed="true"] { background: var(--cor); color: #101a33; }
+#tta-sim .tta-barra { display: flex; height: 1.5em; margin: .5em 0 .25em; border-radius: 8px; overflow: hidden; background: var(--linha); }
+#tta-sim .tta-barra div { transition: width .35s; }
+#tta-sim .tta-legenda { display: flex; flex-wrap: wrap; gap: .2em 1.1em; font-weight: 700; }
+#tta-sim .tta-razao { min-height: 2.6em; margin: .2em 0 0; line-height: 1.3; }
+#tta-sim .tta-marca { font-weight: 700; margin-left: .4em; }
+@media (max-width: 600px) { #tta-sim .tta-linha { grid-template-columns: 1fr; } #tta-sim .tta-botoes { justify-content: flex-start; } }
+</style>
+<div class="sim" id="tta-sim">
+  <div class="sim-modos">
+    <label for="tta-cargo">Cargo</label>
+    <select id="tta-cargo"></select>
+    <button type="button" id="tta-comparar">Comparar com uma proposta</button>
+    <button type="button" id="tta-limpar">Limpar</button>
+  </div>
+  <div id="tta-linhas"></div>
+  <div class="tta-barra" id="tta-barra" aria-hidden="true"></div>
+  <div class="tta-legenda" id="tta-legenda" aria-live="polite"></div>
+  <p class="tta-razao" id="tta-razao" aria-live="polite"></p>
+</div>
+<p class="fonte">Simulação com cargos e horas fictícios, por semana de 40 h. A proposta é uma opinião para discutir, não um gabarito. Elaboração própria.</p>
+<script>
+(function () {
+  const destinos = [
+    { id: "a", nome: "Automatizar", cor: "var(--maquina)" },
+    { id: "s", nome: "Apoiar", cor: "#b794ff" },
+    { id: "m", nome: "Manter", cor: "var(--pessoa)" }
+  ];
+  const cargos = {
+    "Assistente administrativo": [
+      ["Lançar notas fiscais no sistema", 8, "a", "Repete todo dia, a regra é fixa e o erro aparece na conferência."],
+      ["Responder dúvidas sobre pedidos", 7, "s", "A máquina redige o rascunho. Cada caso tem um detalhe que a pessoa conhece."],
+      ["Conferir notas com os pedidos de compra", 6, "a", "A regra é comparar valores. A pessoa examina as diferenças."],
+      ["Cotar material com fornecedores", 6, "s", "Juntar preços é apoio forte. Negociar e escolher continuam com a pessoa."],
+      ["Montar o relatório semanal de gastos", 4, "a", "Mesma planilha e mesmos cálculos toda semana. A pessoa confere o total."],
+      ["Resolver pagamento atrasado", 4, "m", "Envolve relação e compromisso em nome da empresa."],
+      ["Redigir e-mails de cobrança", 3, "s", "A máquina propõe o texto. A pessoa ajusta o tom antes de enviar."],
+      ["Aprovar pagamentos até o limite", 2, "m", "Erro caro, difícil de desfazer, e a assinatura é de quem responde."]
+    ],
+    "Analista de recursos humanos": [
+      ["Consolidar as folhas de ponto", 8, "a", "Regra escrita e dado em planilha. Conferir por amostra."],
+      ["Triar currículos recebidos", 8, "s", "A máquina organiza. Excluir candidato sem revisão pode discriminar."],
+      ["Escrever anúncios de vaga", 4, "s", "Rascunho rápido, revisão de tom e de requisitos pela pessoa."],
+      ["Responder perguntas sobre férias", 9, "s", "A norma responde o comum. A exceção precisa de gente."],
+      ["Conduzir entrevistas", 8, "m", "O julgamento depende da conversa e da presença."],
+      ["Comunicar um desligamento", 3, "m", "Efeito grave sobre a pessoa. Não se delega."]
+    ],
+    "Atendimento ao cliente": [
+      ["Classificar as mensagens que chegam", 8, "a", "Muito volume, categorias definidas e erro fácil de corrigir."],
+      ["Informar o status de entregas", 10, "a", "A resposta está no sistema. Sem acesso ao dado, não automatizar."],
+      ["Redigir respostas a reclamações", 9, "s", "A máquina propõe. A pessoa ajusta o tom e o que será oferecido."],
+      ["Registrar o resumo de cada ligação", 6, "a", "Texto padronizado. Conferir por amostra."],
+      ["Negociar devolução fora da regra", 5, "m", "Exceção: não há regra, e a empresa assume o custo."],
+      ["Acalmar um cliente muito irritado", 2, "m", "Depende de escuta e de autoridade para resolver."]
+    ]
+  };
+  const raiz = document.getElementById("tta-sim");
+  const sel = raiz.querySelector("#tta-cargo"), lista = raiz.querySelector("#tta-linhas");
+  const barra = raiz.querySelector("#tta-barra"), legenda = raiz.querySelector("#tta-legenda"), razao = raiz.querySelector("#tta-razao");
+  let escolha = [], comparando = false;
+  Object.keys(cargos).forEach(c => sel.add(new Option(c, c)));
+
+  function resumo() {
+    const tarefas = cargos[sel.value];
+    const total = tarefas.reduce((s, t) => s + t[1], 0);
+    barra.innerHTML = "";
+    legenda.innerHTML = "";
+    destinos.forEach(d => {
+      const h = tarefas.reduce((s, t, i) => s + (escolha[i] === d.id ? t[1] : 0), 0);
+      const faixa = document.createElement("div");
+      faixa.style.width = (100 * h / total) + "%";
+      faixa.style.background = d.cor;
+      barra.appendChild(faixa);
+      const item = document.createElement("span");
+      item.style.color = d.cor;
+      item.textContent = d.nome + ": " + h + " h (" + Math.round(100 * h / total) + "%)";
+      legenda.appendChild(item);
+    });
+  }
+  function explicar(i) {
+    const t = cargos[sel.value][i];
+    if (!comparando) { razao.textContent = "Classifique a tarefa e compare. Depois, toque no nome para ver o porquê."; return; }
+    razao.textContent = "Proposta: " + destinos.find(d => d.id === t[2]).nome + ". " + t[3];
+  }
+  function marcar() {
+    cargos[sel.value].forEach((t, i) => {
+      const linha = lista.children[i], marca = linha.querySelector(".tta-marca");
+      linha.querySelectorAll(".tta-botoes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === escolha[i]));
+      marca.textContent = !comparando ? "" : (escolha[i] === t[2] ? "✓ igual" : "≠ rever");
+      marca.style.color = escolha[i] === t[2] ? "var(--ok)" : "var(--risco)";
+    });
+    resumo();
+  }
+  function montar() {
+    escolha = [];
+    comparando = false;
+    lista.innerHTML = "";
+    cargos[sel.value].forEach((t, i) => {
+      const linha = document.createElement("div");
+      linha.className = "tta-linha";
+      linha.innerHTML = '<div><button type="button" class="tta-nome">' + t[0] + " <b>· " + t[1] + ' h</b></button><span class="tta-marca"></span></div><div class="tta-botoes" role="group" aria-label="Destino de: ' + t[0] + '"></div>';
+      linha.querySelector(".tta-nome").onclick = () => explicar(i);
+      destinos.forEach(d => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = d.nome;
+        b.dataset.d = d.id;
+        b.style.setProperty("--cor", d.cor);
+        b.onclick = () => { escolha[i] = d.id; marcar(); explicar(i); };
+        linha.querySelector(".tta-botoes").appendChild(b);
+      });
+      lista.appendChild(linha);
+    });
+    razao.textContent = "Dê um destino a cada tarefa e observe a barra das horas.";
+    marcar();
+  }
+  sel.onchange = montar;
+  raiz.querySelector("#tta-limpar").onclick = montar;
+  raiz.querySelector("#tta-comparar").onclick = () => {
+    comparando = true;
+    marcar();
+    const i = cargos[sel.value].findIndex((t, k) => escolha[k] !== t[2]);
+    if (i >= 0) explicar(i);
+    else razao.textContent = "Todas as suas escolhas coincidem com a proposta. Qual delas você defenderia de outro jeito?";
+  };
+  montar();
+})();
+</script>
+```

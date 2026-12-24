@@ -1,20 +1,96 @@
 # Sobre este livro {.unnumbered}
 
-Este livro trata de tecnologia, dados e inteligência artificial no trabalho de quem administra. O mesmo texto serve para ler e para apresentar: cada capítulo tem uma versão em telas, com o mesmo conteúdo.
+::: {.abertura}
+![](midia/icones/modelo.png){alt=""}
+![](midia/icones/pessoa.png){alt=""}
+![](midia/icones/rede.png){alt=""}
+![](midia/icones/grafico.png){alt=""}
+![](midia/icones/balanca.png){alt=""}
+:::
 
-## Como usar
+::: {.frase}
+Tecnologia, dados e inteligência artificial no trabalho de quem administra.
+:::
 
-- **Ler:** siga o capítulo na ordem. Cada um começa por um caso, pede uma aposta antes da explicação e termina num desafio que se confere.
-- **Apresentar:** use o botão no alto do capítulo. As setas avançam e a tecla `F` abre em tela cheia.
-- **Cores:** [azul]{.maquina} é o que a máquina faz, [âmbar]{.pessoa} é o que a pessoa decide, [coral]{.risco} é risco e [verde]{.ok} é o que foi conferido.
+O mesmo texto serve para ler e para apresentar: cada capítulo tem uma versão em telas, com o mesmo conteúdo.
 
-## Capítulos
+::: {.cartoes}
+::: {}
+![](midia/icones/folha.png){alt=""}
 
-| Parte | Capítulos |
-|---|---|
-| Entender a máquina | Trabalho, tarefas e agentes · Como um modelo de linguagem funciona · [Do chat ao agente](capitulos/do-chat-ao-agente.qmd) |
-| Trabalhar com agentes | Delegar · Conferir · Conectar e automatizar · Proteger |
-| Dados como evidência | Do registro à consulta · Explorar e mostrar · Prever, e até onde · Ler em escala |
-| Decidir e construir | Decidir com critério e assinar · Do processo ao produto · Integrar e apresentar |
+**Ler**
 
-Os capítulos sem link estão em preparação.
+Cada capítulo começa por um caso, pede uma aposta e termina num desafio que se confere.
+:::
+::: {.c-violeta}
+![](midia/icones/computador.png){alt=""}
+
+**Apresentar**
+
+Use o botão no alto do capítulo. As setas avançam e a tecla `F` abre em tela cheia.
+:::
+::: {.c-pessoa}
+![](midia/icones/lupa.png){alt=""}
+
+**Cores**
+
+[Azul]{.maquina}: a máquina faz. [Âmbar]{.pessoa}: a pessoa decide. [Coral]{.risco}: risco. [Verde]{.ok}: conferido.
+:::
+:::
+
+## 1. Entender a máquina {.unnumbered}
+
+::: {.capas}
+[![](midia/capas/trabalho-tarefas-agentes.jpg){alt=""} [1. Trabalho, tarefas e agentes]{}](capitulos/trabalho-tarefas-agentes.qmd)
+
+[![](midia/capas/como-funciona.jpg){alt=""} [2. Como um modelo de linguagem funciona]{}](capitulos/como-funciona.qmd)
+
+[![](midia/capas/do-chat-ao-agente.jpg){alt=""} [3. Do chat ao agente]{}](capitulos/do-chat-ao-agente.qmd)
+
+:::
+
+## 2. Trabalhar com agentes {.unnumbered}
+
+::: {.capas}
+[![](midia/capas/delegar.jpg){alt=""} [4. Delegar: contexto, instruções e habilidades]{}](capitulos/delegar.qmd)
+
+[![](midia/capas/conferir.jpg){alt=""} [5. Conferir: erro, fonte e teste]{}](capitulos/conferir.qmd)
+
+[![](midia/capas/automatizar.jpg){alt=""} [6. Conectar e automatizar]{}](capitulos/automatizar.qmd)
+
+[![](midia/capas/proteger.jpg){alt=""} [7. Proteger dados e pessoas]{}](capitulos/proteger.qmd)
+
+:::
+
+## 3. Dados como evidência {.unnumbered}
+
+::: {.capas}
+[![](midia/capas/consulta.jpg){alt=""} [8. Do registro à consulta]{}](capitulos/consulta.qmd)
+
+[![](midia/capas/explorar.jpg){alt=""} [9. Explorar e mostrar]{}](capitulos/explorar.qmd)
+
+[![](midia/capas/prever.jpg){alt=""} [10. Prever, e até onde]{}](capitulos/prever.qmd)
+
+[![](midia/capas/escala.jpg){alt=""} [11. Ler em escala]{}](capitulos/escala.qmd)
+
+:::
+
+## 4. Decidir e construir {.unnumbered}
+
+::: {.capas}
+[![](midia/capas/decidir.jpg){alt=""} [12. Decidir com critério e assinar]{}](capitulos/decidir.qmd)
+
+[![](midia/capas/produto.jpg){alt=""} [13. Do processo ao produto]{}](capitulos/produto.qmd)
+
+[![](midia/capas/integrar.jpg){alt=""} [14. Integrar e apresentar]{}](capitulos/integrar.qmd)
+
+:::
+
+## Apêndices {.unnumbered}
+
+::: {.capas}
+[![](midia/capas/oficina.jpg){alt=""} [Oficina: preparar o ambiente]{}](capitulos/oficina.qmd)
+
+[![](midia/capas/estado-atual.jpg){alt=""} [Estado atual das ferramentas e normas]{}](capitulos/estado-atual.qmd)
+
+:::

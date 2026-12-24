@@ -1,0 +1,450 @@
+---
+title: "Conferir: erro, fonte e teste"
+subtitle: "Como saber se o que a máquina entregou está certo"
+title-slide-attributes:
+  data-background-image: ../midia/capas/conferir.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/conferir.jpg){.capa fig-alt="Uma lupa sobre um relatório: quatro linhas marcadas como conferidas e uma linha com erro. Uma pessoa observa."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/conferir.html){.botao}
+:::
+
+## Um relatório bem escrito {#conferir-caso}
+
+O agente entrega o resumo de novembro de uma loja (fictícia). A gerente vai encaminhá-lo à diretoria.
+
+::: {.destaque}
+"As vendas somaram **R\$ 128.400**, alta de **12%** sobre outubro. O ticket médio foi de **R\$ 214**. Nas vendas pela internet, o cliente tem **30 dias** para desistir da compra, conforme o art. 49 do Código de Defesa do Consumidor."
+:::
+
+::: {.numeros}
+::: {}
+**Vendas em outubro**
+
+[112.500]{.numerao}
+
+reais, na planilha
+:::
+::: {}
+**Vendas em novembro**
+
+[128.400]{.numerao}
+
+reais, na planilha
+:::
+::: {}
+**Pedidos em novembro**
+
+[600]{.numerao}
+
+na planilha
+:::
+:::
+
+::: {.destaque .decisao}
+**Você assinaria?** O texto não tem erro de português nem hesitação. Isso diz algo sobre os números?
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Quantas frases estão erradas? {.pergunta background-color="#101a33"}
+
+Aposte antes de conferir: nenhuma, uma, duas ou três?
+
+::: {.cartoes style="font-size:.76em"}
+::: {}
+![](../midia/icones/moedas.png){alt=""}
+
+Vendas de R\$ 128.400
+:::
+::: {}
+![](../midia/icones/grafico.png){alt=""}
+
+Alta de 12%
+:::
+::: {}
+![](../midia/icones/balanca.png){alt=""}
+
+Ticket de R\$ 214
+:::
+::: {}
+![](../midia/icones/contrato.png){alt=""}
+
+30 dias para desistir
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**Duas.** A alta foi de **14,1%** (128.400 ÷ 112.500), e o art. 49 dá **7 dias**, não 30 (BRASIL, 1990). As outras duas conferem.
+
+</details>
+
+## Experimente: ache o erro
+
+{{< include _conferir-erros.qmd >}}
+
+## Alucinação: erro com cara de acerto
+
+::: {.destaque .atencao style="font-size:.9em"}
+**Confabulação** (o nome popular é *alucinação*) é a produção de conteúdo falso ou errado, afirmado com confiança, que pode enganar quem lê (NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY, 2024, tradução nossa).
+:::
+
+::: {.numeros}
+::: {.c-risco}
+**Ferramentas jurídicas com IA**
+
+[17 a 33%]{.numerao}
+
+das respostas com conteúdo inventado, num teste com ferramentas que consultam bases de leis e decisões (MAGESH et al., 2024)
+:::
+::: {}
+**Consultar uma base**
+
+[≠ 0]{.numerao}
+
+reduz o erro, mas não zera. O número vale para aquelas ferramentas e aquela data; a taxa da sua tarefa você mede
+:::
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** número, lei, referência e nome de pessoa são o que mais pesa numa decisão. São também o que se inventa com aparência perfeita.
+:::
+
+::: {.fonte}
+Fonte: National Institute of Standards and Technology (2024); Magesh et al. (2024).
+:::
+
+## Por que o modelo chuta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pecas.png){alt=""}
+
+**O modelo completa**\
+Escolhe a continuação provável
+:::
+::: {.c-risco}
+![](../midia/icones/lupa.png){alt=""}
+
+**Falta o dado**\
+Não está no contexto nem foi bem aprendido
+:::
+::: {.c-risco}
+![](../midia/icones/alvo.png){alt=""}
+
+**Chutar rende**\
+Avaliações que só contam acertos premiam o palpite
+:::
+::: {.c-risco}
+![](../midia/icones/bolha.png){alt=""}
+
+**Resposta firme**\
+O palpite sai no mesmo tom do acerto
+:::
+:::
+
+Kalai e colaboradores argumentam que o treino e a avaliação dos modelos **recompensam o palpite** em vez de admitir a incerteza (KALAI et al., 2025).
+
+::: {.destaque .conferido}
+**O que ajuda:** colocar o documento na mesa, pedir o trecho de origem e escrever no pedido que **"não encontrei" é uma resposta aceita**. Nada disso dispensa a conferência.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Kalai et al. (2025).
+:::
+
+## Cada erro tem a sua conferência
+
+::: {.cartoes style="font-size:.9em"}
+::: {}
+![](../midia/icones/grafico.png){alt=""}
+
+**Número**
+
+Refazer a conta a partir da planilha, ou pedir que um programa a faça.
+:::
+::: {.c-violeta}
+![](../midia/icones/lupa.png){alt=""}
+
+**Referência**
+
+Procurar o título exato e abrir a obra. Existir não basta: ela diz isso?
+:::
+::: {.c-pessoa}
+![](../midia/icones/contrato.png){alt=""}
+
+**Lei e norma**
+
+Abrir o texto oficial e ler o artigo. O número certo pode vir com o conteúdo errado.
+:::
+::: {.c-ok}
+![](../midia/icones/banco.png){alt=""}
+
+**Fato da empresa**
+
+Consultar o sistema onde o dado nasce: estoque, folha, contrato.
+:::
+:::
+
+::: {.destaque .decisao}
+**Conferir é abrir outra fonte.** Reler a resposta com atenção não encontra um número plausível e errado.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Fonte oficial vem antes
+
+::: {.fluxo}
+::: {.c-ok}
+![](../midia/icones/banco.png){alt=""}
+
+**Fonte primária**\
+Quem produz o dado ou publica a norma: o sistema da empresa, o IBGE, o diário oficial
+:::
+::: {.c-pessoa}
+![](../midia/icones/folha.png){alt=""}
+
+**Fonte secundária**\
+Notícia, resumo ou blog que cita a primária. Serve para achar o caminho
+:::
+::: {.c-risco}
+![](../midia/icones/bolha.png){alt=""}
+
+**Resposta do modelo**\
+Não é fonte. É uma pista do que procurar
+:::
+:::
+
+**Exemplo.** O agente informa o salário de um cargo "segundo o sindicato". Antes de usar, abra a **convenção coletiva registrada**, confira a data de vigência e anote o endereço.
+
+::: {.destaque .decisao}
+**Regra:** todo número que sai da sua mesa leva junto **de onde veio e de quando é**.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Atenção: "confira a sua resposta"
+
+::: {.versus}
+::: {.lado-risco}
+![](../midia/icones/bolha.png){alt=""}
+
+**O que se faz**
+
+Perguntar ao mesmo modelo, na mesma conversa: "tem certeza?"
+
+Ele tende a defender o que escreveu, ou a mudar sem motivo.
+:::
+::: {.lado-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**O que se pode fazer**
+
+Pedir a **lista do que precisa ser conferido** e onde.
+
+Quem abre a fonte é você, ou um programa que compara com o dado.
+:::
+:::
+
+::: {.destaque .atencao}
+**Mecanismo do erro:** a segunda resposta é produzida do mesmo jeito que a primeira, com o mesmo conhecimento. Concordar consigo não é prova.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Experimente: quantos abrir?
+
+{{< include _conferir-amostra.qmd >}}
+
+## O que a amostra garante, e o que não
+
+Duzentas notas lançadas por um agente, **4 erradas** (2%). A gerente abre 20.
+
+::: {.numeros}
+::: {.c-risco}
+**Chance de ver ao menos um erro**
+
+[35%]{.numerao}
+
+abrindo 20 notas
+:::
+::: {.c-pessoa}
+**Abrindo 100**
+
+[94%]{.numerao}
+
+metade do trabalho
+:::
+::: {.c-ok}
+**Conferência por programa**
+
+[100%]{.numerao}
+
+das linhas, se a regra cabe num programa
+:::
+:::
+
+| Situação | Como conferir |
+|---|---|
+| Erro caro ou ação que não se desfaz | Tudo, antes de agir |
+| Regra clara (soma, data, campo obrigatório) | Programa em todas as linhas |
+| Julgamento, grande volume, erro reversível | Amostra sorteada, com registro |
+
+::: {.destaque .decisao}
+Amostra sem erro **não prova** que não há erro. Ela mede quanto risco você aceitou.
+:::
+
+::: {.fonte}
+Fonte: cálculo próprio pela distribuição hipergeométrica.
+:::
+
+## Do erro achado ao caso de teste
+
+Um erro corrigido à mão volta no mês seguinte. Um **caso de teste** (*eval*) é uma entrada com o resultado esperado, rodada de novo a cada mudança (GRACE et al., 2026).
+
+::: {.fluxo}
+::: {.c-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**Erro real**\
+Reembolso fora do prazo foi aprovado
+:::
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Caso**\
+R\$ 50, 45 dias. Esperado: recusar
+:::
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Rodar**\
+Depois de mudar instrução, modelo ou programa
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**Passou?**\
+Só então volta ao uso
+:::
+:::
+
+::: {.destaque .decisao}
+**Por onde começar:** os autores sugerem de **20 a 50 casos** tirados de falhas reais. Como a resposta varia de uma execução para outra, rode cada caso mais de uma vez.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Grace et al. (2026).
+:::
+
+## Experimente: que casos separam?
+
+{{< include _conferir-testes.qmd >}}
+
+## Quem corrige o teste
+
+::: {.cartoes}
+::: {.c-ok}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Programa**
+
+Compara com o valor esperado. Rápido e igual sempre; recusa resposta certa escrita de outro jeito.
+:::
+::: {.c-violeta}
+![](../midia/icones/modelo.png){alt=""}
+
+**Outro modelo**
+
+Avalia por um roteiro. Serve para texto aberto; precisa ser comparado com o julgamento de pessoas.
+:::
+::: {.c-pessoa}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Pessoa**
+
+Julga o que exige conhecer o trabalho. É a referência, e é a mais cara.
+:::
+:::
+
+::: {.destaque .atencao}
+**Atenção: teste de um lado só.** Se todos os casos esperam "recusar", a versão que recusa **tudo** tira nota máxima. Inclua o que deve e o que **não** deve acontecer (GRACE et al., 2026).
+:::
+
+::: {.fonte}
+Fonte: adaptado de Grace et al. (2026).
+:::
+
+## Como você conferiria? {.pergunta background-color="#101a33"}
+
+1. O agente somou 300 linhas de despesas num total.
+2. O agente resumiu 60 respostas abertas de clientes em cinco temas.
+3. O agente escreveu que um prazo trabalhista é de 8 dias, com o artigo.
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Programa** que soma de novo e compara; confira também se são as 300 linhas.
+2. **Amostra:** leia algumas respostas de cada tema e veja se cabem ali. Procure as que ficaram de fora.
+3. **Texto oficial:** abra a lei e leia o artigo. Sem isso, o prazo não sai.
+
+</details>
+
+## Desafio: os casos do reembolso
+
+Baixe a [pasta do desafio](../desafios/conferir.zip), descompacte e abra num agente com acesso **apenas a essa pasta**. A regra está em `regra.txt`.
+
+1. Escreva você, em `casos.csv`, ao menos **8 casos**, com as colunas `valor`, `tem_nota`, `dias`, `categoria` e `esperado`.
+2. Inclua os três resultados, os limites exatos e os casos que combinam duas condições.
+3. Peça ao agente um programa `reembolso.py` que aplique a regra e rode os seus casos.
+4. Peça: "execute conferir.py e mostre a saída".
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere". Ele verifica o resultado esperado de cada caso e roda os seus casos contra cinco programas com defeito: **cada defeito precisa ser pego** por algum caso.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Alucinação ou confabulação | Conteúdo falso afirmado com confiança |
+| Fonte primária | Quem produz o dado ou publica a norma |
+| Amostra | Parte sorteada para conferir no lugar do todo |
+| Caso de teste (*eval*) | Entrada com resultado esperado, rodada a cada mudança |
+| Corretor | Quem decide se o caso passou: programa, modelo ou pessoa |
+| Caso de limite | Teste no valor exato em que a regra muda |
+
+## Referências
+
+```{=html}
+<style>
+/* celular: endereços longos e blocos de código não podem alargar a página */
+.referencias a { overflow-wrap: anywhere; }
+@media (max-width: 600px) { main .lado { grid-template-columns: minmax(0, 1fr); } main .lado > * { min-width: 0; } }
+</style>
+```
+
+::: {.referencias}
+BRASIL. **Lei nº 8.078, de 11 de setembro de 1990**. Dispõe sobre a proteção do consumidor e dá outras providências. Brasília, DF: Presidência da República, 1990. Disponível em: <https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm>. Acesso em: 24 dez. 2026.
+
+GRACE, Mikaela *et al*. **Demystifying evals for AI agents**. [*S. l.*]: Anthropic, 9 Jan. 2026. Disponível em: <https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents>. Acesso em: 24 dez. 2026.
+
+KALAI, Adam Tauman *et al*. **Why language models hallucinate**. [*S. l.*]: arXiv, 2025. Disponível em: <https://arxiv.org/abs/2509.04664>. Acesso em: 24 dez. 2026.
+
+MAGESH, Varun *et al*. **Hallucination-free?** Assessing the reliability of leading AI legal research tools. [*S. l.*]: arXiv, 2024. Disponível em: <https://arxiv.org/abs/2405.20362>. Acesso em: 24 dez. 2026.
+
+NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY. **Artificial Intelligence Risk Management Framework**: generative artificial intelligence profile. Gaithersburg: NIST, 2024. (NIST AI 600-1). Disponível em: <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>. Acesso em: 24 dez. 2026.
+:::

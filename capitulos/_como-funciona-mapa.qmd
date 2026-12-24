@@ -1,0 +1,134 @@
+```{=html}
+<style>
+#cf-mapa canvas { display: block; width: 100%; height: 390px; cursor: grab; touch-action: none; border-radius: 12px; }
+#cf-mapa .cf-leg { display: inline-flex; flex-wrap: wrap; gap: .2em 1em; font-weight: 700; }
+#cf-mapa .cf-info { min-height: 1.4em; margin: .2em 0 0; line-height: 1.3; }
+@media (max-width: 600px) { #cf-mapa canvas { height: 320px; } }
+</style>
+<div class="sim" id="cf-mapa" data-prevent-swipe>
+  <div class="sim-modos">
+    <label for="cf-palavra">Palavra</label>
+    <select id="cf-palavra"></select>
+    <button type="button" id="cf-gira" aria-pressed="true">Pausar o giro</button>
+    <span class="cf-leg"><span style="color:#33c9ff">● compras</span><span style="color:#c3a3ff">● pessoal</span><span style="color:#ff9ac4">● finanças</span><span style="color:#dbe37a">● praça</span></span>
+  </div>
+  <canvas id="cf-tela" tabindex="0" role="img" aria-label="Mapa em três dimensões em que palavras de sentido próximo ficam perto. Use as setas para girar e a lista para escolher uma palavra."></canvas>
+  <p class="cf-info" id="cf-info" aria-live="polite"></p>
+</div>
+<p class="fonte">Simulação: posições escolhidas à mão para mostrar a ideia. Num modelo real, são milhares de dimensões aprendidas no treinamento. Elaboração própria.</p>
+<script>
+(function () {
+  const cores = ["#33c9ff", "#c3a3ff", "#ff9ac4", "#dbe37a"];
+  const palavras = [
+    ["pedido", 0, -1.7, .6, .4], ["cotação", 0, -2.1, 0, -.2], ["fornecedor", 0, -1.2, .15, -.9], ["estoque", 0, -1.8, -.7, .7], ["nota fiscal", 0, -.8, .25, -.1],
+    ["salário", 1, .4, 1.7, -.5], ["férias", 1, -.6, 1.85, .5], ["admissão", 1, .8, 1.4, .5], ["treinamento", 1, -.1, 1.1, 1.2],
+    ["crédito", 2, .6, -.4, -1.4], ["juros", 2, 0, -1.0, -1.8], ["boleto", 2, -.5, -.4, -1.5], ["saldo", 2, 1.0, -1.1, -1.1],
+    ["banco", 2, 1.2, -.4, -.4],
+    ["praça", 3, 2.0, -.3, .8], ["árvore", 3, 1.9, .5, 1.5], ["jardim", 3, 1.3, 0, 1.8], ["calçada", 3, 2.1, -1.1, .9]
+  ];
+  const raiz = document.getElementById("cf-mapa");
+  const tela = raiz.querySelector("#cf-tela"), sel = raiz.querySelector("#cf-palavra"), info = raiz.querySelector("#cf-info"), botao = raiz.querySelector("#cf-gira");
+  const ctx = tela.getContext("2d");
+  let ay = .5, ax = -.25, giro = !window.matchMedia("(prefers-reduced-motion: reduce)").matches, arrasto = null, escolhida = 13, projetadas = [];
+  palavras.map((p, i) => [p[0], i]).sort((a, b) => a[0].localeCompare(b[0], "pt-BR")).forEach(p => sel.add(new Option(p[0], p[1])));
+  sel.value = escolhida;
+
+  const distancia = (a, b) => Math.hypot(a[2] - b[2], a[3] - b[3], a[4] - b[4]);
+  function vizinhas(i) {
+    return palavras.map((p, k) => [k, distancia(palavras[i], p)]).filter(v => v[0] !== i).sort((a, b) => a[1] - b[1]).slice(0, 3).map(v => v[0]);
+  }
+  function descrever() {
+    info.textContent = "Mais perto de “" + palavras[escolhida][0] + "”: " + vizinhas(escolhida).map(k => palavras[k][0]).join(", ") + "." + (palavras[escolhida][0] === "banco" ? " Fica entre finanças e praça: o resto da frase desempata." : "");
+  }
+  function desenhar() {
+    const w = tela.clientWidth, h = tela.clientHeight;
+    if (!w) return;
+    const d = 2;
+    if (tela.width !== w * d || tela.height !== h * d) { tela.width = w * d; tela.height = h * d; }
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const rx = w / 5.6, ry = h / 4.3;
+    projetadas = palavras.map(p => {
+      const x = p[2] * Math.cos(ay) + p[4] * Math.sin(ay);
+      const z = -p[2] * Math.sin(ay) + p[4] * Math.cos(ay);
+      const y0 = p[3] - .3;
+      const y = y0 * Math.cos(ax) - z * Math.sin(ax);
+      const z2 = y0 * Math.sin(ax) + z * Math.cos(ax);
+      const f = 6 / (6 - z2);
+      return { x: w / 2 + x * rx * f, y: h / 2 - y * ry * f, z: z2, f: f };
+    });
+    const perto = vizinhas(escolhida), a = projetadas[escolhida];
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#ffffff";
+    perto.forEach(k => { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(projetadas[k].x, projetadas[k].y); ctx.stroke(); });
+    const base = w < 600 ? 13 : 23;
+    projetadas.map((p, i) => [p, i]).sort((u, v) => u[0].z - v[0].z).forEach(([p, i]) => {
+      const destaque = i === escolhida || perto.includes(i);
+      ctx.globalAlpha = destaque ? 1 : Math.max(.45, Math.min(1, .75 + p.z * .2));
+      ctx.fillStyle = cores[palavras[i][1]];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, (i === escolhida ? 12 : 8) * p.f, 0, 7);
+      ctx.fill();
+      ctx.font = (destaque ? "700 " : "400 ") + Math.round(base * p.f) + "px 'Source Sans 3', sans-serif";
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.fillText(palavras[i][0], p.x, p.y - 13 * p.f);
+    });
+    ctx.globalAlpha = 1;
+  }
+  function parar() { giro = false; botao.textContent = "Girar"; botao.setAttribute("aria-pressed", "false"); }
+  botao.onclick = () => {
+    giro = !giro;
+    botao.textContent = giro ? "Pausar o giro" : "Girar";
+    botao.setAttribute("aria-pressed", giro);
+  };
+  if (!giro) parar();
+  sel.onchange = () => { escolhida = +sel.value; descrever(); desenhar(); };
+  tela.onpointerdown = e => { arrasto = { x: e.clientX, y: e.clientY, andou: 0 }; try { tela.setPointerCapture(e.pointerId); } catch (erro) {} };
+  tela.onpointermove = e => {
+    if (!arrasto) return;
+    const dx = e.clientX - arrasto.x, dy = e.clientY - arrasto.y;
+    arrasto.andou += Math.abs(dx) + Math.abs(dy);
+    ay += dx * .008;
+    ax = Math.max(-1.1, Math.min(1.1, ax + dy * .008));
+    arrasto.x = e.clientX; arrasto.y = e.clientY;
+    if (arrasto.andou > 6) parar();
+    desenhar();
+  };
+  tela.onpointerup = e => {
+    if (arrasto && arrasto.andou <= 6) {
+      const r = tela.getBoundingClientRect(), k = tela.clientWidth / r.width;
+      const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+      let melhor = null, menor = 34;
+      projetadas.forEach((p, i) => { const q = Math.hypot(p.x - x, p.y - y - 6); if (q < menor) { menor = q; melhor = i; } });
+      if (melhor !== null) { escolhida = melhor; sel.value = melhor; parar(); descrever(); desenhar(); }
+    }
+    arrasto = null;
+  };
+  tela.onpointercancel = () => { arrasto = null; };
+  tela.onkeydown = e => {
+    const passos = { ArrowLeft: [-.2, 0], ArrowRight: [.2, 0], ArrowUp: [0, -.15], ArrowDown: [0, .15] };
+    if (!passos[e.key]) return;
+    e.preventDefault();
+    e.stopPropagation();
+    parar();
+    ay += passos[e.key][0];
+    ax = Math.max(-1.1, Math.min(1.1, ax + passos[e.key][1]));
+    desenhar();
+  };
+  let antes = 0, desenhado = false;
+  function quadro(t) {
+    const r = tela.getBoundingClientRect();
+    if (tela.clientWidth && (!desenhado || (r.bottom > 0 && r.top < innerHeight))) {
+      desenhado = true;
+      if (giro && !arrasto) ay += Math.min(50, t - antes) * .00025;
+      desenhar();
+    }
+    antes = t;
+    requestAnimationFrame(quadro);
+  }
+  descrever();
+  requestAnimationFrame(quadro);
+})();
+</script>
+```

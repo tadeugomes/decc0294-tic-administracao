@@ -1,0 +1,85 @@
+```{=html}
+<div class="sim" id="delegar-sim">
+  <p style="margin:0 0 .3em"><strong>Pergunta ao agente:</strong> "quanto café devo comprar?"</p>
+  <div class="sim-modos" id="delegar-docs" role="group" aria-label="Documentos que vão para o modelo"></div>
+  <div class="sim-modos">
+    <label for="delegar-janela">Janela do modelo</label>
+    <input type="range" id="delegar-janela" min="20" max="100" step="5" value="50">
+    <output id="delegar-janela-v" for="delegar-janela"></output>
+  </div>
+  <svg id="delegar-mesa" viewBox="0 0 1000 190" role="img" aria-label="Documentos sobre a mesa do modelo; o que não cabe fica do lado de fora"></svg>
+  <p id="delegar-resposta" aria-live="polite" style="margin:.3em 0 0;border-left:8px solid var(--ok);padding:.2em .7em;min-height:3.2em"></p>
+</div>
+<p class="fonte">Simulação com respostas fixas, sem modelo de linguagem por trás. Os documentos entram na ordem da lista; tamanhos ilustrativos, em milhares de tokens. Elaboração própria.</p>
+<script>
+(function () {
+  const docs = [
+    { id: "conversa", nome: "Conversa antiga", curto: "conversa", mil: 30, util: false, on: true },
+    { id: "atas", nome: "Atas", curto: "atas", mil: 20, util: false, on: false },
+    { id: "estoque", nome: "Estoque", curto: "estoque", mil: 10, util: true, on: true },
+    { id: "regras", nome: "Regras da casa", curto: "regras", mil: 5, util: true, on: false },
+    { id: "catalogo", nome: "Catálogo", curto: "catálogo", mil: 25, util: true, on: true }
+  ];
+  const raiz = document.getElementById("delegar-sim");
+  const caixa = raiz.querySelector("#delegar-docs"), svg = raiz.querySelector("#delegar-mesa");
+  const janela = raiz.querySelector("#delegar-janela"), saida = raiz.querySelector("#delegar-resposta");
+  const NS = "http://www.w3.org/2000/svg";
+  docs.forEach(d => {
+    const l = document.createElement("label");
+    const c = document.createElement("input");
+    c.type = "checkbox"; c.checked = d.on;
+    c.addEventListener("change", () => { d.on = c.checked; desenhar(); });
+    l.appendChild(c);
+    l.appendChild(document.createTextNode(" " + d.nome + " (" + d.mil + ")"));
+    caixa.appendChild(l);
+  });
+  function el(nome, attr, texto) {
+    const e = document.createElementNS(NS, nome);
+    for (const k in attr) e.setAttribute(k, attr[k]);
+    if (texto !== undefined) e.textContent = texto;
+    svg.appendChild(e);
+    return e;
+  }
+  function bloco(x, y, w, d, cor) {
+    el("polygon", { points: `${x},${y} ${x + 14},${y - 12} ${x + w + 14},${y - 12} ${x + w},${y}`, style: `fill:var(${cor});opacity:.65` });
+    el("rect", { x: x, y: y, width: w, height: 56, rx: 5, style: `fill:var(${cor})` });
+    const t = { x: x + w / 2, "text-anchor": "middle", style: "fill:var(--folha);font-weight:700;font-size:19px" };
+    el("text", Object.assign({ y: y + 24 }, t), w > 75 ? d.curto : d.curto.slice(0, 5) + ".");
+    el("text", Object.assign({ y: y + 47 }, t), d.mil + " mil");
+  }
+  function desenhar() {
+    svg.textContent = "";
+    const cap = +janela.value, esc = 9.6;
+    raiz.querySelector("#delegar-janela-v").textContent = cap + " mil tokens";
+    el("rect", { x: 10, y: 80, width: cap * esc, height: 12, rx: 4, style: "fill:var(--fraco)" });
+    el("rect", { x: 26, y: 92, width: 8, height: 24, style: "fill:var(--fraco)" });
+    el("rect", { x: cap * esc - 16, y: 92, width: 8, height: 24, style: "fill:var(--fraco)" });
+    let usado = 0, x = 10, xf = 10, inutil = 0;
+    const dentro = {}, fora = [];
+    docs.filter(d => d.on).forEach(d => {
+      if (usado + d.mil <= cap) {
+        usado += d.mil; dentro[d.id] = true; if (!d.util) inutil += d.mil;
+        bloco(x, 24, d.mil * esc - 4, d, d.util ? "--maquina" : "--fraco");
+        x += d.mil * esc;
+      } else {
+        fora.push(d.nome);
+        bloco(xf, 128, d.mil * esc - 4, d, "--risco");
+        xf += d.mil * esc + 16;
+      }
+    });
+    if (fora.length) el("text", { x: 990, y: 118, "text-anchor": "end", style: "fill:var(--risco);font-weight:700;font-size:22px" }, "fora da mesa");
+    let texto, ok = false;
+    if (!dentro.estoque) texto = "\"Cerca de 20 pacotes.\" Sem a planilha, o número saiu do costume: não há saldo no contexto.";
+    else if (!dentro.regras) texto = "\"Restam 8. Compre 12.\" Sem as regras da casa, o mínimo de 30 não existe para o modelo.";
+    else if (!dentro.catalogo) texto = "\"Compre 22 pacotes.\" A conta até o mínimo está certa, mas o fornecedor vende caixa de 12.";
+    else { ok = true; texto = "\"2 caixas (24 pacotes). Saldo final: 32.\" Os três documentos necessários couberam."; }
+    if (ok && inutil) texto += " Sobraram " + inutil + " mil tokens que não ajudam e disputam a atenção.";
+    if (fora.length) texto += " Ficou de fora: " + fora.join(", ") + ".";
+    saida.textContent = texto;
+    saida.style.borderLeftColor = ok ? "var(--ok)" : "var(--risco)";
+  }
+  janela.addEventListener("input", desenhar);
+  desenhar();
+})();
+</script>
+```

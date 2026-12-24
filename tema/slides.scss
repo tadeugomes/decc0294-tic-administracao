@@ -1,17 +1,33 @@
 /*-- scss:defaults --*/
 $presentation-font-size-root: 30px;
-$presentation-h2-font-size: 1.55em;
-$presentation-h1-font-size: 2.2em;
+$presentation-h2-font-size: 1.6em;
+$presentation-h1-font-size: 2.6em;
 
 /*-- scss:rules --*/
-.reveal .slides section { text-align: left; }
-.reveal .slides > section#title-slide, .reveal #title-slide { text-align: left; }
-.reveal table { font-size: .9em; }
-.reveal ul, .reveal ol { display: block; }
-.reveal video.cena { max-height: 430px; width: auto; max-width: 100%; margin: 0 auto; }
-.reveal .apenas-livro { display: none; }
-.reveal .referencias { font-size: .72em; }
-.reveal .footer { font-size: 16px; }
 :root {
   --r-main-font: "Source Sans 3", "Segoe UI", sans-serif;
 }
+.reveal .slides section { text-align: left; }
+.reveal table { font-size: .9em; }
+.reveal ul, .reveal ol { display: block; }
+.reveal video.cena { max-height: 440px; width: auto; max-width: 100%; margin: 0 auto; }
+.reveal .apenas-livro { display: none; }
+.reveal .referencias { font-size: .7em; }
+.reveal .footer { font-size: 16px; }
+.reveal .slides section.palco h2, .reveal .slides section.pergunta h2 { color: #ffffff; }
+
+/* capa do capítulo: texto branco sobre a ilustração */
+.reveal #title-slide { padding-top: 170px; color: #ffffff; }
+.reveal #title-slide .title { color: #ffffff; max-width: 6.6em; line-height: 1.05; font-size: 2.3em; }
+.reveal #title-slide .subtitle { color: #c9d4ff; max-width: 14em; font-size: .95em; margin-top: .5em; }
+.reveal #title-slide .quarto-title-authors { display: none; }
+
+/* entrada escalonada de cartões e passos */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal section.present :is(.cartoes, .fluxo, .versus, .numeros) > div { animation: sobe .55s cubic-bezier(.2, .8, .2, 1) both; }
+  .reveal section.present :is(.cartoes, .fluxo, .versus, .numeros) > div:nth-child(2) { animation-delay: .12s; }
+  .reveal section.present :is(.cartoes, .fluxo, .versus, .numeros) > div:nth-child(3) { animation-delay: .24s; }
+  .reveal section.present :is(.cartoes, .fluxo, .versus, .numeros) > div:nth-child(4) { animation-delay: .36s; }
+  .reveal section.present :is(.cartoes, .fluxo, .versus, .numeros) > div:nth-child(n+5) { animation-delay: .48s; }
+}
+@keyframes sobe { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }

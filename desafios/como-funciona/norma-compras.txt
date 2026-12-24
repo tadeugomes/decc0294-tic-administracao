@@ -1,0 +1,17 @@
+NORMA INTERNA DE COMPRAS (documento fictício, para uso no desafio)
+Empresa: Distribuidora Ponta Verde
+
+1. Pedidos
+1.1 Todo pedido de compra é registrado pelo setor solicitante, com justificativa.
+1.2 O setor de compras responde a cada pedido em até 4 dias úteis.
+
+2. Cotações
+2.1 Compras de até R$ 1.200,00 dispensam três cotações e exigem uma nota fiscal.
+2.2 Acima desse valor, são exigidas três cotações por escrito.
+
+3. Aprovação
+3.1 Compras de até R$ 10.000,00 são aprovadas pela chefia do setor de compras.
+3.2 Compras acima de R$ 10.000,00 são aprovadas pela diretoria financeira.
+
+4. Recebimento
+4.1 O recebimento é conferido por pessoa diferente de quem fez o pedido.

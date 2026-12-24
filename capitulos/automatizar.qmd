@@ -1,0 +1,511 @@
+---
+title: "Conectar e automatizar"
+subtitle: "Do pedido feito à mão ao fluxo que se repete com alguém no comando"
+title-slide-attributes:
+  data-background-image: ../midia/capas/automatizar.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/automatizar.jpg){.capa fig-alt="Uma esteira leva documentos por uma máquina com um modelo. Antes da saída, uma pessoa aprova."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/automatizar.html){.botao}
+:::
+
+## Oitocentos pedidos por mês {#automatizar-caso}
+
+Uma loja (fictícia) recebe **800 pedidos** de segunda via, troca e reembolso. Cada um é aberto, lido, respondido e, às vezes, pago.
+
+::: {.numeros}
+::: {}
+**Pedidos no mês**
+
+[800]{.numerao}
+
+por e-mail e formulário
+:::
+::: {.c-pessoa}
+**Por pedido, à mão**
+
+[4 min]{.numerao}
+
+abrir, ler, responder
+:::
+::: {.c-risco}
+**No mês**
+
+[53 h]{.numerao}
+
+um terço de uma jornada de 160 h
+:::
+:::
+
+::: {.destaque .decisao}
+**O que vale a pena automatizar, e o que não pode sair sem uma pessoa olhar?**
+:::
+
+::: {.fonte}
+Fonte: caso fictício. 800 × 4 min = 3.200 min, ou 53 horas.
+:::
+
+## Quem deve fazer cada passo? {.pergunta background-color="#101a33"}
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/envelope.png){alt=""}
+
+**Receber** e registrar
+:::
+::: {}
+![](../midia/icones/lupa.png){alt=""}
+
+**Classificar** o pedido
+:::
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Redigir** a resposta
+:::
+::: {}
+![](../midia/icones/moedas.png){alt=""}
+
+**Pagar** o reembolso
+:::
+::: {}
+![](../midia/icones/envelope.png){alt=""}
+
+**Enviar** ao cliente
+:::
+:::
+
+Para cada um, escolha: **programa**, **modelo** ou **pessoa**.
+
+<details>
+<summary>Abrir uma resposta possível</summary>
+
+| Passo | Quem | Por quê |
+|---|---|---|
+| Receber | [Programa]{.maquina} | Sempre igual |
+| Classificar | [Programa ou modelo]{.maquina} | Depende do texto livre |
+| Redigir | [Modelo]{.maquina} | Texto que varia |
+| Pagar | [Pessoa aprova]{.pessoa} | Não se desfaz com facilidade |
+| Enviar | [Pessoa aprova as exceções]{.pessoa} | Sai da empresa |
+
+</details>
+
+## API: a porta para programas
+
+Uma **API** é o conjunto de endereços e regras pelo qual um programa pede dados ou ações a outro, sem passar pela tela. Este endereço, do IBGE, responde de verdade:
+
+::: {style="font-family:monospace;font-size:.8em;line-height:2;margin:.4em 0;overflow-wrap:anywhere"}
+[https://servicodados.ibge.gov.br]{style="background:var(--folha);padding:.2em .3em;border-bottom:6px solid var(--fraco)"} [/api/v1]{style="background:var(--folha);padding:.2em .3em;border-bottom:6px solid var(--maquina)"} [/localidades/municipios]{style="background:var(--folha);padding:.2em .3em;border-bottom:6px solid var(--ok)"} [/2111300]{style="background:var(--folha);padding:.2em .3em;border-bottom:6px solid var(--pessoa)"}
+:::
+
+[cinza: o servidor]{style="color:var(--fraco)"} · [azul: a API e a versão]{.maquina} · [verde: o que se quer]{.ok} · [âmbar: qual deles]{.pessoa}
+
+```json
+{ "id": 2111300,
+  "nome": "São Luís",
+  "microrregiao": { "nome": "Aglomeração Urbana de São Luís" } }
+```
+
+A resposta vem em **JSON**: pares de nome e valor, que um programa lê sem adivinhar (resposta abreviada).
+
+::: {.fonte}
+Fonte: Instituto Brasileiro de Geografia e Estatística ([s. d.]).
+:::
+
+## MCP: uma tomada padrão
+
+```{=html}
+<div>
+<svg viewBox="0 0 1000 270" role="img" aria-label="O agente se liga por um protocolo único a três servidores MCP: planilhas, correio e sistema de vendas." style="display:block;width:86%;height:auto;margin:0 auto">
+  <g style="font-weight:700;font-size:24px" text-anchor="middle">
+    <rect x="10" y="90" width="220" height="90" rx="18" style="fill:var(--maquina)"/>
+    <text x="120" y="130" style="fill:var(--folha)">Agente</text>
+    <text x="120" y="158" style="fill:var(--folha);font-size:19px">fala MCP</text>
+    <path d="M230 135 H360 M360 135 C430 135 420 45 500 45 M360 135 H500 M360 135 C430 135 420 225 500 225" style="fill:none;stroke:var(--fraco);stroke-width:7"/>
+    <circle cx="360" cy="135" r="15" style="fill:var(--pessoa)"/>
+    <g style="fill:var(--folha);stroke:var(--maquina);stroke-width:4">
+      <rect x="500" y="10" width="210" height="70" rx="14"/><rect x="500" y="100" width="210" height="70" rx="14"/><rect x="500" y="190" width="210" height="70" rx="14"/>
+    </g>
+    <g style="fill:currentColor">
+      <text x="605" y="53">Servidor MCP</text><text x="605" y="143">Servidor MCP</text><text x="605" y="233">Servidor MCP</text>
+      <text x="870" y="53">Planilhas</text><text x="870" y="143">Correio</text><text x="870" y="233">Sistema de vendas</text>
+    </g>
+    <path d="M710 45 H780 M710 135 H805 M710 225 H755" style="fill:none;stroke:var(--fraco);stroke-width:5;stroke-dasharray:10 8"/>
+  </g>
+</svg>
+</div>
+```
+
+O **MCP** (*Model Context Protocol*) é um padrão aberto para ligar aplicações de IA a sistemas externos (MODEL CONTEXT PROTOCOL, [s. d.]). Cada servidor oferece **ferramentas** daquele sistema.
+
+::: {.destaque .atencao}
+Ferramentas ligadas **ocupam contexto**, mesmo sem uso. Ligue só os servidores de que a tarefa precisa (OPENCODE, [s. d.]).
+:::
+
+::: {.fonte}
+Fonte: diagrama de elaboração própria.
+:::
+
+## API, MCP ou tela?
+
+::: {style="font-size:.84em"}
+| Caminho | Quem usa | Se o sistema mudar a tela | Quando escolher |
+|---|---|---|---|
+| [API]{.ok} | Um programa | Nada muda | Fluxo fixo, sempre os mesmos pedidos |
+| [MCP]{.maquina} | Um agente | Nada muda | O agente decide o que consultar |
+| [Tela]{.risco} | Agente que vê e clica | Pode parar ou errar o clique | Sistema sem outra entrada |
+:::
+
+::: {.destaque .decisao}
+**Ao contratar um sistema, pergunte:** existe API documentada? Há como exportar os dados? Sem uma das duas, a integração fica presa à tela.
+:::
+
+::: {.destaque .atencao}
+Um servidor MCP de terceiro é código que roda com o seu acesso. Instale o que você sabe de quem vem.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Fluxo fixo: o mesmo caminho
+
+Num **fluxo**, o caminho dos passos é definido em programa. No agente, o modelo decide o caminho (SCHLUNTZ; ZHANG, 2024). Para 800 pedidos parecidos, o fluxo é previsível e mais barato.
+
+::: {.fluxo style="font-size:.74em;gap:1.2em"}
+::: {}
+![](../midia/icones/alvo.png){alt=""}
+
+**Gatilho**\
+Chega um e-mail
+:::
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Extrair**\
+Pedido, valor, cliente
+:::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Verificar**\
+Campo vazio? Para aqui
+:::
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Redigir**\
+Rascunho
+:::
+::: {.c-pessoa}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Aprovar**\
+Exceções
+:::
+::: {}
+![](../midia/icones/envelope.png){alt=""}
+
+**Enviar**\
+E registrar
+:::
+:::
+
+**Gatilho** é o evento que começa o fluxo. A parada de verificação impede que um dado faltando siga até o cliente.
+
+::: {.destaque .decisao}
+Todo fluxo tem **um responsável com nome de cargo**, que sabe o que fazer quando ele parar.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Schluntz e Zhang (2024). Exemplo: elaboração própria.
+:::
+
+## Regra fixa ou modelo?
+
+::: {.versus}
+::: {.lado-ok}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Regra em programa**
+
+"Reembolso acima de R\$ 100 vai para aprovação."
+
+Mesma entrada, mesma saída. Custo quase nulo. Dá para ler e auditar.
+:::
+::: {}
+![](../midia/icones/modelo.png){alt=""}
+
+**Modelo de linguagem**
+
+"Este e-mail irritado é pedido de troca ou de reembolso?"
+
+Lida com texto livre. Pode variar e errar. Cobra por uso.
+:::
+:::
+
+::: {.destaque}
+**Divisão que funciona:** o modelo **lê** o texto livre e devolve campos; o programa **aplica a regra**; a pessoa **decide** as exceções.
+:::
+
+::: {.destaque .atencao}
+Não peça ao modelo que aplique a regra de dinheiro se um programa pode aplicá-la.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O ponto de aprovação
+
+::: {.cartoes style="font-size:.76em"}
+::: {.c-pessoa}
+![](../midia/icones/cadeado.png){alt=""}
+
+**Onde**
+
+Antes do que não se desfaz: pagar, enviar, apagar, publicar.
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**O que se olha**
+
+Até dois itens verificáveis: o valor bate com a nota? o nome é do cliente?
+:::
+::: {.c-pessoa}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Quem**
+
+Um cargo, como "supervisora de atendimento", e não "a equipe".
+:::
+::: {.c-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**Se falhar**
+
+Parar, corrigir na origem e rodar de novo.
+:::
+:::
+
+::: {.destaque}
+Quando a decisão é **só** automatizada e afeta os interesses de alguém, a LGPD dá ao titular o direito de pedir revisão (art. 20) (BRASIL, 2018).
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria; art. 20 da Lei nº 13.709/2018.
+:::
+
+## Atenção: aprovar sem ler
+
+::: {.destaque .atencao}
+**O erro:** uma fila com 800 itens e um botão "aprovar todos". **O mecanismo:** quando quase tudo está certo e o botão é mais fácil que a leitura, a pessoa passa a confirmar sem olhar. O controle existe no papel.
+:::
+
+::: {.versus}
+::: {.lado-risco}
+**Aprovação de enfeite**
+
+800 telas iguais.
+
+O erro aparece no meio do texto.
+
+Ninguém sabe o que procurar.
+:::
+::: {.lado-ok}
+**Aprovação útil**
+
+Só as exceções chegam à pessoa.
+
+Valor, regra acionada e origem em destaque.
+
+Recusar é tão fácil quanto aceitar.
+:::
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Quanto custa uma resposta
+
+Quem usa um modelo por API paga por **milhão de *tokens***, com preço para o que **entra** e outro, em geral maior, para o que **sai** (OPENAI, [s. d.]).
+
+::: {.numeros}
+::: {}
+**Entrada**
+
+[2.000]{.numerao}
+
+*tokens*: regras e e-mail
+:::
+::: {}
+**Saída**
+
+[400]{.numerao}
+
+*tokens*: o rascunho
+:::
+::: {.c-ok}
+**Modelo pequeno**
+
+[17,60]{.numerao}
+
+reais por 800 respostas
+:::
+::: {.c-risco}
+**Modelo grande**
+
+[88,00]{.numerao}
+
+reais pelas mesmas 800
+:::
+:::
+
+**Conta do pequeno:** (2.000 × R\$ 5 + 400 × R\$ 30) ÷ 1.000.000 = R\$ 0,022 por resposta.
+
+::: {.destaque .decisao}
+Preços fictícios. Os reais mudam com frequência: consulte a tabela do provedor. Provedores também podem cobrar menos por processamento em lote.
+:::
+
+::: {.fonte}
+Fonte da estrutura de cobrança: OpenAI ([s. d.]). Contas: elaboração própria.
+:::
+
+## Experimente: monte o fluxo
+
+{{< include _automatizar-fluxo.qmd >}}
+
+## Que tipo de modelo?
+
+::: {.cartoes style="font-size:.84em"}
+::: {.c-ok}
+![](../midia/icones/pecas.png){alt=""}
+
+**Pequeno**
+
+Rápido e barato. Classificar, extrair campos, redigir texto padrão.
+:::
+::: {.c-violeta}
+![](../midia/icones/rede.png){alt=""}
+
+**Grande, que raciocina**
+
+Mais lento e caro. Comparar contratos, casos ambíguos, várias etapas.
+:::
+::: {.c-pessoa}
+![](../midia/icones/computador.png){alt=""}
+
+**Local**
+
+Roda no computador da organização. O dado não sai; exige máquina e cuidado técnico.
+:::
+:::
+
+É possível **encaminhar**: o caso fácil vai ao modelo pequeno e o difícil ao grande (SCHLUNTZ; ZHANG, 2024).
+
+::: {.destaque .decisao}
+**Como escolher:** rode os **mesmos casos de teste** nos candidatos e fique com o mais barato que passar. A escolha vale até o próximo teste.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Schluntz e Zhang (2024).
+:::
+
+## O custo que não vem na fatura
+
+```{=html}
+<div>
+<svg viewBox="0 0 1000 230" role="img" aria-label="Horas por mês: 53 à mão; 15 no fluxo, das quais 13 de revisão e 2 de manutenção." style="width:100%;height:auto">
+  <g style="font-weight:700;font-size:28px">
+    <text x="0" y="56" style="fill:var(--fraco)">À mão</text>
+    <rect x="150" y="18" width="742" height="60" rx="8" style="fill:var(--pessoa)"/>
+    <text x="905" y="58" style="fill:var(--pessoa)">53 h</text>
+    <text x="0" y="146" style="fill:var(--fraco)">Fluxo</text>
+    <rect x="150" y="108" width="187" height="60" rx="4" style="fill:var(--pessoa)"/>
+    <rect x="339" y="108" width="28" height="60" rx="4" style="fill:var(--risco)"/>
+    <text x="380" y="148" style="fill:var(--maquina)">15 h</text>
+    <text x="150" y="210" style="fill:var(--pessoa);font-size:24px">âmbar: rever 800 respostas (13 h)</text>
+    <text x="620" y="210" style="fill:var(--risco);font-size:24px">coral: manutenção (2 h)</text>
+  </g>
+</svg>
+</div>
+```
+
+A fatura do modelo é de **R\$ 17,60**. O tempo de pessoa, a R\$ 36 por hora, é de cerca de **R\$ 550**. Construir o fluxo leva, neste exemplo, **16 h**: com 38 h economizadas por mês, paga-se no primeiro mês.
+
+::: {.destaque .decisao}
+Economia que ignora revisão e manutenção está superestimada.
+:::
+
+::: {.fonte}
+Fonte: elaboração própria; horas fictícias, com 1 min de revisão por resposta.
+:::
+
+## Automatizar ou não? {.pergunta background-color="#101a33"}
+
+1. Um relatório anual, com formato que muda a cada ano.
+2. A segunda via de boleto, pedida 300 vezes por mês.
+3. A negativa de crédito a um cliente.
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Não por inteiro.** Roda uma vez por ano: automatize no máximo a coleta dos dados.
+2. **Sim, com regra fixa.** Volume alto, passos iguais, erro fácil de corrigir.
+3. **Só o preparo.** A decisão sobre o direito de uma pessoa fica com quem responde por ela e pode explicá-la.
+
+</details>
+
+## Desafio: desenhe o fluxo
+
+Baixe a [pasta do desafio](../desafios/automatizar.zip), descompacte e abra num agente com acesso **apenas a essa pasta**. Leia `regras.txt` antes de pedir qualquer coisa.
+
+1. Peça ao agente um programa que leia `pedidos.csv` e grave `fila.csv`, com o destino de cada pedido.
+2. Escreva você, em `fluxo.csv`, os passos, quem faz cada um e quais são irreversíveis.
+3. Calcule à mão o custo do modelo pequeno; peça ao agente o do grande. Grave em `custo.csv`.
+4. Peça: "execute conferir.py e mostre a saída".
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere". Nenhum passo irreversível pode vir antes de uma aprovação feita por pessoa.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| API | Endereços e regras para um programa falar com outro |
+| JSON | Formato de texto com pares de nome e valor |
+| MCP | Padrão aberto que liga aplicações de IA a sistemas |
+| Fluxo fixo | Passos num caminho definido em programa |
+| Gatilho | Evento que começa o fluxo |
+| Ponto de aprovação | Lugar do fluxo em que uma pessoa decide antes de seguir |
+| *Token* | Pedaço de texto, unidade de cobrança do modelo |
+
+## Referências
+
+```{=html}
+<style>
+/* celular: endereços longos e blocos de código não podem alargar a página */
+.referencias a { overflow-wrap: anywhere; }
+@media (max-width: 600px) { main .lado { grid-template-columns: minmax(0, 1fr); } main .lado > * { min-width: 0; } }
+</style>
+```
+
+::: {.referencias}
+BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: <https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm>. Acesso em: 24 dez. 2026.
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. **API de localidades**: município 2111300. Rio de Janeiro: IBGE, [s. d.]. Disponível em: <https://servicodados.ibge.gov.br/api/v1/localidades/municipios/2111300>. Acesso em: 24 dez. 2026.
+
+MODEL CONTEXT PROTOCOL. **What is the Model Context Protocol (MCP)?** [*S. l.*], [s. d.]. Disponível em: <https://modelcontextprotocol.io/docs/getting-started/intro>. Acesso em: 24 dez. 2026.
+
+OPENAI. **Pricing**. [*S. l.*], [s. d.]. Disponível em: <https://developers.openai.com/api/docs/pricing>. Acesso em: 24 dez. 2026.
+
+OPENCODE. **MCP servers**. [*S. l.*], [s. d.]. Disponível em: <https://opencode.ai/docs/mcp-servers/>. Acesso em: 24 dez. 2026.
+
+SCHLUNTZ, Erik; ZHANG, Barry. **Building effective agents**. [*S. l.*]: Anthropic, 19 Dec. 2024. Disponível em: <https://www.anthropic.com/engineering/building-effective-agents>. Acesso em: 24 dez. 2026.
+:::

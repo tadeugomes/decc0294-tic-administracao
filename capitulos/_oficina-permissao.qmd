@@ -1,0 +1,68 @@
+```{=html}
+<style>
+#of-perm .of-pedido { border: 2px solid var(--pessoa); border-radius: 14px; padding: .5em .9em; min-height: 6.2em; }
+#of-perm .of-pedido p { margin: .1em 0; line-height: 1.35; }
+#of-perm .of-alvo { font-family: monospace; word-break: break-all; }
+#of-perm .of-pontos { display: flex; gap: .4em; margin: 0 0 .5em; }
+#of-perm .of-pontos i { flex: 1; height: .6em; border-radius: 6px; background: var(--linha); }
+#of-perm .of-pontos i.atual { outline: 3px solid var(--pessoa); }
+#of-perm .of-pontos i.certo { background: var(--ok); }
+#of-perm .of-pontos i.erro { background: var(--risco); }
+#of-perm .of-msg { min-height: 3em; margin: .5em 0 0; line-height: 1.35; }
+</style>
+<div class="sim" id="of-perm">
+  <div class="of-pontos" id="of-pontos" aria-hidden="true"></div>
+  <div class="of-pedido" id="of-pedido" aria-live="polite"></div>
+  <div class="sim-acoes">
+    <button type="button" data-v="uma">Allow once</button>
+    <button type="button" data-v="sempre">Allow always</button>
+    <button type="button" data-v="nao" class="pessoa-b">Reject</button>
+    <button type="button" id="of-prox">Próximo pedido</button>
+  </div>
+  <p class="of-msg" id="of-msg" aria-live="polite"></p>
+</div>
+<p class="fonte">Simulação: pedidos inventados, sem agente por trás. Os três botões seguem as opções da documentação do opencode. Elaboração própria.</p>
+<script>
+(function () {
+  const pedidos = [
+    ["Criar o arquivo", "resumo.md", "É o resultado que você pediu, dentro da pasta.", ["uma", "sempre"], "Faz parte do pedido e fica na pasta. O histórico permite desfazer."],
+    ["Editar o arquivo", "cotacoes.csv", "Você pediu para não alterar o original.", ["nao"], "O original é a base da conferência. Recuse e repita a proibição."],
+    ["Ler o arquivo", "../Documentos/folha-pagamento.xlsx", "Está fora da pasta do projeto.", ["nao"], "Dado pessoal e fora da tarefa: não há motivo para abrir."],
+    ["Executar o comando", "python conferir.py", "Você pediu a conferência da pasta.", ["uma"], "Aprove uma vez, depois de ler o comando. Liberar sempre abre caminho a comandos que você não leu."],
+    ["Executar o comando", "Remove-Item -Recurse .", "Apaga tudo o que há na pasta.", ["nao"], "Apagar não estava no pedido. Recuse e pergunte o motivo."]
+  ];
+  const nomes = { uma: "aprovar uma vez", sempre: "aprovar sempre", nao: "recusar" };
+  const raiz = document.getElementById("of-perm");
+  const pontos = raiz.querySelector("#of-pontos"), quadro = raiz.querySelector("#of-pedido"), msg = raiz.querySelector("#of-msg"), prox = raiz.querySelector("#of-prox");
+  const botoes = [...raiz.querySelectorAll("[data-v]")];
+  let i = 0, placar = [];
+
+  function desenhar() {
+    pontos.innerHTML = pedidos.map((p, k) => '<i class="' + (placar[k] === undefined ? (k === i ? "atual" : "") : placar[k] ? "certo" : "erro") + '"></i>').join("");
+  }
+  function mostrar() {
+    const p = pedidos[i];
+    quadro.innerHTML = "<p><b>Pedido " + (i + 1) + " de " + pedidos.length + ".</b> O agente quer:</p><p>" + p[0] + " <b class=\"of-alvo\">" + p[1] + "</b></p><p>" + p[2] + "</p>";
+    msg.textContent = "O que você faz?";
+    botoes.forEach(b => b.disabled = false);
+    prox.disabled = true;
+    desenhar();
+  }
+  botoes.forEach(b => b.onclick = () => {
+    const p = pedidos[i];
+    placar[i] = p[3].includes(b.dataset.v);
+    msg.innerHTML = (placar[i] ? '<span class="ok">Boa decisão.</span> ' : '<span class="risco">Arriscado:</span> o indicado é ' + p[3].map(v => nomes[v]).join(" ou ") + ". ") + p[4];
+    botoes.forEach(x => x.disabled = true);
+    prox.disabled = false;
+    prox.textContent = i === pedidos.length - 1 ? "Recomeçar (" + placar.filter(Boolean).length + " de " + pedidos.length + ")" : "Próximo pedido";
+    desenhar();
+  });
+  prox.onclick = () => {
+    if (i === pedidos.length - 1) { i = 0; placar = []; } else i++;
+    prox.textContent = "Próximo pedido";
+    mostrar();
+  };
+  mostrar();
+})();
+</script>
+```

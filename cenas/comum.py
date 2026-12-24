@@ -6,9 +6,13 @@ import bpy, math, sys
 from mathutils import Vector
 
 FPS = 24
-CORES = {"fundo": "#eef1f4", "piso": "#dfe4ec", "tinta": "#14213d", "folha": "#ffffff",
-         "maquina": "#2f5bea", "pessoa": "#e09a12", "risco": "#d9482b", "ok": "#0f8a74",
-         "cinza": "#97a1b5"}
+# "palco": fundo escuro e cores saturadas. O fundo é igual ao dos slides de cena (#101a33).
+CORES = {"fundo": "#101a33", "piso": "#1d2b52", "tinta": "#ffffff", "folha": "#f4f6fb",
+         "maquina": "#4d7cff", "pessoa": "#ffb020", "risco": "#ff5d3d", "ok": "#1fc9a0",
+         "cinza": "#7f8db3", "violeta": "#9b6bff", "rosa": "#ff6fae", "ciano": "#33c9ff",
+         "escuro": "#35446e"}
+# mundos de cor das capas, um por parte do livro
+MUNDOS = {1: "#101a33", 2: "#231245", 3: "#05303a", 4: "#38180f"}
 _materiais = {}
 
 
@@ -24,38 +28,59 @@ def material(nome, brilho=0.0):
         m.use_nodes = True
         p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         p.inputs["Base Color"].default_value = linear(CORES[nome])
-        p.inputs["Roughness"].default_value = 0.7
+        p.inputs["Roughness"].default_value = 0.45
         p.inputs["Emission Color"].default_value = linear(CORES[nome])
         p.inputs["Emission Strength"].default_value = brilho
         _materiais[chave] = m
     return _materiais[chave]
 
 
-def nova_cena(segundos):
+def _mundo(cena, fundo):
+    """A câmera vê a cor de fundo; os objetos recebem uma luz ambiente clara."""
+    mundo = bpy.data.worlds.new("mundo")
+    cena.world = mundo
+    mundo.use_nodes = True
+    nos, liga = mundo.node_tree.nodes, mundo.node_tree.links
+    nos.clear()
+    saida = nos.new("ShaderNodeOutputWorld")
+    mistura = nos.new("ShaderNodeMixShader")
+    caminho = nos.new("ShaderNodeLightPath")
+    ambiente, visto = nos.new("ShaderNodeBackground"), nos.new("ShaderNodeBackground")
+    ambiente.inputs["Color"].default_value = linear("#c9d4f0")
+    ambiente.inputs["Strength"].default_value = 0.55
+    visto.inputs["Color"].default_value = linear(fundo)
+    liga.new(caminho.outputs["Is Camera Ray"], mistura.inputs["Fac"])
+    liga.new(ambiente.outputs[0], mistura.inputs[1])
+    liga.new(visto.outputs[0], mistura.inputs[2])
+    liga.new(mistura.outputs[0], saida.inputs["Surface"])
+
+
+def _sol(cena, nome, energia, rx, ry, cor="#ffffff"):
+    sol = bpy.data.lights.new(nome, "SUN")
+    sol.energy, sol.angle = energia, math.radians(20)
+    sol.color = linear(cor)[:3]
+    o = bpy.data.objects.new(nome, sol)
+    o.rotation_euler = (math.radians(rx), math.radians(ry), 0)
+    cena.collection.objects.link(o)
+
+
+def nova_cena(segundos, fundo=None, largura=1280, altura=720, transparente=False, amostras=8, escala=16.4):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     _materiais.clear()
     cena = bpy.context.scene
     cena.render.engine = "BLENDER_EEVEE"
-    cena.render.resolution_x, cena.render.resolution_y = 1280, 720
+    cena.render.resolution_x, cena.render.resolution_y = largura, altura
+    cena.render.film_transparent = transparente
     cena.render.fps = FPS
-    cena.frame_start, cena.frame_end = 1, int(segundos * FPS)
+    cena.frame_start, cena.frame_end = 1, max(1, int(segundos * FPS))
     cena.view_settings.view_transform = "Standard"
-    cena.eevee.taa_render_samples = 12
-    mundo = bpy.data.worlds.new("mundo")
-    cena.world = mundo
-    mundo.use_nodes = True
-    fundo = next(n for n in mundo.node_tree.nodes if n.type == "BACKGROUND")
-    fundo.inputs["Color"].default_value = linear(CORES["fundo"])
-    fundo.inputs["Strength"].default_value = 1.0
-
-    sol = bpy.data.lights.new("sol", "SUN")
-    sol.energy, sol.angle = 1.1, math.radians(12)
-    o = bpy.data.objects.new("sol", sol)
-    o.rotation_euler = (math.radians(38), math.radians(-18), 0)
-    cena.collection.objects.link(o)
+    cena.eevee.taa_render_samples = amostras
+    _mundo(cena, fundo or CORES["fundo"])
+    _sol(cena, "principal", 2.0, 40, -22)
+    _sol(cena, "contorno", 1.2, -35, 40, "#9fc0ff")
 
     cam = bpy.data.cameras.new("camera")
-    cam.type, cam.ortho_scale = "ORTHO", 16.4
+    cam.type, cam.ortho_scale = "ORTHO", escala
     c = bpy.data.objects.new("camera", cam)
     c.rotation_euler = (math.radians(58), 0, 0)
     d = Vector((0, -math.sin(math.radians(58)), math.cos(math.radians(58))))
@@ -92,7 +117,10 @@ def caixa(dim, pos=(0, 0, 0), cor="maquina", pai=None, raio=0.08, brilho=0.0):
     o.location = pos
     if raio:
         m = o.modifiers.new("chanfro", "BEVEL")
-        m.width, m.segments = min(raio, min(dim) / 2.2), 3
+        m.width, m.segments = min(raio, min(dim) / 2.2), 5
+        m.harden_normals = True
+        for p in malha.polygons:
+            p.use_smooth = True
     return o
 
 
@@ -225,3 +253,23 @@ def renderizar(destino):
     else:
         cena.render.filepath = f"{destino}/q"
         bpy.ops.render.render(animation=True)
+
+
+def renderizar_capa(destino):
+    """Capa: uma única imagem, gravada como q0001.png."""
+    cena = bpy.context.scene
+    cena.render.image_settings.file_format = "PNG"
+    cena.render.filepath = f"{destino}/q0001.png"
+    bpy.ops.render.render(write_still=True)
+
+
+def deslocar(dx):
+    """Empurra toda a composição para a direita, para o título não cobrir os objetos."""
+    for o in bpy.context.scene.collection.objects:
+        if o.parent is None and o.type not in ("CAMERA", "LIGHT"):
+            o.location.x += dx
+
+
+def cenario_capa(parte, escala=17.0):
+    """Capa 1600x900. O terço esquerdo fica livre para o título (x menor que -3)."""
+    return nova_cena(0, fundo=MUNDOS[parte], largura=1600, altura=900, amostras=32, escala=escala)

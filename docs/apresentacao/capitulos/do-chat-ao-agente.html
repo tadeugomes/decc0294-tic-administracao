@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head>
-<script src="do-chat-ao-agente_files/libs/clipboard/clipboard.min.js"></script>
-<script src="do-chat-ao-agente_files/libs/quarto-html/tabby.min.js"></script>
-<script src="do-chat-ao-agente_files/libs/quarto-html/popper.min.js"></script>
-<script src="do-chat-ao-agente_files/libs/quarto-html/tippy.umd.min.js"></script>
-<link href="do-chat-ao-agente_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="do-chat-ao-agente_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="do-chat-ao-agente_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
@@ -14,8 +14,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
-  <link rel="stylesheet" href="do-chat-ao-agente_files/libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="do-chat-ao-agente_files/libs/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -29,11 +29,11 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="do-chat-ao-agente_files/libs/revealjs/dist/theme/quarto-702cb4e2549a5f5f97e13000faefc430.css">
-  <link href="do-chat-ao-agente_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="do-chat-ao-agente_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="do-chat-ao-agente_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="do-chat-ao-agente_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-869b7efdaff4c27731a3a5f0faca6233.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
@@ -128,7 +128,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
+<section id="title-slide" data-background-image="../midia/capas/do-chat-ao-agente.jpg" data-background-size="cover" class="quarto-title-block center">
   <h1 class="title">Do chat ao agente</h1>
   <p class="subtitle">Quando a máquina deixa de só responder e passa a agir</p>
 
@@ -174,10 +174,31 @@ Tadeu Gomes Teixeira
 <p><strong>Qual é a mais barata?</strong> Pelos totais declarados, a Beta. Guarde essa resposta: o capítulo vai testá-la.</p>
 </div>
 </section>
-<section id="preveja-quem-faz-cada-passo" class="slide level2">
-<h2>Preveja: quem faz cada passo?</h2>
-<p>Para responder, alguém precisa <strong>abrir</strong> os três arquivos, <strong>somar</strong> os itens, <strong>comparar</strong> a soma com o total declarado, <strong>gravar</strong> uma tabela e <strong>decidir</strong> de quem comprar.</p>
-<p>Numa conversa comum com um assistente de IA, quais desses passos a máquina faz? E um agente? Aposte antes de abrir.</p>
+<section id="quem-faz-cada-passo" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Quem faz cada passo?</h2>
+<div class="fluxo">
+<div>
+<p><img data-src="../midia/icones/pasta.png" alt=""></p>
+<p><strong>Abrir</strong> os arquivos</p>
+</div>
+<div>
+<p><img data-src="../midia/icones/engrenagem.png" alt=""></p>
+<p><strong>Somar</strong> os itens</p>
+</div>
+<div>
+<p><img data-src="../midia/icones/lupa.png" alt=""></p>
+<p><strong>Comparar</strong> com o total</p>
+</div>
+<div>
+<p><img data-src="../midia/icones/folha.png" alt=""></p>
+<p><strong>Gravar</strong> a tabela</p>
+</div>
+<div>
+<p><img data-src="../midia/icones/balanca.png" alt=""></p>
+<p><strong>Decidir</strong> a compra</p>
+</div>
+</div>
+<p>Quais a máquina faz numa conversa comum? E um agente? Aposte antes de abrir.</p>
 <details>
 <summary>
 Abrir a resposta
@@ -220,7 +241,7 @@ Abrir a resposta
 </table>
 </details>
 </section>
-<section id="conversa-e-agente-lado-a-lado" class="slide level2">
+<section id="conversa-e-agente-lado-a-lado" class="slide level2 palco" data-background-color="#101a33">
 <h2>Conversa e agente, lado a lado</h2>
 <video class="cena" src="../midia/conversa-e-agente.mp4" poster="../midia/conversa-e-agente.jpg" controls="" muted="" loop="" playsinline="" data-autoplay="" preload="metadata" aria-label="Animação. Na conversa, a pessoa leva a folha ao modelo e traz a resposta até a pasta. No modo agente, a pessoa faz um pedido, o modelo lê os arquivos da pasta, grava o resultado e a pessoa confere."></video>
 <p>Na <strong>conversa</strong>, a pessoa leva o conteúdo e traz a resposta. O <strong>agente</strong> recebe um pedido, lê os arquivos, grava o resultado, e a pessoa confere.</p>
@@ -241,42 +262,24 @@ Abrir a resposta
 </section>
 <section id="o-que-muda-na-prática" class="slide level2">
 <h2>O que muda na prática</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th>Conversa</th>
-<th>Agente</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Quem abre os arquivos</td>
-<td>A pessoa anexa o que escolher</td>
-<td>A máquina procura na pasta</td>
-</tr>
-<tr class="even">
-<td>Onde fica o resultado</td>
-<td>Na tela da conversa</td>
-<td>Num arquivo da pasta</td>
-</tr>
-<tr class="odd">
-<td>O que dá para conferir</td>
-<td>A resposta</td>
-<td>A resposta, os passos e os arquivos alterados</td>
-</tr>
-<tr class="even">
-<td>O que pode dar errado</td>
-<td>Texto errado</td>
-<td>Texto errado e <strong>ação</strong> errada</td>
-</tr>
-</tbody>
-</table>
+<div class="versus">
+<div>
+<p><img data-src="../midia/icones/bolha.png" alt=""></p>
+<p><strong>Conversa</strong></p>
+<p>A pessoa anexa o que escolher.</p>
+<p>O resultado fica na tela.</p>
+<p>Dá para conferir a resposta.</p>
+<p>O risco é um <strong>texto</strong> errado.</p>
+</div>
+<div class="lado-violeta">
+<p><img data-src="../midia/icones/ferramenta.png" alt=""></p>
+<p><strong>Agente</strong></p>
+<p>A máquina procura na pasta.</p>
+<p>O resultado vira arquivo.</p>
+<p>Dá para conferir resposta, passos e arquivos.</p>
+<p>O risco é texto <strong>e ação</strong> errados.</p>
+</div>
+</div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
@@ -286,21 +289,24 @@ Abrir a resposta
 <p><strong>Ferramenta</strong> é uma função que o programa oferece ao modelo. O modelo não executa nada: ele <strong>escreve um pedido</strong>, o programa executa e devolve o resultado.</p>
 <div class="fluxo">
 <div>
+<p><img data-src="../midia/icones/modelo.png" alt=""></p>
 <p><strong>1. O modelo pede</strong><br>
 “Leia proposta-b.txt”</p>
 </div>
 <div>
+<p><img data-src="../midia/icones/engrenagem.png" alt=""></p>
 <p><strong>2. O programa executa</strong><br>
 Abre o arquivo na pasta</p>
 </div>
 <div>
+<p><img data-src="../midia/icones/folha.png" alt=""></p>
 <p><strong>3. O resultado volta</strong><br>
 O texto entra na conversa do modelo</p>
 </div>
 </div>
 <p>Ferramentas comuns: ler arquivo, gravar arquivo, executar um programa, pesquisar na web e consultar um sistema da organização. Para este último caso há o <strong>MCP</strong> (<em>Model Context Protocol</em>), um padrão aberto para conectar aplicações de IA a sistemas externos (MODEL CONTEXT PROTOCOL, [s. d.]).</p>
 </section>
-<section id="o-ciclo-ler-agir-observar" class="slide level2">
+<section id="o-ciclo-ler-agir-observar" class="slide level2 palco" data-background-color="#101a33">
 <h2>O ciclo: ler, agir, observar</h2>
 <video class="cena" src="../midia/ciclo-do-agente.mp4" poster="../midia/ciclo-do-agente.jpg" controls="" muted="" loop="" playsinline="" data-autoplay="" preload="metadata" aria-label="Animação. O modelo lê os arquivos, roda uma soma, observa que o total declarado não bate com os itens e pede permissão antes de gravar o comparativo."></video>
 <p>O agente repete o ciclo até terminar: pede uma ferramenta, recebe o resultado e decide o passo seguinte. Alternar raciocínio e ação é a base do método ReAct (YAO et al., 2023).</p>
@@ -310,48 +316,29 @@ O texto entra na conversa do modelo</p>
 </section>
 <section id="o-que-o-agente-encontrou" class="slide level2">
 <h2>O que o agente encontrou</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 26%">
-<col style="width: 26%">
-<col style="width: 26%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Fornecedor</th>
-<th style="text-align: right;">Total declarado (R$)</th>
-<th style="text-align: right;">Itens mais frete (R$)</th>
-<th style="text-align: right;">Diferença (R$)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Alfa Móveis</td>
-<td style="text-align: right;">18.700,00</td>
-<td style="text-align: right;"><strong>18.700,00</strong></td>
-<td style="text-align: right;">0,00</td>
-</tr>
-<tr class="even">
-<td>Beta Comercial</td>
-<td style="text-align: right;">18.450,00</td>
-<td style="text-align: right;"><strong>18.950,00</strong></td>
-<td style="text-align: right;"><span class="risco">500,00</span></td>
-</tr>
-<tr class="odd">
-<td>Gama Escritórios</td>
-<td style="text-align: right;">19.230,00</td>
-<td style="text-align: right;"><strong>19.230,00</strong></td>
-<td style="text-align: right;">0,00</td>
-</tr>
-</tbody>
-</table>
+<div class="numeros">
+<div class="c-ok">
+<p><strong>Alfa Móveis</strong></p>
+<p><span class="numerao">18.700</span></p>
+<p>declarado 18.700 · confere</p>
+</div>
+<div class="c-risco">
+<p><strong>Beta Comercial</strong></p>
+<p><span class="numerao">18.950</span></p>
+<p>declarado 18.450 · <strong>R$ 500 a mais</strong></p>
+</div>
+<div>
+<p><strong>Gama Escritórios</strong></p>
+<p><span class="numerao">19.230</span></p>
+<p>declarado 19.230 · confere</p>
+</div>
+</div>
 <div class="fonte">
-<p>Fonte: propostas fictícias deste capítulo.</p>
+<p>Itens mais frete, em reais. Fonte: propostas fictícias deste capítulo.</p>
 </div>
 <div class="destaque decisao">
 <p><strong>A resposta mudou.</strong> Pelo total declarado, a Beta. Pela soma, a Alfa, R$ 250,00 abaixo da Beta.</p>
-<p>O agente <strong>não corrige</strong> a proposta de ninguém. Quem compra pede à Beta que confirme o valor por escrito antes de decidir.</p>
+<p>O agente <strong>não corrige</strong> a proposta de ninguém. Quem compra pede à Beta que confirme o valor por escrito.</p>
 </div>
 </section>
 <section id="experimente-você-autoriza" class="slide level2">
@@ -444,39 +431,28 @@ O texto entra na conversa do modelo</p>
 </section>
 <section id="três-níveis-de-permissão" class="slide level2">
 <h2>Três níveis de permissão</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Nível</th>
-<th>O que o agente faz</th>
-<th>Quando usar</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Só lê</strong></td>
-<td>Lê e responde. Nada muda na pasta</td>
-<td>Explorar um documento desconhecido</td>
-</tr>
-<tr class="even">
-<td><strong>Pede antes de agir</strong></td>
-<td>Cada gravação ou envio espera o seu “sim”</td>
-<td>Ponto de partida para quase tudo</td>
-</tr>
-<tr class="odd">
-<td><strong>Age sozinho</strong></td>
-<td>Executa sem parar</td>
-<td>Tarefa repetida, já testada e fácil de desfazer</td>
-</tr>
-</tbody>
-</table>
+<div class="cartoes">
+<div class="c-ok">
+<p><img data-src="../midia/icones/lupa.png" alt=""></p>
+<p><strong>Só lê</strong></p>
+<p>Lê e responde. Nada muda na pasta.</p>
+<p>Para explorar um documento desconhecido.</p>
+</div>
+<div class="c-pessoa">
+<p><img data-src="../midia/icones/cadeado.png" alt=""></p>
+<p><strong>Pede antes de agir</strong></p>
+<p>Cada gravação ou envio espera o seu “sim”.</p>
+<p>Ponto de partida para quase tudo.</p>
+</div>
+<div class="c-risco">
+<p><img data-src="../midia/icones/engrenagem.png" alt=""></p>
+<p><strong>Age sozinho</strong></p>
+<p>Executa sem parar.</p>
+<p>Só para tarefa repetida, testada e fácil de desfazer.</p>
+</div>
+</div>
 <div class="destaque decisao">
-<p><strong>Regra:</strong> quanto mais difícil desfazer a ação, mais ela precisa da aprovação de uma pessoa. Apagar um arquivo, enviar uma mensagem e pagar uma conta não são a mesma coisa que ler.</p>
+<p><strong>Regra:</strong> quanto mais difícil desfazer a ação, mais ela precisa da aprovação de uma pessoa.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
@@ -560,39 +536,30 @@ O texto entra na conversa do modelo</p>
 </section>
 <section id="quando-não-usar-um-agente" class="slide level2">
 <h2>Quando não usar um agente</h2>
-<p>A recomendação é buscar a solução mais simples possível e só aumentar a complexidade quando necessário (SCHLUNTZ; ZHANG, 2024). O agente custa mais, e o erro de um passo pode se acumular nos seguintes.</p>
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Situação</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Uma pergunta, um texto, uma explicação</td>
-<td><strong>Conversa</strong></td>
-</tr>
-<tr class="even">
-<td>Os mesmos passos todas as vezes</td>
-<td><strong>Fluxo fixo</strong>: modelo e ferramentas seguem um caminho definido em programa</td>
-</tr>
-<tr class="odd">
-<td>Os passos dependem do que se encontra no caminho</td>
-<td><strong>Agente</strong></td>
-</tr>
-</tbody>
-</table>
+<p>Buscar a solução mais simples e só aumentar a complexidade quando necessário (SCHLUNTZ; ZHANG, 2024). O agente custa mais, e o erro de um passo se acumula nos seguintes.</p>
+<div class="cartoes">
+<div>
+<p><img data-src="../midia/icones/bolha.png" alt=""></p>
+<p><strong>Conversa</strong></p>
+<p>Uma pergunta, um texto, uma explicação.</p>
+</div>
+<div class="c-ok">
+<p><img data-src="../midia/icones/engrenagem.png" alt=""></p>
+<p><strong>Fluxo fixo</strong></p>
+<p>Os mesmos passos todas as vezes, num caminho definido em programa.</p>
+</div>
+<div class="c-violeta">
+<p><img data-src="../midia/icones/rede.png" alt=""></p>
+<p><strong>Agente</strong></p>
+<p>Os passos dependem do que se encontra no caminho.</p>
+</div>
+</div>
 <div class="fonte">
 <p>Fonte: adaptado de Schluntz e Zhang (2024).</p>
 </div>
 </section>
-<section id="preveja-conversa-fluxo-ou-agente" class="slide level2">
-<h2>Preveja: conversa, fluxo ou agente?</h2>
+<section id="conversa-fluxo-ou-agente" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Conversa, fluxo ou agente?</h2>
 <ol type="1">
 <li>Deixar mais cordial um e-mail de cobrança.</li>
 <li>Gerar todo mês o mesmo relatório de vendas, da mesma planilha.</li>
@@ -676,6 +643,7 @@ Abrir as respostas
 <p>YAO, Shunyu <em>et al</em>. ReAct: synergizing reasoning and acting in language models. <em>In</em>: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS, 11., 2023. <strong>Proceedings</strong> […]. Disponível em: <a href="https://arxiv.org/abs/2210.03629" class="uri">https://arxiv.org/abs/2210.03629</a>. Acesso em: 24 dez. 2026.</p>
 </div>
 
+
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
@@ -685,19 +653,19 @@ Abrir as respostas
 </div></div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="do-chat-ao-agente_files/libs/revealjs/dist/reveal.js"></script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="do-chat-ao-agente_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="do-chat-ao-agente_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="do-chat-ao-agente_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="do-chat-ao-agente_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="do-chat-ao-agente_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="do-chat-ao-agente_files/libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="do-chat-ao-agente_files/libs/revealjs/plugin/search/search.js"></script>
-  <script src="do-chat-ao-agente_files/libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="do-chat-ao-agente_files/libs/revealjs/plugin/math/math.js"></script>
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>

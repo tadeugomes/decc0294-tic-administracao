@@ -1,0 +1,424 @@
+---
+title: "Decidir com critério e assinar"
+subtitle: "A máquina faz a conta. O peso e a assinatura são de uma pessoa"
+title-slide-attributes:
+  data-background-image: ../midia/capas/decidir.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/decidir.jpg){.capa fig-alt="Uma grande balança pesa propostas, ao lado de uma pessoa e de um documento assinado."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/decidir.html){.botao}
+:::
+
+## Três propostas, um contrato {#o-caso}
+
+A empresa vai contratar a manutenção predial por um ano. Chegaram três propostas (fictícias).
+
+| O que se compara | Proposta A | Proposta B | Proposta C |
+|---|---:|---:|---:|
+| Preço anual | **R\$ 412 mil** | R\$ 468 mil | R\$ 449 mil |
+| Prazo para atender um chamado | 48 h | **8 h** | 24 h |
+| Atestados de serviço semelhante | 2 | **5** | 3 |
+| Garantia dos serviços | 90 dias | **180 dias** | 90 dias |
+
+::: {.destaque .decisao}
+**Qual você contrata?** A é a mais barata. B atende seis vezes mais rápido e custa R\$ 56 mil a mais. A resposta depende de **quanto cada coisa vale** para a empresa.
+:::
+
+## Se o peso mudar, o que muda? {.pergunta background-color="#101a33"}
+
+Com pesos de **40** para preço, **25** para prazo, **20** para experiência e **15** para garantia, vence a proposta **B**.
+
+Agora a diretoria pede que o preço passe a valer **60**.
+
+1. Vence A, B ou C?
+2. Alguém pode mudar o peso depois de ver o resultado?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Vence A.** A virada acontece quando o preço passa de 48,6 pontos em 100.
+2. **Pode, se disser.** O peso anterior, o novo, o motivo e quem decidiu ficam escritos. Sem isso, a conta só enfeita uma escolha já feita.
+
+</details>
+
+## Primeiro o critério, depois a proposta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/alvo.png){alt=""}
+
+**1. Critérios**\
+De três a quatro, verificáveis
+:::
+::: {}
+![](../midia/icones/balanca.png){alt=""}
+
+**2. Pesos**\
+Somam 100, com motivo
+:::
+::: {}
+![](../midia/icones/contrato.png){alt=""}
+
+**3. Propostas**\
+Só agora são lidas
+:::
+::: {}
+![](../midia/icones/lupa.png){alt=""}
+
+**4. Notas**\
+De 0 a 10, com a fonte
+:::
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**5. Teste**\
+Refazer com outro peso
+:::
+:::
+
+Definir o que importa antes de listar as alternativas é o **pensamento orientado a valores** (KEENEY, 1992).
+
+::: {.destaque .decisao}
+**Por que a ordem importa?** Quem escolhe o critério depois de ler as propostas tende a escolher o que favorece a preferida.
+:::
+
+## Do critério vago ao verificável
+
+| Critério vago | Versão verificável | Escala, escrita antes |
+|---|---|---|
+| "Boa proposta" | Preço anual comparado ao menor | menor = 9 · até 10% acima = 7 · até 15% = 6 |
+| "Agilidade" | Prazo para atender chamado, em horas | até 8 h = 9 · até 24 h = 7 · até 48 h = 5 |
+| "Confiável" | Atestados de serviço semelhante | 5 ou mais = 8 · 3 ou 4 = 7 · até 2 = 6 |
+| "Qualidade" | Garantia dos serviços, em dias | 180 ou mais = 8 · de 90 a 179 = 6 |
+
+::: {.destaque .conferido}
+**Teste de um bom critério:** outra pessoa, com o mesmo documento, chegaria à mesma nota.
+:::
+
+::: {.fonte}
+Escalas do caso fictício. Elaboração própria.
+:::
+
+## A matriz: multiplicar e somar
+
+::: {.destaque}
+No **modelo aditivo linear**, a nota de cada opção em cada critério é multiplicada pelo peso do critério, e os produtos são somados (DCLG, 2009, seção 4.7, tradução nossa).
+:::
+
+Proposta B: 0,40 × 6 + 0,25 × 9 + 0,20 × 8 + 0,15 × 8 = **7,45**
+
+::: {.numeros}
+::: {}
+**Proposta A**
+
+[6,95]{.numerao}
+
+forte no preço
+:::
+::: {.c-ok}
+**Proposta B**
+
+[7,45]{.numerao}
+
+vence com estes pesos
+:::
+::: {}
+**Proposta C**
+
+[6,85]{.numerao}
+
+no meio em quase tudo
+:::
+:::
+
+A soma só vale se os critérios forem **independentes**: não conte a mesma vantagem duas vezes.
+
+::: {.fonte}
+Fonte do método: DCLG (2009). Números do caso fictício.
+:::
+
+## Experimente: os pesos na sua mão {.palco background-color="#101a33"}
+{{< include _decidir-balanca.qmd >}}
+
+## Teste de sensibilidade
+
+::: {.lado}
+::: {}
+```{=html}
+<svg viewBox="0 0 640 340" role="img" style="width:100%;max-width:640px;height:auto" aria-label="Gráfico de linhas. Com o peso do preço entre 20 e 60, a nota da proposta B cai de 7,93 para 6,97, a da proposta A sobe de 6,27 para 7,63 e a da proposta C fica perto de 6,85. As linhas de A e B se cruzam em 48,6.">
+  <g stroke="currentColor" stroke-opacity=".18">
+    <path d="M60 30H560M60 95H560M60 160H560M60 225H560M60 290H560"/>
+  </g>
+  <g fill="currentColor" font-size="17" text-anchor="end">
+    <text x="50" y="36">8,0</text><text x="50" y="101">7,5</text><text x="50" y="166">7,0</text><text x="50" y="231">6,5</text><text x="50" y="296">6,0</text>
+  </g>
+  <g fill="currentColor" font-size="17" text-anchor="middle">
+    <text x="60" y="313">20</text><text x="185" y="313">30</text><text x="310" y="313">40</text><text x="435" y="313">50</text><text x="560" y="313">60</text>
+    <text x="310" y="336">peso do preço (em 100)</text>
+  </g>
+  <path d="M417 30V290" stroke="#ffb020" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+  <text x="411" y="48" fill="currentColor" font-size="18" font-weight="700" text-anchor="end">virada em 48,6</text>
+  <path d="M60 255L560 78" stroke="#7a46e0" stroke-width="6" fill="none"/>
+  <path d="M60 39L560 164" stroke="#0f9aa8" stroke-width="6" fill="none"/>
+  <path d="M60 186L560 173" stroke="#d6457f" stroke-width="5" fill="none" stroke-dasharray="12 6"/>
+  <g font-size="21" font-weight="800">
+    <text x="572" y="84" fill="#7a46e0">A 7,63</text>
+    <text x="572" y="163" fill="#0f9aa8">B 6,97</text>
+    <text x="572" y="190" fill="#d6457f">C 6,90</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+**Sensibilidade:** refazer a conta mudando o peso principal, com os outros na mesma proporção.
+
+Mostra se a **ordem** das opções **muda** (DCLG, 2009, seção 6.2.14).
+:::
+:::
+
+::: {.destaque .decisao}
+**Se a vencedora muda** dentro de uma faixa plausível, a devolutiva diz isso, qual peso foi adotado e quem o escolheu.
+:::
+
+::: {.fonte}
+Notas do caso fictício. Elaboração própria.
+:::
+
+## Peso não é "importância" no abstrato
+
+O peso reflete **quanto as opções diferem** e **quanto isso importa** (DCLG, 2009, seção 6.2).
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/escudo.png){alt=""}
+
+**Todas com 90 dias de garantia**
+
+A garantia dá a mesma nota a todas. Com qualquer peso, a ordem não muda.
+:::
+::: {.c-pessoa}
+![](../midia/icones/moedas.png){alt=""}
+
+**Preços a R\$ 200 de distância**
+
+Preço é "importante", mas aqui decide pouco.
+:::
+::: {.c-violeta}
+![](../midia/icones/balanca.png){alt=""}
+
+**Preços a R\$ 56 mil**
+
+A diferença é grande. O peso precisa refletir o que ela significa.
+:::
+:::
+
+::: {.destaque .decisao}
+**Na prática:** antes de fixar o peso, pergunte: "trocar a pior opção pela melhor neste critério vale quanto, comparado aos outros?"
+:::
+
+## Atenção: o peso que vem depois
+
+::: {.destaque .atencao}
+**O erro:** ver o resultado, não gostar e ajustar o peso "até ficar certo".
+
+**Por que engana:** a planilha continua exata. Só que agora ela **justifica** a preferência em vez de testá-la.
+:::
+
+::: {.versus}
+::: {.lado-risco}
+**Ajuste escondido**
+
+"O preço sempre valeu 35."
+
+Ninguém consegue refazer o caminho.
+:::
+::: {.lado-ok}
+**Ajuste declarado**
+
+"Mudei preço de 40 para 35 em razão do chamado urgente de março. Com 40 também vence B."
+
+Outra pessoa confere.
+:::
+:::
+
+::: {.fonte}
+Exemplo fictício. Elaboração própria.
+:::
+
+## O primeiro número puxa a resposta
+
+Uma roleta sorteava um número diante das pessoas. Depois, elas estimavam a porcentagem de países africanos na ONU (TVERSKY; KAHNEMAN, 1974).
+
+::: {.numeros}
+::: {.c-pessoa}
+**A roleta parou em 10**
+
+[25%]{.numerao}
+
+estimativa mediana
+:::
+::: {.c-risco}
+**A roleta parou em 65**
+
+[45%]{.numerao}
+
+estimativa mediana
+:::
+:::
+
+É a **ancoragem**: parte-se de um valor inicial e ajusta-se pouco. Pagar pela resposta certa não eliminou o efeito.
+
+::: {.destaque .decisao}
+**Na compra:** se a primeira coisa que você vê é o preço de um fornecedor, os demais viram "caro" ou "barato" em relação a ele. Escreva a escala **antes**.
+:::
+
+## Quando a máquina opina
+
+::: {.cartoes}
+::: {.c-risco}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Viés de automação**
+
+Com ajuda imperfeita, a pessoa deixa de ver o que o sistema não apontou e segue o que ele indicou errado (PARASURAMAN; MANZEY, 2010).
+:::
+::: {.c-violeta}
+![](../midia/icones/bolha.png){alt=""}
+
+**Concordância**
+
+Assistentes tendem a responder o que combina com a opinião de quem pergunta (SHARMA et al., 2023).
+:::
+::: {.c-pessoa}
+![](../midia/icones/folha.png){alt=""}
+
+**Texto que opina**
+
+Com 1.506 pessoas, um assistente de escrita que tomava partido mudou o que elas escreveram e declararam pensar (JAKESCH et al., 2023).
+:::
+:::
+
+::: {.destaque .atencao}
+**"A proposta B é a melhor, não é?"** Essa pergunta já entrega a resposta que você espera.
+:::
+
+## Como se defender
+
+| Risco | Em vez disto | Faça isto |
+|---|---|---|
+| Ancoragem | Pedir nota com a proposta preferida já na frente | Escrever critério e escala antes |
+| Concordância | "A B é melhor, certo?" | "Aponte o ponto mais fraco de cada proposta, com a cláusula" |
+| Automação | Aceitar o ranking pronto | Refazer à mão a conta da vencedora |
+| Texto que opina | Pedir que a máquina escreva a recomendação | Escrever a sua frase antes de pedir revisão |
+
+::: {.destaque .conferido}
+Treinamento e aviso **não bastam** para eliminar o viés de automação (PARASURAMAN; MANZEY, 2010). Por isso a conferência vira **passo do processo**, e não boa intenção.
+:::
+
+::: {.fonte}
+Quadro: elaboração própria.
+:::
+
+## Quem responde?
+
+::: {.destaque .decisao}
+"O agente público responderá pessoalmente por suas decisões ou opiniões técnicas em caso de dolo ou erro grosseiro." (BRASIL, 1942, art. 28)
+:::
+
+::: {.destaque}
+O titular pode pedir **revisão** de decisões tomadas **unicamente** com base em tratamento automatizado de dados pessoais que afetem seus interesses (BRASIL, 2018, art. 20).
+:::
+
+No setor público, a motivação também precisa mostrar a adequação da medida **em face das alternativas** (BRASIL, 1942, art. 20, parágrafo único). A matriz registra justamente isso.
+
+::: {.frase}
+[A máquina calcula.]{.maquina} [Uma pessoa decide e assina.]{.pessoa}
+:::
+
+## A devolutiva assinada
+
+::: {.fluxo}
+::: {}
+**1. Pergunta**\
+O que foi decidido e o que ficou fora
+:::
+::: {}
+**2. Exame**\
+Documentos e de onde vêm os números
+:::
+::: {}
+**3. Análise**\
+Cada ponto ligado a um critério
+:::
+::: {.c-ok}
+**4. Conclusão**\
+A recomendação e o teste de sensibilidade
+:::
+::: {.c-pessoa}
+**5. Assinatura**\
+Cargo e o que a IA fez
+:::
+:::
+
+::: {.destaque}
+**Exemplo de conclusão:** "Recomendo a proposta B (7,45). A vantagem depende do preço valer até 48,6 em 100; acima disso, vence a A. O peso 40 foi fixado pela diretoria antes da abertura das propostas."
+:::
+
+**Declaração de uso:** "A ferramenta organizou o texto e conferiu a soma. As notas e a recomendação são minhas."
+
+::: {.fonte}
+Elaboração própria.
+:::
+
+## Desafio: a sua matriz
+
+Três consultorias (fictícias) querem redesenhar o processo de compras. Baixe a [pasta do desafio](../desafios/decidir.zip) e descompacte.
+
+1. Leia **só** `edital.txt`. Escreva os critérios, pesos e escalas em `matriz.csv` (uma linha por critério e proposta, campos separados por ponto e vírgula).
+2. Depois abra `propostas.txt` e dê as notas, com o trecho que sustenta cada uma.
+3. Preencha `devolutiva.md`.
+4. Rode `conferir.py`, pedindo ao agente: "execute conferir.py e mostre a saída".
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` termina em "Confere". Ele refaz a soma e o teste de sensibilidade e compara com o que você escreveu. Se o peso muda a vencedora, a devolutiva precisa dizer.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Critério | Aspecto pelo qual as opções são comparadas |
+| Escala | Regra, escrita antes, que converte um dado em nota |
+| Peso | Quanto a diferença entre as opções naquele critério vale na decisão |
+| Soma ponderada | Soma de peso vezes nota em todos os critérios |
+| Sensibilidade | Refazer a conta com outros pesos para ver se a ordem muda |
+| Ancoragem | Estimativa presa ao primeiro valor apresentado |
+| Viés de automação | Confiar na indicação do sistema mesmo quando ela falha |
+| Devolutiva | Resposta escrita com análise, recomendação e assinatura |
+
+## Referências
+
+```{=html}
+<style>.referencias a { overflow-wrap: anywhere; }</style>
+```
+
+::: {.referencias}
+BRASIL. **Decreto-Lei nº 4.657, de 4 de setembro de 1942**. Lei de Introdução às Normas do Direito Brasileiro. Brasília, DF: Presidência da República, 1942. Disponível em: <https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm>. Acesso em: 24 dez. 2026.
+
+BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: <https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm>. Acesso em: 24 dez. 2026.
+
+DEPARTMENT FOR COMMUNITIES AND LOCAL GOVERNMENT (DCLG). **Multi-criteria analysis**: a manual. London: DCLG, 2009. Disponível em: <https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/7612/1132618.pdf>. Acesso em: 24 dez. 2026.
+
+JAKESCH, Maurice *et al*. Co-writing with opinionated language models affects users' views. *In*: CHI CONFERENCE ON HUMAN FACTORS IN COMPUTING SYSTEMS, 2023. **Proceedings** [...]. New York: ACM, 2023. Disponível em: <https://arxiv.org/abs/2302.00560>. Acesso em: 24 dez. 2026.
+
+KEENEY, Ralph L. **Value-focused thinking**: a path to creative decisionmaking. Cambridge, MA: Harvard University Press, 1992.
+
+PARASURAMAN, Raja; MANZEY, Dietrich H. Complacency and bias in human use of automation: an attentional integration. **Human Factors**, v. 52, n. 3, p. 381-410, 2010. DOI: 10.1177/0018720810376055.
+
+SHARMA, Mrinank *et al*. **Towards understanding sycophancy in language models**. [*S. l.*]: arXiv, 2023. Disponível em: <https://arxiv.org/abs/2310.13548>. Acesso em: 24 dez. 2026.
+
+TVERSKY, Amos; KAHNEMAN, Daniel. Judgment under uncertainty: heuristics and biases. **Science**, v. 185, n. 4157, p. 1124-1131, 1974.
+:::

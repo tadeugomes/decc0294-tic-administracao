@@ -1,0 +1,437 @@
+---
+title: "Prever, e até onde"
+subtitle: "Errar menos não é o mesmo que errar mais barato"
+title-slide-attributes:
+  data-background-image: ../midia/capas/prever.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/prever.jpg){.capa fig-alt="Esferas de duas cores separadas por uma linha de corte dourada."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/prever.html){.botao}
+:::
+
+## Quem vai cancelar? {#o-caso}
+
+O Grão do Porto (fictício) é um clube de café por assinatura. Quer descobrir quem está para sair e oferecer um desconto **antes**.
+
+::: {.numeros}
+::: {}
+**Assinantes na base**
+
+[800]{.numerao}
+:::
+::: {.c-risco}
+**Cancelaram**
+
+[151]{.numerao}
+:::
+::: {.c-pessoa}
+**Promessa do fornecedor**
+
+[84,5%]{.numerao}
+
+de acerto
+:::
+:::
+
+::: {.destaque .decisao}
+A proposta diz que o modelo "acerta 84,5% dos casos". **Você contrataria com essa informação?** Os dados estão em [assinantes.csv](../dados/prever/assinantes.csv).
+:::
+
+::: {.fonte}
+Fonte: dados fictícios deste capítulo.
+:::
+
+## Quanto acerta quem não faz nada? {.pergunta background-color="#101a33"}
+
+Um "modelo" de uma linha só: **ninguém vai cancelar**. Testado nos mesmos clientes, que percentual de acerto ele tem?
+
+::: {.cartoes}
+::: {}
+**A.** Perto de 20%
+:::
+::: {}
+**B.** Perto de 50%
+:::
+::: {}
+**C.** Perto de 76%
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**C: 76,0%.** Dos 200 clientes do teste, 152 ficaram. Quem aposta sempre em "fica" acerta esses 152 e não encontra **nenhum** dos 48 que saíram. Os 84,5% só fazem sentido ao lado dos 76%.
+
+</details>
+
+## Experimente: onde cortar? {.palco background-color="#101a33"}
+
+{{< include _prever-limiar.qmd >}}
+
+## Prever é estimar o que não se viu
+
+::: {.fluxo style="font-size:.82em"}
+::: {}
+![](../midia/icones/banco.png){alt=""}
+
+**Casos passados**\
+com a resposta registrada: cancelou ou não
+:::
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Ajuste**\
+o programa procura o padrão que liga as colunas à resposta
+:::
+::: {}
+![](../midia/icones/modelo.png){alt=""}
+
+**Modelo**\
+dá uma nota de 0 a 1 a um caso novo
+:::
+::: {.c-pessoa}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Decisão**\
+alguém escolhe o que fazer com a nota
+:::
+:::
+
+::: {style="font-size:.86em"}
+Um programa **aprende** quando seu desempenho numa tarefa, medido por um critério, melhora com a experiência (MITCHELL, 1997). No Grão do Porto, a resposta a prever (o **rótulo**) é "cancelou". As colunas usadas são meses de casa, entregas puladas, reclamações, pagamentos atrasados e gasto médio.
+:::
+
+::: {.destaque .decisao}
+**A nota não é a decisão.** Uma nota 0,30 diz que o caso se parece com outros em que cerca de 3 em 10 saíram. Ela não manda dar o desconto.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Treino e teste
+
+{{< include _prever-fig-divisao.qmd >}}
+
+O modelo aprende com **600** clientes. Os outros **200** ficam escondidos e servem só para medir o erro, como uma prova com questões que não caíram na lista.
+
+::: {.destaque .decisao}
+**Pergunte sempre:** o percentual prometido foi medido em casos que o modelo **já tinha visto**? Se foi, ele não diz nada sobre o cliente novo.
+:::
+
+::: {.fonte}
+Cada quadrado é um cliente, sorteado para um dos dois grupos. Elaboração própria.
+:::
+
+## Atenção: o modelo que decora
+
+Um segundo "modelo" faz o seguinte: para cada cliente, procura o **mais parecido** do treino e copia o que aconteceu com ele.
+
+::: {.numeros}
+::: {.c-ok}
+**Acerto no treino**
+
+[100%]{.numerao}
+
+ele reencontra o próprio cliente
+:::
+::: {.c-risco}
+**Acerto no teste**
+
+[75,0%]{.numerao}
+
+pior que apostar em "ninguém sai" (76,0%)
+:::
+:::
+
+::: {.destaque .atencao}
+**Sobreajuste** é decorar os casos vistos, inclusive o que neles era acaso. O mecanismo: com detalhes suficientes (aqui, o gasto em centavos), cada cliente do treino fica único, e a memória passa por aprendizado.
+:::
+
+::: {.fonte}
+Medidas sobre os dados fictícios deste capítulo.
+:::
+
+## A linha de base
+
+**Linha de base** é o resultado de uma regra que não exige modelo. É o mínimo que um projeto precisa superar, em acerto **e** em dinheiro.
+
+| Regra, nos 200 do teste | Acerto | Custo dos erros |
+|---|---:|---:|
+| Ninguém vai cancelar (não abordar) | 76,0% | R\$ 9.600 |
+| Abordar os 200 | 24% | R\$ 4.560 |
+| Modelo, corte em 0,5 | 84,5% | R\$ 5.690 |
+| Modelo, corte em 0,12 | 80,0% | R\$ 2.050 |
+
+::: {.destaque .decisao}
+**Leia de novo a terceira linha.** O modelo "de 84,5%" custa **mais caro** que simplesmente oferecer o desconto a todo mundo. O acerto, sozinho, não escolhe.
+:::
+
+::: {.fonte}
+Custo com R\$ 30 por desconto dado à toa e R\$ 200 por cliente perdido sem abordagem. Elaboração própria.
+:::
+
+## Quatro resultados possíveis
+
+```{=html}
+<svg viewBox="0 0 1160 380" role="img" aria-label="Matriz de confusão no corte 0,5: 20 alcançados, 28 falsos negativos, 3 falsos positivos, 149 deixados em paz" style="width:100%;height:auto;font-size:27px" fill="currentColor">
+  <g text-anchor="middle" font-weight="800"><text x="520" y="34">o modelo marcou "vai sair"</text><text x="930" y="34">o modelo não marcou</text></g>
+  <g font-weight="800"><text x="20" y="130">cancelou</text><text x="20" y="165" font-weight="400">48 clientes</text><text x="20" y="284">ficou</text><text x="20" y="319" font-weight="400">152 clientes</text></g>
+  <rect x="320" y="56" width="400" height="150" rx="18" fill="#0d8a6e"/><rect x="730" y="56" width="400" height="150" rx="18" fill="#c23a1e"/>
+  <rect x="320" y="216" width="400" height="150" rx="18" fill="#6b3bd1"/><rect x="730" y="216" width="400" height="150" rx="18" fill="#4b587c"/>
+  <g text-anchor="middle" fill="#fff"><g font-size="64" font-weight="800"><text x="520" y="130">20</text><text x="930" y="130">28</text><text x="520" y="290">3</text><text x="930" y="290">149</text></g>
+  <text x="520" y="174">verdadeiro positivo</text><text x="930" y="174">falso negativo: saiu sem aviso</text><text x="520" y="334">falso positivo: desconto à toa</text><text x="930" y="334">verdadeiro negativo</text></g>
+</svg>
+```
+
+A **matriz de confusão** cruza o que aconteceu com o que o modelo disse. O acerto é a diagonal: (20 + 149) ÷ 200 = 84,5%.
+
+::: {.fonte}
+Corte em 0,5, nos 200 clientes do teste. Elaboração própria.
+:::
+
+## Dois números que o acerto esconde
+
+::: {.versus}
+::: {}
+![](../midia/icones/alvo.png){alt=""}
+
+**Precisão**
+
+Dos que o modelo marcou, quantos saíram mesmo?
+
+No corte 0,5: 20 de 23 = **87%**.
+:::
+::: {.lado-risco}
+![](../midia/icones/lupa.png){alt=""}
+
+**Cobertura** (*recall*)
+
+Dos que saíram, quantos o modelo marcou?
+
+No corte 0,5: 20 de 48 = **42%**.
+:::
+:::
+
+O modelo quase não erra quando aponta alguém, e **deixa passar mais da metade** de quem sai. As duas medidas saem da matriz de confusão (FAWCETT, 2006).
+
+::: {.destaque .decisao}
+**Peça os dois números**, além do acerto. Um fornecedor pode mostrar só o que favorece.
+:::
+
+## Cada erro tem um preço
+
+::: {.versus}
+::: {.lado-violeta}
+![](../midia/icones/envelope.png){alt=""}
+
+**Falso positivo**
+
+Desconto para quem ia ficar.
+
+Custo: **R\$ 30**.
+:::
+::: {.lado-risco}
+![](../midia/icones/moedas.png){alt=""}
+
+**Falso negativo**
+
+Cliente que sai sem ter sido abordado.
+
+Custo: **R\$ 200** de margem perdida.
+:::
+:::
+
+Perder um cliente custa quase 7 vezes um desconto à toa. Vale marcar muita gente **em dúvida**.
+
+::: {.destaque}
+**Simplificação deste capítulo:** contamos só o custo dos erros e supomos que a abordagem segura quem ia sair. Na prática, parte sai mesmo com o desconto. Meça isso com um grupo abordado e outro não.
+:::
+
+::: {.destaque .decisao}
+**Quem diz quanto custa cada erro é a gestão**, não o programa. Escreva os dois valores antes de olhar o modelo.
+:::
+
+## O corte é uma decisão
+
+{{< include _prever-fig-custo.qmd >}}
+
+O **limiar** é a nota a partir da qual o cliente é abordado. Ele muda de 0,5 para **0,12**, o modelo continua o mesmo, e o custo cai de R\$ 5.690 para R\$ 2.050.
+
+::: {.destaque .decisao}
+Quando a nota representa bem a chance do evento, o corte de menor custo esperado é 30 ÷ (30 + 200) = **0,13** (ELKAN, 2001).
+:::
+
+::: {.fonte}
+Custo dos erros nos 200 clientes do teste, para cada limiar de 0,01 a 0,99. Elaboração própria.
+:::
+
+## O que muda quando o corte desce
+
+::: {.numeros}
+::: {}
+**Abordados**
+
+[23 → 78]{.numerao}
+:::
+::: {.c-ok}
+**Saídas alcançadas**
+
+[20 → 43]{.numerao}
+
+cobertura de 42% para 90%
+:::
+::: {.c-violeta}
+**Descontos à toa**
+
+[3 → 35]{.numerao}
+:::
+::: {.c-risco}
+**Saídas sem aviso**
+
+[28 → 5]{.numerao}
+:::
+:::
+
+O acerto **piora**, de 84,5% para 80,0%, e o resultado financeiro **melhora**: R\$ 7.550 a menos do que não agir.
+
+::: {.destaque .decisao}
+**Cuidado com o otimismo:** o corte de 0,12 foi escolhido olhando o próprio teste. Antes de contar com a economia, confira em clientes de outro período.
+:::
+
+::: {.fonte}
+Comparação dos cortes 0,5 e 0,12. Elaboração própria.
+:::
+
+## Atenção: a coluna que vem do futuro
+
+Alguém acrescenta à base a coluna `motivo_do_cancelamento`, e o acerto salta para perto de 100%.
+
+::: {.destaque .atencao}
+Essa coluna só é preenchida **depois** que o cliente sai. O modelo não previu: leu a resposta. Chama-se **vazamento** (KAUFMAN et al., 2012).
+:::
+
+::: {.fluxo}
+::: {}
+**Para cada coluna, pergunte**\
+em que dia ela passa a existir?
+:::
+::: {.c-ok}
+**Antes da decisão**\
+entregas puladas, reclamações
+:::
+::: {.c-risco}
+**Depois do desfecho**\
+motivo da saída, data do último acesso
+:::
+:::
+
+::: {.destaque .decisao}
+**Resultado bom demais é motivo de auditoria**, e não de comemoração.
+:::
+
+## Até onde a previsão vai
+
+::: {.cartoes style="font-size:.8em"}
+::: {.c-risco}
+![](../midia/icones/moedas.png){alt=""}
+
+**O preço muda**
+
+O padrão aprendido era de outro preço.
+:::
+::: {.c-risco}
+![](../midia/icones/produto.png){alt=""}
+
+**Chega um concorrente**
+
+Sai gente que "nunca sairia".
+:::
+::: {.c-pessoa}
+![](../midia/icones/envelope.png){alt=""}
+
+**A própria ação age**
+
+Quem recebe desconto aprende a pedir desconto.
+:::
+::: {.c-violeta}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Público diferente**
+
+O modelo não viu gente como essa.
+:::
+:::
+
+::: {.destaque .decisao}
+Um modelo repete o passado com regularidade. **Marque uma data para medir o erro de novo** e diga quem decide desligá-lo.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Quando a decisão recai sobre uma pessoa
+
+::: {.destaque}
+"O titular dos dados tem direito a solicitar a revisão de decisões tomadas unicamente com base em tratamento automatizado de dados pessoais que afetem seus interesses" (BRASIL, 2018, art. 20).
+:::
+
+::: {.versus}
+::: {.lado-ok}
+**Oferecer um desconto**
+
+Efeito pequeno e favorável. Ainda assim, saiba explicar o critério.
+:::
+::: {.lado-risco}
+**Negar crédito ou renovação**
+
+Afeta o interesse da pessoa. Exige critério explicável e um caminho de revisão.
+:::
+:::
+
+::: {.destaque .decisao}
+**Antes de automatizar, escreva:** quem responde pela decisão, como a pessoa pede revisão e que colunas não podem entrar no modelo.
+:::
+
+## Desafio: escolha o corte
+
+Baixe a [pasta do desafio](../desafios/prever.zip): notas do modelo para 200 clientes de outro mês. Agora o desconto à toa custa **R\$ 60** e o cliente perdido, **R\$ 150**.
+
+1. Antes de calcular, anote: o corte deve subir ou descer em relação a 0,12?
+2. Peça o custo para os cortes de 0,05 a 0,95, de 0,05 em 0,05.
+3. Grave `resposta.csv` com as colunas `limiar`, `vp`, `fp`, `fn`, `vn` e `custo`, só com o corte escolhido.
+4. Peça: "execute conferir.py e mostre a saída".
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere". Acrescente três linhas suas: o que você diria à diretoria e quando mediria de novo.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Treino e teste | Casos para aprender; casos guardados para medir o erro |
+| Linha de base | Resultado de uma regra simples, sem modelo |
+| Sobreajuste | Decorar os casos vistos e errar nos novos |
+| Falso positivo, falso negativo | Alarme sem motivo; caso que passou sem alarme |
+| Precisão, cobertura | Acerto entre os marcados; parte dos casos encontrada |
+| Limiar | Nota a partir da qual se age |
+| Vazamento | Informação que só existe depois do desfecho |
+
+## Referências
+
+::: {.referencias style="overflow-wrap:anywhere"}
+BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: <https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm>. Acesso em: 24 dez. 2026.
+
+ELKAN, Charles. The foundations of cost-sensitive learning. *In*: INTERNATIONAL JOINT CONFERENCE ON ARTIFICIAL INTELLIGENCE, 17., 2001. **Proceedings** [...]. p. 973-977. Disponível em: <https://ijcai.org/proceedings/2001/133>. Acesso em: 24 dez. 2026.
+
+FAWCETT, Tom. An introduction to ROC analysis. **Pattern Recognition Letters**, v. 27, n. 8, p. 861-874, 2006. DOI: 10.1016/j.patrec.2005.10.010.
+
+KAUFMAN, Shachar *et al*. Leakage in data mining: formulation, detection, and avoidance. **ACM Transactions on Knowledge Discovery from Data**, v. 6, n. 4, p. 1-21, 2012. DOI: 10.1145/2382577.2382579.
+
+MITCHELL, Tom M. **Machine learning**. New York: McGraw-Hill, 1997.
+:::

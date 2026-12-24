@@ -1,0 +1,13 @@
+item;quantidade;fornecedor;preco_unitario
+Resma de papel A4;10;Alfa;27,90
+Resma de papel A4;10;Beta;26,50
+Resma de papel A4;10;Gama;29,00
+Toner de impressora;2;Alfa;189,00
+Toner de impressora;2;Beta;205,00
+Toner de impressora;2;Gama;178,00
+Cadeira de escritorio;4;Alfa;420,00
+Cadeira de escritorio;4;Beta;398,00
+Cadeira de escritorio;4;Gama;435,00
+Pasta arquivo;30;Alfa;3,20
+Pasta arquivo;30;Beta;3,80
+Pasta arquivo;30;Gama;2,90

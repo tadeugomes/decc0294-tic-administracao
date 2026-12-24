@@ -1,0 +1,421 @@
+---
+title: "Oficina: preparar o ambiente"
+subtitle: "Um agente, uma pasta e versões que se podem recuperar"
+title-slide-attributes:
+  data-background-image: ../midia/capas/oficina.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/oficina.jpg){.capa fig-alt="Um computador com uma conversa na tela, ao lado de uma pasta, uma caixa de ferramentas, um modelo de inteligência artificial e uma linha de versões salvas."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/oficina.html){.botao}
+:::
+
+## A planilha que encolheu {#o-caso}
+
+Bruno (caso fictício) pede ao agente: "arrume a planilha de cotações". O agente grava por cima do original.
+
+::: {.numeros}
+::: {}
+[30]{.numerao}
+
+linhas antes
+:::
+::: {.c-risco}
+[22]{.numerao}
+
+linhas depois
+:::
+::: {.c-risco}
+[0]{.numerao}
+
+cópias da versão anterior
+:::
+:::
+
+::: {.destaque .decisao}
+**Oito cotações sumiram.** O que precisava estar pronto antes do primeiro pedido?
+:::
+
+::: {.cartoes}
+::: {.c-ok}
+**Uma pasta só para o trabalho**
+:::
+::: {.c-ok}
+**Permissão antes de mudar**
+:::
+::: {.c-ok}
+**Versões salvas**
+:::
+:::
+
+::: {.fonte}
+Caso e números fictícios. Elaboração própria.
+:::
+
+## O agente pergunta antes de mudar um arquivo? {.pergunta background-color="#101a33"}
+
+Você instala o opencode, abre uma pasta e pede uma alteração, **sem configurar nada**. O que acontece?
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/bolha.png){alt=""}
+
+**A**
+
+Ele pergunta antes de cada mudança
+:::
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**B**
+
+Ele muda direto
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**B.** Na configuração de origem, o opencode **permite** as ações, com poucas exceções, como ler arquivos `.env`, que guardam senhas e chaves (OPENCODE, 2026c). Quem quer ser consultado precisa configurar.
+
+</details>
+
+## Instalar os dois programas
+
+::: {.versus}
+::: {}
+![](../midia/icones/modelo.png){alt=""}
+
+**opencode desktop**
+
+O agente, que lê e altera arquivos.
+
+1. Abra **opencode.ai/download**
+2. Baixe a versão do seu sistema
+3. Execute o instalador
+
+Windows (x64 e ARM64), macOS e Linux.
+:::
+::: {.lado-violeta}
+![](../midia/icones/banco.png){alt=""}
+
+**GitHub Desktop**
+
+O guardião das versões.
+
+1. Abra **desktop.github.com**
+2. Baixe e execute o instalador
+3. Entre em **File > Options > Accounts**
+
+Windows 10 de 64 bits ou mais novo; macOS 12 ou mais novo.
+:::
+:::
+
+::: {.fonte}
+Fontes: OpenCode (2026a) e GitHub (2026a, 2026b). Acesso em: 24 dez. 2026.
+:::
+
+::: {.destaque}
+A conta do GitHub é gratuita e pessoal: **você** cria a senha. Use o computador da empresa apenas com autorização para instalar programas.
+:::
+
+## Criar a pasta do projeto
+
+```{=html}
+<style>
+.of-janela { background: var(--folha, #ffffff); border: 2px solid #7f8db3; border-radius: 14px; overflow: hidden; line-height: 1.35; }
+.of-barra { background: #35446e; color: #ffffff; font-weight: 700; font-size: .75em; padding: .25em .8em; }
+.of-corpo { padding: .5em .9em; }
+.of-campo { border: 2px solid var(--linha, #c9d2ea); border-radius: 8px; padding: .05em .6em; margin: .15em 0 .45em; }
+@media (max-width: 600px) { div.sourceCode, pre.sourceCode { overflow-x: auto; max-width: 100%; } pre.sourceCode code.sourceCode { white-space: pre-wrap; } pre.sourceCode code.sourceCode > span { text-indent: 0; padding-left: 0; display: inline; } }
+.referencias a { overflow-wrap: anywhere; }
+.reveal pre code.sourceCode { font-size: 1.4em; line-height: 1.35; }
+.reveal .of-tabela table { font-size: .78em; margin-bottom: 0; }
+.of-botao { display: inline-block; background: #2a4bb8; color: #ffffff; font-weight: 700; border-radius: 8px; padding: .15em .8em; }
+</style>
+```
+
+**Repositório** é uma pasta cujo histórico de versões fica registrado. No GitHub Desktop, escolha **Create a New Repository on your Hard Drive**.
+
+::: {.lado}
+::: {}
+```{=html}
+<div class="of-janela">
+<div class="of-barra">Create a new repository (esquema)</div>
+<div class="of-corpo">
+<b>Name</b><div class="of-campo">oficina-compras</div>
+<b>Local path</b><div class="of-campo">Documentos</div>
+<span class="of-botao">Create repository</span>
+</div>
+</div>
+```
+:::
+::: {}
+- **Nome curto**, sem acento nem espaço
+- Um **local** que você encontre depois
+- **Uma pasta por projeto**, nunca Documentos inteira
+:::
+:::
+
+::: {.fonte}
+Esquema simplificado, não é captura de tela. Passos: GitHub (2026c).
+:::
+
+## Abrir a pasta no opencode
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Adicionar o projeto**\
+Em *Add project* ou *Open project*, escolha a pasta criada
+:::
+::: {}
+![](../midia/icones/modelo.png){alt=""}
+
+**2. Escolher o modelo**\
+Há modelos gratuitos, sem cadastro
+:::
+::: {.c-pessoa}
+![](../midia/icones/escudo.png){alt=""}
+
+**3. Conferir o que abriu**\
+Só a pasta do projeto, e não uma acima dela
+:::
+:::
+
+::: {.fonte}
+Fontes: OpenCode (2026b, 2026f). Os nomes de botões mudam entre versões.
+:::
+
+::: {.destaque .atencao}
+**Grátis com condições:** alguns modelos gratuitos usam o que você envia (OPENCODE, 2026e). **Só dados fictícios.**
+:::
+
+::: {.of-tabela}
+| Se acontecer | Faça |
+|---|---|
+| Aviso de limite de uso do modelo | Escolha outro modelo |
+| O agente não acha o arquivo | Confira a pasta aberta e o nome citado |
+| O programa falha | *Help > Export Logs* (OPENCODE, 2026g) |
+:::
+
+## Atenção: o padrão é permitir
+
+::: {.destaque .atencao}
+**O erro:** supor que o agente só mexe na pasta aberta e sempre pergunta. Pela configuração de origem, ele edita e executa **sem perguntar**, inclusive fora da pasta.
+:::
+
+Salve na pasta do projeto o arquivo `opencode.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ]
+}
+```
+
+`ask` manda perguntar: antes de **editar**, de **executar comandos** e de **sair da pasta**.
+
+::: {.fonte}
+Formato e regras: OpenCode (2026c). Depois de salvar, peça uma edição: se ele não perguntar, a regra não vale (versões antigas usam outro formato).
+:::
+
+## Experimente: aprovar ou recusar {.palco background-color="#101a33"}
+
+{{< include _oficina-permissao.qmd >}}
+
+## O primeiro pedido
+
+```{=html}
+<div class="of-janela">
+<div class="of-barra">Pedido ao agente</div>
+<div class="of-corpo">Leia <b>cotacoes.csv</b>. Para cada item, indique o fornecedor de menor preço unitário, multiplique pela quantidade e grave em <b>resumo.md</b> uma tabela com o total geral. <b>Não altere cotacoes.csv.</b></div>
+</div>
+```
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Arquivo de entrada**
+
+Citado pelo nome
+:::
+::: {}
+![](../midia/icones/alvo.png){alt=""}
+
+**Saída**
+
+Nome do arquivo e formato
+:::
+::: {.c-risco}
+![](../midia/icones/cadeado.png){alt=""}
+
+**Proibição**
+
+O que não pode mudar
+:::
+:::
+
+::: {.destaque}
+**Plan** examina e propõe sem editar o projeto; **Build** executa (OPENCODE, 2026d).
+:::
+
+::: {.fonte}
+Exemplo com dados fictícios. Elaboração própria.
+:::
+
+## Conferir e salvar a versão
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/lupa.png){alt=""}
+
+**1. Changes**\
+Veja o que mudou, linha a linha
+:::
+::: {}
+![](../midia/icones/balanca.png){alt=""}
+
+**2. Conferir**\
+Refaça à mão pelo menos uma conta
+:::
+::: {}
+![](../midia/icones/envelope.png){alt=""}
+
+**3. Summary**\
+Escreva o que mudou
+:::
+::: {.c-ok}
+![](../midia/icones/banco.png){alt=""}
+
+**4. Commit to main**\
+A versão fica gravada
+:::
+:::
+
+::: {.versus}
+::: {.lado-ok}
+**Resumo que informa**
+
+"Resumo das cotações, total conferido"
+:::
+::: {.lado-risco}
+**Resumo que não informa**
+
+"ajustes"
+:::
+:::
+
+::: {.destaque .decisao}
+**Deu errado e ainda não gravou?** Em *Changes*, a opção **Discard Changes** devolve o arquivo à última versão (GITHUB, 2026d).
+:::
+
+::: {.fonte}
+Passos: GitHub (2026d). Recomendações: elaboração própria.
+:::
+
+## Publicar uma cópia privada
+
+Clique em **Publish repository** e mantenha marcado **Keep this code private**. Depois de cada nova versão, clique em **Push origin** (GITHUB, 2026c).
+
+::: {.cartoes}
+::: {.c-risco}
+**Senhas e chaves**
+
+Nunca entram na pasta
+:::
+::: {.c-risco}
+**Dados de pessoas**
+
+Nomes com CPF, saúde, salário
+:::
+::: {.c-risco}
+**Documento da empresa**
+
+Só com autorização
+:::
+:::
+
+::: {.destaque .atencao}
+**Apagar depois não resolve:** o arquivo continua nas versões anteriores. Confira a pasta **antes** de gravar e publicar.
+:::
+
+## Desafio: primeiro trabalho salvo
+
+Baixe a [pasta do desafio](../desafios/oficina.zip) e copie os arquivos para o seu repositório.
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/banco.png){alt=""}
+
+**1. Gravar**\
+Versão "Arquivos iniciais"
+:::
+::: {}
+![](../midia/icones/bolha.png){alt=""}
+
+**2. Pedir**\
+O resumo das cotações
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**3. Conferir**\
+Uma conta à mão
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**4. Gravar**\
+Versão conferida
+:::
+:::
+
+::: {.destaque}
+**Critério de aceite:** peça "execute conferir.py" e obtenha "Confere". Ele verifica o original intacto, a regra de permissão, o total e as versões gravadas. No pedido de edição, o agente **deve ter perguntado**.
+:::
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Agente | Modelo com ferramentas para ler, gravar e executar |
+| Repositório | Pasta com histórico de versões |
+| Commit | Gravar uma versão, com um resumo do que mudou |
+| Push | Enviar as versões gravadas para a cópia remota |
+| Permissão | Regra que permite, nega ou manda perguntar |
+| Plan e Build | Agente que planeja; agente que executa |
+
+## Referências {.smaller}
+
+::: {.referencias}
+GITHUB. **Installing GitHub Desktop**. [*S. l.*]: GitHub Docs, [2026a]. Disponível em: <https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop>. Acesso em: 24 dez. 2026.
+
+GITHUB. **Authenticating to GitHub in GitHub Desktop**. [*S. l.*]: GitHub Docs, [2026b]. Disponível em: <https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/authenticating-to-github-in-github-desktop>. Acesso em: 24 dez. 2026.
+
+GITHUB. **Creating your first repository using GitHub Desktop**. [*S. l.*]: GitHub Docs, [2026c]. Disponível em: <https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop>. Acesso em: 24 dez. 2026.
+
+GITHUB. **Committing and reviewing changes to your project in GitHub Desktop**. [*S. l.*]: GitHub Docs, [2026d]. Disponível em: <https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop>. Acesso em: 24 dez. 2026.
+
+OPENCODE. **Download**. [*S. l.*]: OpenCode, [2026a]. Disponível em: <https://opencode.ai/download>. Acesso em: 24 dez. 2026.
+
+OPENCODE. **OpenCode**. [*S. l.*]: OpenCode, [2026b]. Disponível em: <https://opencode.ai/>. Acesso em: 24 dez. 2026.
+
+OPENCODE. **Permissions**. [*S. l.*]: OpenCode Docs, [2026c]. Disponível em: <https://opencode.ai/docs/permissions/>. Acesso em: 24 dez. 2026.
+
+OPENCODE. **Agents**. [*S. l.*]: OpenCode Docs, [2026d]. Disponível em: <https://opencode.ai/docs/agents/>. Acesso em: 24 dez. 2026.
+
+OPENCODE. **Models**. [*S. l.*]: OpenCode Docs, [2026e]. Disponível em: <https://opencode.ai/docs/console/models/>. Acesso em: 24 dez. 2026.
+
+OPENCODE. **Changelog**: desktop. [*S. l.*]: OpenCode, [2026f]. Disponível em: <https://opencode.ai/changelog?area=desktop>. Acesso em: 24 dez. 2026.
+
+OPENCODE. **Troubleshooting**. [*S. l.*]: OpenCode Docs, [2026g]. Disponível em: <https://opencode.ai/docs/troubleshooting/>. Acesso em: 24 dez. 2026.
+:::

@@ -1,0 +1,21 @@
+Atendimento de uma loja (dados fictícios)
+
+Volume: 800 pedidos por mês. Cada resposta do modelo lê 2.000 tokens e escreve 400 tokens.
+
+Preços fictícios por milhão de tokens:
+  modelo pequeno: entrada R$ 5,00;  saída R$ 30,00
+  modelo grande:  entrada R$ 25,00; saída R$ 150,00
+
+Fila de cada pedido (arquivo fila.csv, colunas id,destino):
+  destino "aprovacao": pedido de reembolso acima de R$ 100,
+                       ou pedido de reembolso de cliente com 2 ou mais reembolsos anteriores.
+  destino "rascunho":  todos os demais (o modelo redige, e a resposta é revista em lote).
+
+Passos do fluxo (arquivo fluxo.csv, colunas ordem,passo,quem,irreversivel):
+  quem:         programa, modelo ou pessoa
+  irreversivel: sim ou nao
+  O fluxo recebe o pedido, classifica, redige, aprova, paga e envia.
+  Todo passo irreversível vem depois de um passo de aprovação feito por uma pessoa.
+
+Custo mensal do modelo (arquivo custo.csv, colunas modelo,custo_mensal):
+  uma linha para o modelo pequeno e uma para o grande.

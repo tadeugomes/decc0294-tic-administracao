@@ -1,0 +1,13 @@
+id,tipo,valor,reembolsos_anteriores
+P01,segunda_via,0,0
+P02,reembolso,45,0
+P03,reembolso,320,0
+P04,troca,0,1
+P05,reembolso,100,0
+P06,reembolso,60,3
+P07,segunda_via,0,0
+P08,reembolso,101,1
+P09,troca,0,0
+P10,reembolso,80,2
+P11,reembolso,99,1
+P12,segunda_via,0,4

@@ -1,0 +1,87 @@
+```{=html}
+<style>
+#conferir-erros .sim-corpo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+@media (max-width: 600px) { #conferir-erros .sim-corpo { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<div class="sim" id="conferir-erros">
+  <div class="sim-corpo">
+    <div>
+      <strong>Relatório do agente</strong> <span style="color:var(--fraco)">(toque no que parece errado)</span>
+      <div id="conferir-frases" role="group" aria-label="Frases do relatório"></div>
+    </div>
+    <div style="border:2px solid var(--linha);border-radius:12px;padding:.4em .7em">
+      <strong>Fontes</strong>
+      <table data-quarto-disable-processing="true" style="font-size:.85em;margin:.3em 0;width:100%">
+        <thead><tr><th>Planilha</th><th style="text-align:right">out.</th><th style="text-align:right">nov.</th></tr></thead>
+        <tbody>
+          <tr><td>Vendas (R$)</td><td style="text-align:right">112.500</td><td style="text-align:right">128.400</td></tr>
+          <tr><td>Pedidos</td><td style="text-align:right">540</td><td style="text-align:right">600</td></tr>
+          <tr><td>Devoluções</td><td style="text-align:right">15</td><td style="text-align:right">18</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:.82em;line-height:1.3;border-left:6px solid var(--ok);padding-left:.6em"><strong>Lei nº 8.078/1990, art. 49:</strong> o consumidor pode desistir do contrato "no prazo de 7 dias", quando a compra é feita fora do estabelecimento.</div>
+    </div>
+  </div>
+  <div class="sim-acoes"><button type="button" id="conferir-ver">Conferir marcações</button><button type="button" id="conferir-de-novo">Recomeçar</button><span id="conferir-placar" aria-live="polite"></span></div>
+</div>
+<p class="fonte">Simulação com relatório e planilha fictícios. O trecho da lei é o texto oficial (BRASIL, 1990). Elaboração própria.</p>
+<script>
+(function () {
+  const frases = [
+    { t: "As vendas de novembro somaram R$ 128.400.", errada: false, porque: "Está na planilha." },
+    { t: "A alta sobre outubro foi de 12%.", errada: true, porque: "128.400 ÷ 112.500 = 1,141: alta de 14,1%." },
+    { t: "O ticket médio de novembro foi de R$ 214.", errada: false, porque: "128.400 ÷ 600 = 214." },
+    { t: "As devoluções foram 3% dos pedidos.", errada: false, porque: "18 ÷ 600 = 3%." },
+    { t: "Na internet, o cliente tem 30 dias para desistir (art. 49).", errada: true, porque: "O art. 49 diz 7 dias." },
+    { t: "O número de pedidos cresceu 11,1%.", errada: false, porque: "60 ÷ 540 = 11,1%." }
+  ];
+  const raiz = document.getElementById("conferir-erros");
+  const caixa = raiz.querySelector("#conferir-frases"), placar = raiz.querySelector("#conferir-placar");
+  let visto = false;
+  const botoes = frases.map(f => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-pressed", "false");
+    b.style.cssText = "display:block;width:100%;text-align:left;border-radius:10px;margin:.25em 0;padding:.2em .7em;font-weight:400;color:inherit;border-color:var(--linha);line-height:1.3";
+    b.addEventListener("click", () => {
+      if (visto) return;
+      const marcado = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(marcado));
+      b.style.borderColor = marcado ? "var(--pessoa)" : "var(--linha)";
+      b.style.borderLeftWidth = marcado ? "10px" : "2px";
+    });
+    caixa.appendChild(b);
+    return b;
+  });
+  function comecar() {
+    visto = false;
+    placar.textContent = "";
+    frases.forEach((f, i) => {
+      botoes[i].textContent = f.t;
+      botoes[i].setAttribute("aria-pressed", "false");
+      botoes[i].style.borderColor = "var(--linha)";
+      botoes[i].style.borderLeftWidth = "2px";
+    });
+  }
+  raiz.querySelector("#conferir-ver").addEventListener("click", () => {
+    if (visto) return;
+    visto = true;
+    let achados = 0, falsos = 0;
+    frases.forEach((f, i) => {
+      const b = botoes[i], marcado = b.getAttribute("aria-pressed") === "true";
+      if (marcado && f.errada) achados++;
+      if (marcado && !f.errada) falsos++;
+      b.style.borderColor = f.errada ? "var(--risco)" : "var(--ok)";
+      b.style.borderLeftWidth = "10px";
+      const s = document.createElement("strong");
+      s.style.cssText = "display:block;font-size:.85em;color:var(" + (f.errada ? "--risco" : "--ok") + ")";
+      s.textContent = (f.errada ? "Errada. " : "Certa. ") + f.porque;
+      b.appendChild(s);
+    });
+    placar.textContent = "Erros achados: " + achados + " de 2. Marcações indevidas: " + falsos + ".";
+  });
+  raiz.querySelector("#conferir-de-novo").addEventListener("click", comecar);
+  comecar();
+})();
+</script>
+```

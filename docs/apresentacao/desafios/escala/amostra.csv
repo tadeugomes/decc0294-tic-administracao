@@ -1,0 +1,41 @@
+id,canal,texto
+D0009,site,"Marcaram o pedido 2954 como entregue, mas nada chegou."
+D0011,site,O estorno do pedido 6662 não apareceu depois de 12 dias.
+D0013,site,A cor do item do pedido 8856 é diferente da foto.
+D0016,site,O estorno do pedido 5240 não apareceu depois de 20 dias.
+D0017,site,Transferiram meu contato entre 13 setores sem resposta.
+D0019,site,O rastreio do pedido 5834 está parado há 5 dias.
+D0026,site,O rastreio do pedido 4797 está parado há 7 dias.
+D0030,site,Fui tratado com grosseria ao pedir uma informação.
+D0031,site,O pedido 5173 chegou com 18 dias de atraso.
+D0033,site,A caixa do pedido 6713 chegou amassada e aberta.
+D0035,site,A cor do item do pedido 6037 é diferente da foto.
+D0039,site,A caixa do pedido 4577 chegou amassada e aberta.
+D0040,site,O cupom não foi descontado na cobrança do pedido 6033.
+D0046,site,Fui tratado com grosseria ao pedir uma informação.
+D0052,site,A panela do pedido 1791 descascou no primeiro uso.
+D0054,site,Até hoje não recebi o pedido 6006.
+D0061,site,"Marcaram o pedido 1542 como entregue, mas nada chegou."
+D0067,site,A cor do item do pedido 1788 é diferente da foto.
+D0073,site,O rastreio do pedido 9032 está parado há 4 dias.
+D0078,site,A encomenda 8898 foi deixada no endereço errado.
+D0090,e-mail,Cancelei o pedido 9779 e a parcela continua sendo cobrada.
+D0093,e-mail,O cupom não foi descontado na cobrança do pedido 9834.
+D0103,e-mail,O produto do pedido 9969 veio com peça faltando.
+D0104,e-mail,Recebi respostas automáticas que não têm relação com a pergunta.
+D0110,e-mail,O pedido 2606 chegou com 3 dias de atraso.
+D0120,e-mail,O valor debitado no pedido 8297 é maior que o anunciado.
+D0121,e-mail,O liquidificador do pedido 1733 parou de funcionar em 4 dias.
+D0138,WhatsApp,diz entregue. entregue pra quem?
+D0144,WhatsApp,veio quebrado
+D0154,WhatsApp,nada do pedido 7297 ainda
+D0155,WhatsApp,o desconto sumiu na hora de pagar
+D0159,WhatsApp,entregaram no vizinho de novo
+D0160,WhatsApp,"14 dias esperando, parabens pela rapidez"
+D0179,WhatsApp,atendente muito grosso
+D0180,WhatsApp,o desconto sumiu na hora de pagar
+D0182,WhatsApp,cade meu estorno?? ja falei com 3 atendentes
+D0186,WhatsApp,cobraram 2x e ninguem resolve
+D0187,WhatsApp,nao é nada igual a foto
+D0195,WhatsApp,"que atendimento maravilhoso, so o robo fala"
+D0200,WhatsApp,"13 dias esperando, parabens pela rapidez"
