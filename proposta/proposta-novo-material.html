@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposta do novo material</title>
+<meta name="claude:search" content="Proposta didática para um livro e apresentação em Quarto sobre tecnologia, dados e IA na gestão. Traz a nova divisão de capítulos, exemplos de tela, uma demonstração interativa de janela de contexto e o plano de cenas em Blender.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* cor indica quem age: azul máquina, âmbar pessoa, coral risco, verde conferido */
+:root{--fundo:#eef1f4;--folha:#fff;--tinta:#14213d;--fraco:#55617a;--linha:#d3d9e3;
+--maquina:#2f5bea;--pessoa:#e09a12;--risco:#d9482b;--ok:#0f8a74;
+--titulo:'Bricolage Grotesque','Segoe UI',sans-serif;--texto:'Source Sans 3','Segoe UI',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fundo:#0f1628;--folha:#18213a;--tinta:#e8ecf6;--fraco:#a3aec6;--linha:#2d3857;--maquina:#7b9bff;--pessoa:#f4b63f;--risco:#ff7a5c;--ok:#3cc7ac;color-scheme:dark}}
+:root[data-theme="dark"]{--fundo:#0f1628;--folha:#18213a;--tinta:#e8ecf6;--fraco:#a3aec6;--linha:#2d3857;--maquina:#7b9bff;--pessoa:#f4b63f;--risco:#ff7a5c;--ok:#3cc7ac;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:18px/1.55 var(--texto)}
+main{max-width:980px;margin:0 auto;padding:40px 20px 80px}
+h1,h2,h3{font-family:var(--titulo);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,58px);font-weight:800}
+h2{font-size:30px;margin:56px 0 14px}
+h3{font-size:20px;margin:22px 0 8px}
+p{max-width:68ch;margin:10px 0}
+ul,ol{padding-left:22px;max-width:72ch}li{margin:5px 0}
+.lead{font-size:21px;color:var(--fraco)}
+.folha{background:var(--folha);border:1px solid var(--linha);border-radius:10px;padding:20px}
+.grade{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.rolo{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--folha);min-width:620px}
+th,td{border:1px solid var(--linha);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--titulo);font-weight:600}
+.parte td{background:color-mix(in srgb,var(--maquina) 12%,var(--folha));font-family:var(--titulo);font-weight:600}
+.tela{aspect-ratio:16/10;background:var(--folha);border:1px solid var(--linha);border-radius:10px;padding:5%;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.tela b{font-family:var(--titulo);font-size:clamp(20px,3vw,28px);line-height:1.1}
+.tela p{margin:0;font-size:15px}
+.tela.doc{justify-content:flex-start;font-size:14px}
+.tela.doc b{font-size:20px}
+.faixa{display:flex;flex-wrap:wrap;gap:8px}
+.faixa span{border:2px solid;border-radius:6px;padding:2px 10px;font-weight:700;font-size:14px}
+.m{color:var(--maquina)}.h{color:var(--pessoa)}.r{color:var(--risco)}.v{color:var(--ok)}
+.cap{font-size:14px;color:var(--fraco);margin-top:6px}
+.controles{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}
+.controles label{display:flex;gap:6px;align-items:center;cursor:pointer}
+input[type=range]{width:220px;accent-color:var(--maquina)}
+svg{display:block;width:100%;height:auto;max-height:380px}
+#estado{font-weight:700}
+.fluxo{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.fluxo div{flex:1 1 140px;background:var(--folha);border:1px solid var(--linha);border-top:5px solid var(--maquina);border-radius:8px;padding:10px 12px;font-size:16px}
+.fluxo div.p{border-top-color:var(--pessoa)}
+.fluxo strong{display:block;font-family:var(--titulo)}
+.rec{border:2px solid var(--maquina)}
+pre{background:var(--folha);border:1px solid var(--linha);border-radius:8px;padding:14px;overflow-x:auto;font-size:14px}
+a{color:var(--maquina)}
+:focus-visible{outline:3px solid var(--pessoa);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Um livro que também é a aula</h1>
+<p class="lead">Proposta para refazer o material: uma única fonte em Quarto, lida como livro e projetada como apresentação, sem datas, sem tempos de aula e sem notas para o professor, organizada para servir a várias disciplinas.</p>
+
+<h2>O que muda</h2>
+<div class="rolo"><table>
+<tr><th>Hoje</th><th>Proposta</th></tr>
+<tr><td>15 decks em HTML, com o padrão visual da UFMA repetido em 558 slides</td><td>Um livro com capítulos independentes e identidade própria. A marca de cada instituição entra por um arquivo de configuração</td></tr>
+<tr><td>A explicação é texto em cartões</td><td>Cada conceito começa por uma cena ou um experimento que o aluno manipula, e o texto explica o que ele viu</td></tr>
+<tr><td>A IA aparece no módulo 3, e os agentes entram como assunto adicional</td><td>Modelo e agente abrem o livro. Conferir e proteger viram capítulos do núcleo</td></tr>
+<tr><td>Instalação, telas de programa e versões misturadas aos conceitos</td><td>Conceitos nos capítulos. Ferramentas na oficina e dados que mudam num apêndice</td></tr>
+<tr><td>Preso a uma turma de Administração e a um semestre</td><td>Núcleo comum, exemplos por área e trilhas que escolhem capítulos</td></tr>
+</table></div>
+
+<h2>A mesma fonte, três saídas</h2>
+<div class="fluxo">
+<div class="p"><strong>Um arquivo por capítulo</strong>Escrito uma vez, em Quarto (.qmd)</div>
+<div><strong>Livro na web</strong>Busca, sumário, referências cruzadas e glossário</div>
+<div><strong>Apresentação</strong>Os mesmos trechos, um por tela, com rolagem ou avanço</div>
+<div><strong>Edição por área</strong>Troca só os exemplos: Administração, Direito, Contábeis</div>
+</div>
+<p>Testei a montagem no Quarto 1.8.25 deste computador, com um capítulo de amostra: o livro, a apresentação e a variação de exemplo por área saíram do mesmo arquivo. Livro e apresentação precisam de perfis de configuração separados. A saída em PDF ainda não foi testada.</p>
+<div class="grade">
+<figure style="margin:0"><div class="tela doc">
+<span class="cap">Capítulo 4 · Delegar</span>
+<b>A mesa tem tamanho limitado</b>
+<p>Tudo o que o modelo lê para responder precisa caber na <strong>janela de contexto</strong>: instruções, conversa e arquivos.</p>
+<p>Numa análise de edital, anexar as três propostas inteiras pode deixar de fora a planilha de critérios.</p>
+<p class="h"><strong>Decisão:</strong> o que entra, o que é resumido e o que fica na pasta.</p>
+</div><figcaption class="cap">Leitura: o trecho no livro.</figcaption></figure>
+<figure style="margin:0"><div class="tela">
+<b>A mesa tem tamanho limitado</b>
+<p style="font-size:18px">Tudo o que o modelo lê precisa caber na <strong>janela de contexto</strong>.</p>
+<div class="faixa"><span class="m">instruções</span><span class="m">conversa</span><span class="m">edital</span><span class="r">planilha fora</span></div>
+<p class="h" style="font-size:18px"><strong>O que você deixaria de fora?</strong></p>
+</div><figcaption class="cap">Projeção: o mesmo trecho em uma tela.</figcaption></figure>
+</div>
+
+<h2>Explicar mexendo</h2>
+<p>Exemplo do tipo de tela proposto. Marque o que vai para o modelo e mude o tamanho da janela.</p>
+<div class="folha">
+<div class="controles" id="itens"></div>
+<div class="controles"><label for="cap">Tamanho da janela <input type="range" id="cap" min="20" max="120" step="5" value="60"> <span id="capv"></span></label></div>
+<svg id="mesa" viewBox="0 75 700 245" role="img" aria-label="Blocos de conteúdo empilhados sobre a mesa; o que não cabe fica fora"></svg>
+<p id="estado" aria-live="polite"></p>
+<p class="cap">Desenho feito no navegador, com tamanhos ilustrativos em milhares de tokens. No livro, a mesa seria uma maquete renderizada no Blender. Elaboração própria.</p>
+</div>
+
+<h2>Linguagem visual</h2>
+<p>Uma maquete: um mundo pequeno em 3D, com os mesmos objetos em todos os capítulos. A folha é um arquivo, o bloco é uma ferramenta, a mesa é o contexto. A cor diz quem age.</p>
+<div class="faixa"><span class="m">Azul: a máquina faz</span><span class="h">Âmbar: a pessoa decide</span><span class="r">Coral: risco</span><span class="v">Verde: conferido</span></div>
+<p>A cor vem sempre acompanhada de rótulo, para quem não a distingue.</p>
+
+<h3>Onde o Blender entra, e onde não entra</h3>
+<p>3D só quando a relação espacial é o próprio conteúdo. Gráfico de dados nunca em 3D, porque a perspectiva distorce a comparação.</p>
+<div class="rolo"><table>
+<tr><th>Cena</th><th>Capítulo</th><th>Formato</th></tr>
+<tr><td>A esteira de tokens: o modelo escolhe a próxima peça entre candidatas</td><td>2</td><td>Animação Blender</td></tr>
+<tr><td>Mapa de significados: palavras próximas ficam perto</td><td>2</td><td>Maquete que o aluno gira (GLB)</td></tr>
+<tr><td>A oficina do agente: ler, agir, observar, pedir permissão</td><td>3</td><td>Animação Blender</td></tr>
+<tr><td>A mesa de trabalho: o que cabe no contexto</td><td>4</td><td>Blender mais controle interativo</td></tr>
+<tr><td>A carta com instrução escondida</td><td>7</td><td>Animação Blender</td></tr>
+<tr><td>Chaves que se encaixam: junção de tabelas</td><td>8</td><td>Animação Blender</td></tr>
+<tr><td>O mesmo dado com dois eixos</td><td>9</td><td>Gráfico interativo, sem 3D</td></tr>
+<tr><td>A balança da decisão: mudar pesos troca o vencedor</td><td>12</td><td>Interativo</td></tr>
+</table></div>
+<p>As cenas são geradas por scripts Python do Blender guardados no repositório, o que permite refazer e reaproveitar os objetos. Cada vídeo tem uma imagem fixa para o PDF e para quem pede menos movimento, e a explicação está escrita na mesma tela.</p>
+
+<h2>Como é um capítulo</h2>
+<div class="fluxo">
+<div><strong>1. Caso</strong>Um problema de trabalho reconhecível</div>
+<div class="p"><strong>2. Preveja</strong>O aluno aposta antes de ver</div>
+<div><strong>3. Cena</strong>Animação ou experimento</div>
+<div><strong>4. Conceito</strong>Definição com fonte e exemplo da área</div>
+<div class="p"><strong>5. Decisão</strong>O que o resultado muda na gestão</div>
+<div class="p"><strong>6. Desafio</strong>Entrega com critério que se confere</div>
+</div>
+<p>Atravessam todos os capítulos quatro perguntas, do modelo de fluência em IA de Dakan e Feller: o que delegar, como descrever o pedido, como julgar o resultado e quem responde por ele.</p>
+
+<h2>Nova distribuição do conteúdo</h2>
+<div class="rolo"><table>
+<tr><th>Cap.</th><th>Capítulo</th><th>O que reúne</th><th>Vem do módulo</th></tr>
+<tr class="parte"><td colspan="4">Parte 1 · Entender a máquina</td></tr>
+<tr><td>1</td><td>Trabalho, tarefas e agentes</td><td>Transformação digital medida por tarefa, o que um agente já executa</td><td>1</td></tr>
+<tr><td>2</td><td>Como um modelo de linguagem funciona</td><td>Tokens, treinamento, raciocínio antes da resposta, imagem e voz, por que erra</td><td>3</td></tr>
+<tr><td>3</td><td>Do chat ao agente</td><td>Ferramentas, arquivos, ciclo de ação, permissões, uso do computador, quando não usar</td><td>2, 4, 9</td></tr>
+<tr class="parte"><td colspan="4">Parte 2 · Trabalhar com agentes</td></tr>
+<tr><td>4</td><td>Delegar: contexto, instruções e habilidades</td><td>Do pedido ao ambiente: AGENTS.md, memória, skills, divisão em etapas</td><td>3, 4</td></tr>
+<tr><td>5</td><td>Conferir: erro, fonte e teste</td><td>Alucinação, fonte oficial, casos de teste para avaliar o que o agente faz</td><td>3, 6, 10, novo</td></tr>
+<tr><td>6</td><td>Conectar e automatizar</td><td>API, MCP, fluxo repetível, ponto de conferência humana, custo e escolha do modelo</td><td>4, 9, novo</td></tr>
+<tr><td>7</td><td>Proteger</td><td>Dado pessoal e LGPD, instrução escondida em documento, fraude com voz e imagem, incidente</td><td>12</td></tr>
+<tr class="parte"><td colspan="4">Parte 3 · Dados como evidência</td></tr>
+<tr><td>8</td><td>Do registro à consulta</td><td>Origem, qualidade, tabela, chave e junção</td><td>5, 7</td></tr>
+<tr><td>9</td><td>Explorar e mostrar</td><td>Perfil da base, ausentes, atípicos, gráfico e painel</td><td>6, 8</td></tr>
+<tr><td>10</td><td>Prever, e até onde</td><td>Aprendizado de máquina, erro do modelo, quando exigir explicação</td><td>11</td></tr>
+<tr><td>11</td><td>Ler em escala</td><td>Documentos longos, comparação de fontes, análise qualitativa</td><td>10</td></tr>
+<tr class="parte"><td colspan="4">Parte 4 · Decidir e construir</td></tr>
+<tr><td>12</td><td>Decidir com critério e assinar</td><td>Matriz, sensibilidade, contratos, editais, devolutiva</td><td>13</td></tr>
+<tr><td>13</td><td>Do processo ao produto</td><td>Critério de aceite, construção com agente, teste com usuário</td><td>14</td></tr>
+<tr><td>14</td><td>Integrar e apresentar</td><td>Portfólio e defesa do que foi feito</td><td>15</td></tr>
+<tr class="parte"><td colspan="4">Apêndices</td></tr>
+<tr><td>A</td><td>Oficina</td><td>Instalar e usar opencode e GitHub Desktop, organizar a pasta</td><td>2</td></tr>
+<tr><td>B</td><td>Estado atual</td><td>Modelos, preços, limites e normas, cada um com fonte e data de acesso</td><td>novo</td></tr>
+</table></div>
+<p>Os nomes e as versões de modelos ficam só no apêndice B. Numa busca feita em dezembro de 2026, as fontes já divergiam sobre quais eram os mais recentes, e um capítulo que os cita envelhece em semanas.</p>
+
+<h2>Várias disciplinas</h2>
+<div class="rolo"><table>
+<tr><th>Trilha</th><th>Capítulos</th></tr>
+<tr><td>TIC aplicada à Administração (DECC0294)</td><td>Apêndice A e capítulos 1 a 14: cabe nos 15 encontros depois da abertura</td></tr>
+<tr><td>IA no trabalho, curso curto</td><td>1 a 7</td></tr>
+<tr><td>Dados para decisão</td><td>2, 5 e 8 a 12</td></tr>
+</table></div>
+<p>Cronograma, pesos de nota e datas ficam no programa de cada disciplina, fora do livro. O verificador de texto que já existe passa a recusar menção a encontro, minutos, semestre e nome de versão de modelo nos capítulos.</p>
+
+<h2>Três caminhos considerados</h2>
+<div class="grade">
+<div class="folha rec"><h3 style="margin-top:0">A. Livro e apresentação da mesma fonte <span class="m">(recomendo)</span></h3><p>Recursos nativos do Quarto, testados. Exige escrever cada trecho curto o bastante para caber numa tela.</p></div>
+<div class="folha"><h3 style="margin-top:0">B. Só apresentações com rolagem</h3><p>Mais simples e idêntico na leitura e na projeção. Perde busca, sumário geral e referência entre capítulos.</p></div>
+<div class="folha"><h3 style="margin-top:0">C. Livro com botão de apresentar</h3><p>Uma página só, com as duas vistas. Depende de programação própria, que precisa de manutenção a cada versão do Quarto.</p></div>
+</div>
+<p>Redecorar os decks atuais ficou de fora: muda a aparência e mantém a ordem dos assuntos e a explicação em cartões.</p>
+
+<h2>Primeiro passo: um capítulo piloto</h2>
+<p>Construir o capítulo 3, "Do chat ao agente", completo: texto, apresentação, duas cenas em Blender e um experimento interativo. Ele define o visual, o tom e o esforço dos outros treze. Os decks atuais continuam publicados até o livro substituí-los.</p>
+<ul>
+<li>O Blender não está instalado neste computador. O piloto usa a versão 5.2 LTS, que precisa ser baixada.</li>
+<li>Como o livro serve a várias disciplinas, proponho um repositório próprio, separado do repositório da DECC0294.</li>
+<li>O título do livro fica em aberto.</li>
+</ul>
+</main>
+<script>
+const itens=[["Instruções",10,true],["Conversa anterior",15,true],["Edital",30,true],["Três propostas",45,false],["Planilha de critérios",10,true]];
+const NS="http://www.w3.org/2000/svg",svg=document.getElementById("mesa"),cap=document.getElementById("cap");
+const caixa=document.getElementById("itens");
+itens.forEach((it,i)=>{const l=document.createElement("label");l.innerHTML=`<input type="checkbox" id="i${i}" ${it[2]?"checked":""}> ${it[0]} (${it[1]} mil)`;caixa.appendChild(l);l.firstChild.onchange=desenha});
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;svg.appendChild(e);return e}
+function bloco(x,y,h,cor){const w=110,d=34;
+ el("polygon",{points:`${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}`,style:`fill:var(${cor})`});
+ el("polygon",{points:`${x},${y} ${x+d},${y-18} ${x+w+d},${y-18} ${x+w},${y}`,style:`fill:var(${cor});filter:brightness(1.25)`});
+ el("polygon",{points:`${x+w},${y} ${x+w+d},${y-18} ${x+w+d},${y+h-18} ${x+w},${y+h}`,style:`fill:var(${cor});filter:brightness(.72)`})}
+function desenha(){
+ svg.textContent="";const c=+cap.value;document.getElementById("capv").textContent=c+" mil";
+ el("polygon",{points:"20,300 90,262 470,262 400,300",style:"fill:var(--linha)"});
+ el("rect",{x:20,y:300,width:380,height:12,style:"fill:var(--fraco)"});
+ let usado=0,y=300,fy=300;const fora=[];
+ itens.forEach((it,i)=>{if(!document.getElementById("i"+i).checked)return;const h=Math.max(22,it[1]*1.6);
+  if(usado+it[1]<=c){usado+=it[1];y-=h;bloco(150,y-6,h-3,"--maquina");el("text",{x:300,y:y+h/2-6,style:"fill:var(--tinta);font:600 15px var(--texto)"},it[0])}
+  else{fora.push(it[0]);fy-=h;bloco(490,fy-6,h-3,"--risco");el("text",{x:490,y:fy-28,style:"fill:var(--risco);font:700 14px var(--texto)"},it[0]+": fora")}});
+ const e=document.getElementById("estado");
+ e.className=fora.length?"r":"v";
+ e.textContent=fora.length?`Ficou de fora: ${fora.join(", ")}. A resposta será dada sem esse conteúdo.`:`Tudo coube: ${usado} mil de ${c} mil.`;
+}
+cap.oninput=desenha;desenha();
+</script>
+</body>
+</html>
