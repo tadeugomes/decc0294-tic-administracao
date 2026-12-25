@@ -3056,7 +3056,7 @@
     "href": "capitulos/atividades.html#como-funciona-cada-laboratório",
     "title": "Apêndice B — Atividades práticas com o opencode",
     "section": "",
-    "text": "1. Prever\nVocê anota o que espera\n\n\n\n2. Pedir\nO opencode escreve e executa o código\n\n\n\n3. Conferir\nVocê compara com a previsão e refaz uma conta\n\n\n\n4. Registrar\nregistro.md, conferir.py e versão gravada\n\n\n\nUm repositório para tudo: crie laboratorio-ia no GitHub Desktop e copie para dentro dele a pasta de cada atividade. Abra no opencode só a pasta da atividade.",
+    "text": "1. Prever\nVocê anota o que espera\n\n\n\n2. Pedir\nO opencode escreve e executa o código\n\n\n\n3. Conferir\nVocê compara com a previsão e refaz uma conta\n\n\n\n4. Registrar\nregistro.md, conferir.py e versão gravada\n\n\n\nUm repositório para tudo: crie laboratorio-ia no GitHub Desktop e copie para dentro dele a pasta de cada atividade. Abra no opencode só a pasta da atividade.\n\n\nCota gratuita: se aparecer Free usage limit reached, o limite dos modelos gratuitos acabou, e trocar de um gratuito para outro pode não resolver. Retome mais tarde ou conecte um provedor com conta própria.",
     "crumbs": [
       "Apêndices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Atividades práticas com o opencode</span>"
