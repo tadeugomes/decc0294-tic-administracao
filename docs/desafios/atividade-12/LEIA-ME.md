@@ -15,4 +15,5 @@ diretoria vai investir no problema mais citado.
    "Atividade 12: arquivos iniciais".
 2. Abra no opencode **só esta pasta** e siga a página da atividade.
 3. Não altere `comentarios.csv` nem `palavras-chave.txt`.
-4. No fim, peça "execute conferir.py e mostre a saída" e grave a versão "Atividade 12: conferida".
+4. No fim, grave a versão "Atividade 12: conferida" e peça "execute conferir.py e mostre a saída".
+   Se ele apontar falhas, corrija, grave de novo e repita.

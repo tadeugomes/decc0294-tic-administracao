@@ -239,21 +239,21 @@ As candidaturas quase não sobem; o gasto sobe.
 Três CSV, os SVG e os programas
 :::
 ::: {.c-pessoa}
-![](../midia/icones/lupa.png){alt=""}
-
-**Conferir**\
-"execute conferir.py e mostre a saída"
-:::
-::: {.c-ok}
 ![](../midia/icones/banco.png){alt=""}
 
 **Gravar**\
 Versão `Atividade 10: conferida`
 :::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Conferir**\
+"execute conferir.py e mostre a saída"
+:::
 :::
 
 ::: {.destaque}
-**Critério de aceite:** o `conferir.py` responde "Confere". Grave a segunda versão e execute de novo. O título e a recomendação não são julgados por programa.
+**Critério de aceite:** o `conferir.py` responde "Confere". Ele pede duas versões: grave antes de conferir. O título e a recomendação não são julgados por programa.
 :::
 
 ::: {.destaque .decisao}

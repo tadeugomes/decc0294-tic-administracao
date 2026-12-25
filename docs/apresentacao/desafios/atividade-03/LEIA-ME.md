@@ -7,5 +7,6 @@ e não um modelo como os que escrevem nos aplicativos. Os passos completos estã
 2. No GitHub Desktop, grave a versão "Atividade 03: arquivos iniciais".
 3. Abra no opencode a pasta `atividade-03`.
 4. Faça os cinco testes. Em `registro.md`, escreva `Previ:` antes de rodar e `Vi:` depois.
-5. Peça ao agente: "execute conferir.py e mostre a saída".
-6. Grave a versão "Atividade 03: conferida".
+5. Grave a versão "Atividade 03: modelo pronto". O `conferir.py` pede duas versões.
+6. Peça ao agente: "execute conferir.py e mostre a saída".
+7. Grave a versão "Atividade 03: conferida".

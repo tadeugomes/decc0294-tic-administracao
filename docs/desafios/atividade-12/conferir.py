@@ -27,6 +27,11 @@ def ler(nome, colunas):
                   for linha in csv.DictReader(texto, delimiter=separador)]
     except (OSError, csv.Error):
         return None, [f"Não consegui ler {nome}. Peça ao agente que o grave de novo, como CSV em UTF-8."]
+    for coluna in colunas:  # aceita "concordancia_%" ou "kappa_cohen" como cabeçalho
+        parecidas = [k for k in linhas[0] if k and k.startswith(coluna)]
+        if coluna not in linhas[0] and len(parecidas) == 1:
+            for linha in linhas:
+                linha[coluna] = linha.pop(parecidas[0])
     faltam = [c for c in colunas if c not in linhas[0]]
     if faltam:
         return None, [f"Em {nome} faltam as colunas: {', '.join(faltam)}."]

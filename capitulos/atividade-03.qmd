@@ -232,6 +232,8 @@ Responde **NÃO CONSTA**, porque a regra foi programada.
 
 Na pasta: `modelo.py`, os cinco arquivos `.csv` que ele grava e o `registro.md` com os cinco testes.
 
+Antes de conferir, grave `Atividade 03: modelo pronto`: o `conferir.py` pede duas versões.
+
 ::: {.pedido}
 ```{.default code-line-numbers="false"}
 Execute conferir.py e mostre a saída.

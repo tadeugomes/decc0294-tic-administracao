@@ -83,7 +83,7 @@ C02;1;;10;recusa km;nao
 
 ::: {.pedido}
 ```{.default code-line-numbers="false"}
-Crie testar.py. Ele lê casos.csv e testa a função calcular(km, pedagio) de regra.py, passando os dois textos como estão. A função devolve ok, total, precisa_aprovacao e mensagem; na recusa, a mensagem começa por "Quilômetros:" ou "Pedágio:". Confira precisa_aprovacao só na versão 2. Escreva uma linha por caso, com o id e PASSOU ou FALHOU, na tela e no arquivo indicado ao executar, em UTF-8. Sem regra.py, todos falham. Não crie regra.py. Execute: testar.py antes.txt
+Crie testar.py. Ele lê casos.csv e testa a função calcular(km, pedagio) de regra.py, passando os dois textos como estão. A função devolve ok, total, precisa_aprovacao e mensagem. Se esperado é "recusa km" ou "recusa pedagio", o caso passa quando ok é False e a mensagem começa por "Quilômetros:" ou "Pedágio:", conforme o campo; senão, quando ok é True e total é igual ao esperado. Só na versão 2, compare precisa_aprovacao com aprovacao. Escreva uma linha por caso, com o id e PASSOU ou FALHOU, na tela e no arquivo indicado ao executar, em UTF-8. Sem regra.py, todos falham. Não crie regra.py, nem para experimentar. Execute: testar.py antes.txt
 ```
 :::
 
@@ -138,14 +138,14 @@ A **validação sintática** confere o formato do dado; a **semântica**, se o v
 
 ::: {.pedido}
 ```{.default code-line-numbers="false"}
-Crie produto.py: ao ser executado, abre no navegador uma página em http://localhost:8014, só para este computador (127.0.0.1), com os campos quilômetros e pedágio, uma instrução de uso e o botão Calcular. Use a função de regra.py, sem repetir a regra. Só biblioteca padrão. Não execute: eu vou executar.
+Crie produto.py: ao ser executado, abre no navegador uma página em http://localhost:8014, só para este computador (127.0.0.1), com os campos quilômetros e pedágio, uma instrução de uso e o botão Calcular; o total aparece em reais, como R$ 96,00. Importe a função com from regra import calcular, sem repetir a regra. Só biblioteca padrão. Não execute: eu vou executar.
 ```
 :::
 
 Execute **você**: num terminal aberto na pasta, `python produto.py` (no Windows, digite `cmd` na barra de endereço da pasta). Para desligar, feche a janela.
 
 ::: {.destaque .conferido}
-**Confira:** 80 e 0 → R\$ 96,00. Campo vazio, "onze" e 0 km → aviso com o nome do campo. Quais são de formato e qual é de sentido?
+**Confira:** 80 e 0 → R\$ 96,00. Campo vazio, "onze" e 0 km → aviso com o nome do campo. Quais são de formato e qual é de sentido? **Se der erro:** copie a mensagem e peça ao agente que corrija só o `produto.py`.
 :::
 
 ## Teste 5: outra pessoa

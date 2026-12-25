@@ -201,7 +201,7 @@ Peça a consulta **antes** de executar: quem assina o número é quem o entrega,
 
 ::: {.pedido}
 ```{.default code-line-numbers="false"}
-Escreva, sem executar, total.py com sqlite3: total das compras por região, da maior para a menor, sem perder nem repetir compras; compra sem cadastro entra como sem cadastro. Explique SELECT, FROM, LEFT JOIN, GROUP BY e ORDER BY e diga quantas linhas espera. Depois que eu aprovar, execute, grave resultado.csv com as colunas regiao, compras, total e mostre ao lado o resultado da junção sem DISTINCT.
+Escreva, sem executar, total.py com sqlite3: total das compras por região, da maior para a menor, sem perder nem repetir compras; compra sem cadastro entra como sem cadastro. Explique SELECT, FROM, LEFT JOIN, GROUP BY e ORDER BY e diga quantas linhas espera. Quando eu responder "Pode executar", execute, grave resultado.csv com as colunas regiao, compras, total e mostre ao lado o resultado da junção sem DISTINCT.
 ```
 :::
 
@@ -265,21 +265,21 @@ eram 2.100
 `contagens.csv`, `sem-par.csv`, `resultado.csv` e os programas
 :::
 ::: {.c-pessoa}
-![](../midia/icones/lupa.png){alt=""}
-
-**Conferir**\
-Peça: "execute conferir.py e mostre a saída"
-:::
-::: {.c-ok}
 ![](../midia/icones/banco.png){alt=""}
 
 **Gravar**\
 Versão `Atividade 09: conferida`
 :::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Conferir**\
+Peça: "execute conferir.py e mostre a saída"
+:::
 :::
 
 ::: {.destaque}
-**Critério de aceite:** o `conferir.py` responde "Confere". A primeira conferência pede a segunda versão: grave e execute de novo.
+**Critério de aceite:** o `conferir.py` responde "Confere". Ele pede duas versões: grave antes de conferir.
 :::
 
 ::: {.destaque .decisao}

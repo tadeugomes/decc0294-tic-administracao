@@ -190,7 +190,7 @@ Leia só livro-de-codigos.md e amostra.csv. Classifique cada linha da amostra em
 
 ::: {.pedido}
 ```{.default code-line-numbers="false"}
-Escreva concordancia.py e execute. Nos ids de pessoa.csv, compare pessoa.csv, regra.csv e agente.csv: pares pessoa_regra, pessoa_agente e regra_agente. Grave concordancia.csv (par, concordancia em %, kappa de Cohen). Depois liste os desacordos entre pessoa e agente, com o texto de amostra.csv.
+Escreva concordancia.py e execute. Nos ids de pessoa.csv, compare pessoa.csv, regra.csv e agente.csv: pares pessoa_regra, pessoa_agente e regra_agente. Grave concordancia.csv com o cabeçalho par,concordancia,kappa (concordância em %; kappa de Cohen). Depois liste os desacordos entre pessoa e agente, com o texto de amostra.csv.
 ```
 :::
 
@@ -270,21 +270,21 @@ Com regra.csv e comentarios.csv, por programa e sem imprimir textos, conte os co
 Livro, os CSV e os programas
 :::
 ::: {.c-pessoa}
-![](../midia/icones/lupa.png){alt=""}
-
-**Conferir**\
-"execute conferir.py e mostre a saída"
-:::
-::: {.c-ok}
 ![](../midia/icones/banco.png){alt=""}
 
 **Gravar**\
 Versão `Atividade 12: conferida`
 :::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Conferir**\
+"execute conferir.py e mostre a saída"
+:::
 :::
 
 ::: {.destaque}
-**Critério de aceite:** o `conferir.py` responde "Confere", já com a segunda versão gravada.
+**Critério de aceite:** o `conferir.py` responde "Confere". Ele pede duas versões: grave antes de conferir.
 :::
 
 ::: {.destaque .decisao}

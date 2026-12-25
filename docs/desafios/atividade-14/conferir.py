@@ -207,7 +207,9 @@ def conferir_pagina(falhas):
     if texto is None:
         falhas.append("Falta produto.py, que abre a página no navegador.")
         return
-    if not re.search(r"^\s*(from\s+regra\s+import|import\s+regra)\b", texto, re.M):
+    importa = re.search(r"^\s*(from\s+regra\s+import|import\s+regra)\b", texto, re.M)
+    carrega = "regra.py" in texto and "exec_module" in texto  # também vale carregar o arquivo pelo caminho
+    if not (importa or carrega) or re.search(r"^\s*def\s+calcular\b", texto, re.M):
         falhas.append("produto.py precisa usar a função de regra.py, sem repetir a regra.")
     if "127.0.0.1" not in texto or "0.0.0.0" in texto:
         falhas.append("produto.py: a página deve atender só este computador (endereço 127.0.0.1).")

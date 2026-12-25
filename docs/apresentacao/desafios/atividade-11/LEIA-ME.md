@@ -17,4 +17,5 @@ Uma ligação de confirmação custa R$ 20. Um horário que fica vazio custa R$ 
    "Atividade 11: arquivos iniciais".
 2. Abra no opencode **só esta pasta** e siga a página da atividade.
 3. Não altere os arquivos CSV originais.
-4. No fim, peça "execute conferir.py e mostre a saída" e grave a versão "Atividade 11: conferida".
+4. No fim, grave a versão "Atividade 11: conferida" e peça "execute conferir.py e mostre a saída".
+   Se ele apontar falhas, corrija, grave de novo e repita.

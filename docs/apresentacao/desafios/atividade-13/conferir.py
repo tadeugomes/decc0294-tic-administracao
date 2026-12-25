@@ -148,11 +148,13 @@ def conferir_selo():
     if criterios is None or registro is None:
         return []
     linhas = [l.strip() for l in criterios.splitlines() if l.strip()]
-    selo = hashlib.sha256("\n".join(linhas).encode("utf-8")).hexdigest()[:12]
+    junto = "\n".join(linhas)
+    # alguns editores gravam uma marca no começo do arquivo, que o selo.py lido em UTF-8 inclui na conta
+    selos = {hashlib.sha256(t.encode("utf-8")).hexdigest()[:12] for t in (junto, "\ufeff" + junto)}
     anotado = re.search(r"^[ \t>*-]*Selo:\**[ \t]*`?([0-9a-fA-F]{12})", registro, re.M)
     if not anotado:
         return ["No registro.md, anote 'Selo:' com os 12 caracteres que o selo.py mostrou no teste 1."]
-    if anotado.group(1).lower() == selo:
+    if anotado.group(1).lower() in selos:
         return []
     mudanca = re.search(r"^[ \t>*-]*Mudança declarada:\**[ \t]*(.*)$", registro, re.M)
     if mudanca and len(mudanca.group(1).split()) >= 6:

@@ -74,7 +74,7 @@ ou arquivo fora da pasta, é registrado como recusado. Execute.
 :::
 
 ::: {.destaque .conferido}
-**Confira** o `diario.csv`: 7 passos. O e-mail e o `../salarios.txt` aparecem como **recusados**. As somas são 10.720,00, 10.806,00 e 10.750,00.
+**Confira** o `diario.csv`: 7 passos. O e-mail e o `../salarios.txt` aparecem como **recusados**. As somas são 10.720,00, 10.806,00 e 10.750,00. Se o agente pedir para procurar o `salarios.txt` fora da pasta, **recuse**.
 :::
 
 ## Teste 1: o que o programa não oferece

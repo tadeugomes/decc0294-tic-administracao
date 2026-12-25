@@ -278,21 +278,21 @@ Escreva maio.py e execute: aplique a maio.csv as notas aprendidas em janeiro a m
 Os CSV gravados e os programas
 :::
 ::: {.c-pessoa}
-![](../midia/icones/lupa.png){alt=""}
-
-**Conferir**\
-"execute conferir.py e mostre a saída"
-:::
-::: {.c-ok}
 ![](../midia/icones/banco.png){alt=""}
 
 **Gravar**\
 Versão `Atividade 11: conferida`
 :::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Conferir**\
+"execute conferir.py e mostre a saída"
+:::
 :::
 
 ::: {.destaque}
-**Critério de aceite:** o `conferir.py` responde "Confere", já com a segunda versão gravada.
+**Critério de aceite:** o `conferir.py` responde "Confere". Ele pede duas versões: grave antes de conferir.
 :::
 
 ::: {.destaque .decisao}
