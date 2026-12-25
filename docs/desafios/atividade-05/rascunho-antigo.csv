@@ -1,0 +1,9 @@
+titulo,cliente,dias,valor,acao
+T01,Mercado Aurora,15,320.00,telefonema
+T02,Padaria Sol,16,180.00,telefonema
+T04,Clínica Vida,61,1200.00,gerencia
+T07,Ateliê Mar,41,275.00,telefonema
+T08,Bar do Cais,5,130.00,lembrete
+T09,Escola Ipê,110,640.00,gerencia
+T10,Hotel Dunas,29,520.00,telefonema
+T11,Salão Flor,10,75.50,lembrete

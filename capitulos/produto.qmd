@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/produto.jpg){.capa fig-alt="Folhas e engrenagens de um processo seguem até um celular com a primeira versão de um produto, usado por outra pessoa."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/produto.html){.botao}
+[Atividade prática](atividade-14.qmd){.botao}
 :::
 
 ## O mapa que só uma pessoa sabe fazer {#o-caso}

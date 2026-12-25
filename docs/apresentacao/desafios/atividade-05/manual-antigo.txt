@@ -1,0 +1,19 @@
+Manual de cobrança, versão de 2023 (substituída; dados fictícios)
+
+1. Apresentação
+Este manual orientava a equipe financeira no acompanhamento dos clientes com pagamentos em atraso.
+Ele foi substituído pelas regras em vigor, mas continua guardado na pasta para consulta histórica.
+
+2. Faixas de atraso usadas na época
+Lembrete por e-mail para atrasos de até 30 dias.
+Telefonema para atrasos de 31 a 90 dias.
+Encaminhamento à gerência para atrasos acima de 90 dias.
+
+3. Modelo de mensagem usado na época
+"Prezado cliente, verificamos em nosso sistema um valor em aberto. Caso o pagamento já tenha sido
+feito, desconsidere este aviso. Permanecemos à disposição para qualquer esclarecimento."
+
+4. Orientações gerais
+Registrar cada contato na planilha da equipe, com data, nome de quem atendeu e o combinado.
+Não cobrar em fins de semana. Tratar o cliente pelo nome. Evitar expressões que soem como ameaça.
+Guardar os comprovantes enviados por e-mail na pasta do cliente, com o número do título no nome.

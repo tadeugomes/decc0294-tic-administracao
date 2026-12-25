@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/integrar.jpg){.capa fig-alt="Peças coloridas de um projeto se juntam numa pasta, examinada por uma lupa e marcada como conferida."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/integrar.html){.botao}
+[Atividade prática](atividade-15.qmd){.botao}
 :::
 
 ## Dois projetos, o mesmo problema {#o-caso}

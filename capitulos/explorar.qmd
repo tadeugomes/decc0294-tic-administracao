@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/explorar.jpg){.capa fig-alt="Uma lupa sobre uma nuvem de pontos, ao lado de um gráfico de barras."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/explorar.html){.botao}
+[Atividade prática](atividade-10.qmd){.botao}
 :::
 
 ## Qual transportadora renovar? {#o-caso}

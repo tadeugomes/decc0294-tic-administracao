@@ -1,0 +1,265 @@
+---
+title: "Atividade 10: antes da média"
+subtitle: "Laboratório do capítulo Explorar e mostrar"
+title-slide-attributes:
+  data-background-image: ../midia/capas/explorar.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/explorar.jpg){.capa fig-alt="Uma lupa sobre uma nuvem de pontos, ao lado de um gráfico de barras."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-10.html){.botao}
+[Ler o capítulo](explorar.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+```{=html}
+```
+
+| Conceito do capítulo | O que você verá no código |
+|---|---|
+| Média e mediana | Cada uma aponta uma consultoria diferente |
+| Dispersão e atípicos | Quartis e a regra das 1,5 amplitude |
+| Desenhar antes de concluir | Um ponto por vaga, gerado por código |
+| Eixo cortado | O fator de distorção medido nas barras |
+| Título-conclusão | Um gráfico que afirma o que mostra |
+
+::: {.destaque .decisao}
+**O caso:** uma empresa (fictícia) vai renovar só uma consultoria de recrutamento, **Andiroba** ou **Cajueiro**. O combinado é preencher cada vaga em até **40 dias**. São 20 vagas de cada.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo style="font-size:.86em"}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Copiar**\
+Baixe a [pasta da atividade](../desafios/atividade-10.zip) e coloque `atividade-10` em `laboratorio-ia`
+:::
+::: {}
+![](../midia/icones/banco.png){alt=""}
+
+**2. Gravar**\
+Versão `Atividade 10: arquivos iniciais`
+:::
+::: {.c-pessoa}
+![](../midia/icones/escudo.png){alt=""}
+
+**3. Abrir**\
+No opencode, abra **só** a pasta `atividade-10`
+:::
+:::
+
+::: {.versus}
+::: {}
+**vagas.csv**
+
+Uma linha é uma vaga preenchida: `vaga`, `consultoria` e `dias`.
+:::
+::: {.lado-violeta}
+**mensal.csv**
+
+Candidaturas e gasto com anúncios, em R\$ mil, de janeiro a junho.
+:::
+:::
+
+::: {.destaque}
+Escreva `Previ:` no `registro.md` **antes** de cada pedido e `Vi:` depois. Os programas gravam arquivos; os gráficos saem em **SVG**, que abre no navegador.
+:::
+
+## Teste 1: média e mediana
+
+A **média** é a soma dividida pela quantidade. A **mediana** é o valor do meio da lista em ordem: trocar o maior por outro ainda maior não a muda (TUKEY, 1977).
+
+::: {.destaque .decisao}
+**Preveja:** a consultoria de menor **média** é também a de menor **mediana**?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva resumo.py, só com a biblioteca padrão, e execute. Para cada consultoria de vagas.csv, grave resumo.csv com consultoria, media, mediana. Depois, só na memória, troque o maior valor de cada uma por 300 e mostre a média e a mediana antes e depois.
+```
+:::
+
+| | Média, em dias | Mediana, em dias |
+|---|---|---|
+| Andiroba | 30,65 | **21,5** |
+| Cajueiro | **29,1** | 28 |
+
+::: {.destaque .conferido}
+**Confira:** a média favorece a Cajueiro; a mediana, a Andiroba. Com 300 no lugar de 96, a média da Andiroba vai a 40,85 e a mediana **fica em 21,5**.
+:::
+
+## Teste 2: dispersão
+
+**Quartis** cortam a lista ordenada em quatro partes. A distância entre o primeiro e o terceiro é a **amplitude interquartil**; é **atípico** o valor a mais de 1,5 amplitude da caixa (TUKEY, 1977).
+
+::: {.destaque .decisao}
+**Preveja:** qual consultoria passa mais vezes dos 40 dias?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva dispersao.py e execute. Use statistics.quantiles com n=4 e method="inclusive". Grave dispersao.csv com consultoria, q1, q3, atipicos (quantos, pela regra de 1,5 amplitude) e acima_da_meta (vagas com mais de 40 dias). Mostre os atípicos e recalcule a média sem eles.
+```
+:::
+
+| | Metade central | Atípicos | Acima de 40 |
+|---|---|---|---|
+| Andiroba | 18 a 26 dias | 75, 88 e 96 | 3 vagas |
+| Cajueiro | 26 a 31 dias | 41 | 1 vaga |
+
+::: {.destaque .atencao}
+**Confira:** sem os atípicos, a média da Andiroba cai para 20,8 e **nenhuma vaga atrasa**. Atípico não é erro: antes de apagar, descubra de onde veio.
+:::
+
+## Teste 3: um ponto por vaga
+
+Números de resumo podem coincidir em formas muito diferentes: **desenhe antes de concluir** (ANSCOMBE, 1973). A posição numa escala comum é lida com mais precisão que o ângulo (CLEVELAND; McGILL, 1984).
+
+::: {.destaque .decisao}
+**Preveja:** no desenho, a Andiroba aparece como um grupo ou como dois?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva pontos.py, que gera pontos.svg sem bibliotecas: um círculo por vaga, com o atributo data-vaga e cx proporcional aos dias, na mesma escala para as duas consultorias, sem transform. Uma faixa para cada consultoria, valores iguais empilhados na vertical, uma linha vertical em 40 dias. Execute.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** abra `pontos.svg` no navegador. São 40 pontos. A Andiroba é um bloco apertado entre 14 e 30 dias e **três pontos soltos** depois de 70. A Cajueiro é um bloco único, com um ponto em 41. Conte os pontos à direita da linha.
+:::
+
+::: {.destaque}
+**Se der diferente:** o `conferir.py` diz se falta `data-vaga` ou se a posição não segue os dias.
+:::
+
+## Teste 4: o eixo cortado
+
+O **fator de distorção** é o efeito no desenho dividido pelo efeito nos dados (TUFTE, 1983).
+
+::: {.destaque .decisao}
+**Preveja:** as candidaturas foram de 620 em janeiro a 652 em junho. Com o eixo começando em 600, quanto a barra de junho parece maior?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva eixos.py e execute. De mensal.csv, gere eixo-zero.svg (eixo desde 0) e eixo-cortado.svg (desde 600), barras de candidaturas em rect com os atributos data-mes e height. Grave distorcao.csv com efeito_dados e efeito_desenho (em %, de janeiro a junho, o do desenho medido nas alturas cortadas) e fator.
+```
+:::
+
+::: {.numeros}
+::: {.c-ok}
+**Nos dados**
+
+[+ 5,2%]{.numerao}
+:::
+::: {.c-risco}
+**No desenho cortado**
+
+[+ 160%]{.numerao}
+:::
+::: {.c-risco}
+**Fator**
+
+[31]{.numerao}
+:::
+:::
+
+::: {.destaque .conferido}
+**Confira à mão:** (652 − 620) ÷ 620 = 5,2%. Cortadas em 600, as barras medem 20 e 52: (52 − 20) ÷ 20 = 160%.
+:::
+
+## Teste 5: título que diz a conclusão
+
+Um **título-conclusão** afirma o que o gráfico mostra, em vez de repetir o nome da coluna.
+
+::: {.destaque .decisao}
+**Preveja:** o título que o agente sugere afirma algo ou só nomeia os dados? Anote também o **seu** título.
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Sugira um título para um gráfico da proporção de vagas da Andiroba até 40 dias e acima de 40. Não grave nada ainda.
+```
+:::
+
+Depois de ler a sugestão, peça o gráfico com o **seu** título:
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Gere final.svg com o gráfico, o meu título num texto com id="titulo", rótulos nos próprios dados, uma cor só para o problema e a fonte num texto com id="fonte". Meu título: (escreva aqui)
+```
+:::
+
+::: {.destaque}
+A sugestão varia conforme o modelo: registre a que veio. **Confira** no seu: ele diz a conclusão sem o gráfico? Os números batem com `dispersao.csv` (3 de 20 é 15%)?
+:::
+
+## Atenção: dois eixos
+
+::: {.destaque .atencao}
+**O erro:** ler que duas linhas "andam juntas" num gráfico de dois eixos. O mecanismo: quem desenha escolhe as duas escalas e, com elas, onde as linhas se cruzam (FEW, 2008).
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+De mensal.csv, gere dois-eixos-a.svg e dois-eixos-b.svg, cada um com as linhas de candidaturas (eixo esquerdo) e de gasto (eixo direito). Em a, esquerda de 600 a 660 e direita de 9 a 17. Em b, esquerda de 0 a 700 e direita de 0 a 16.
+```
+:::
+
+::: {.versus}
+::: {.lado-risco}
+**Gráfico a**
+
+As duas linhas sobem juntas.
+:::
+::: {.lado-ok}
+**Gráfico b**
+
+As candidaturas quase não sobem; o gasto sobe.
+:::
+:::
+
+::: {.destaque .decisao}
+**Confira:** os dados são os mesmos, +5,2% e +60%. O remédio são dois gráficos, um sobre o outro. E subir junto não prova que o anúncio **causou** as candidaturas.
+:::
+
+## Entrega
+
+::: {.fluxo style="font-size:.9em"}
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Arquivos**\
+Três CSV, os SVG e os programas
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**Conferir**\
+"execute conferir.py e mostre a saída"
+:::
+::: {.c-ok}
+![](../midia/icones/banco.png){alt=""}
+
+**Gravar**\
+Versão `Atividade 10: conferida`
+:::
+:::
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere". Grave a segunda versão e execute de novo. O título e a recomendação não são julgados por programa.
+:::
+
+::: {.destaque .decisao}
+**Sua decisão, em `registro.md`:** qual consultoria renovar, para que tipo de vaga e o que perguntar sobre os três atrasos antes de assinar.
+:::
+
+::: {.fonte}
+Dados fictícios. TUKEY, J. W. **Exploratory data analysis**. Addison-Wesley, 1977. ANSCOMBE, F. J. **The American Statistician**, v. 27, 1973. CLEVELAND, W. S.; McGILL, R. **JASA**, v. 79, 1984. TUFTE, E. R. **The visual display of quantitative information**. Graphics Press, 1983. FEW, S. **Visual Business Intelligence Newsletter**, mar. 2008.
+:::

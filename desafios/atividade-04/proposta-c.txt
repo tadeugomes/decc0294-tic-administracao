@@ -1,0 +1,10 @@
+Fornecedor: Cume Equipamentos (fictício)
+Proposta de preços
+
+Quantidade | Item | Preço unitário (R$)
+4 | Projetor | 2.420,00
+4 | Suporte de teto | 150,00
+8 | Cabo de vídeo 10 m | 40,00
+
+Frete (R$): 150,00
+Total declarado (R$): 10.750,00

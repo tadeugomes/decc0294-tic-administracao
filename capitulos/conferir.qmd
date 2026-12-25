@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/conferir.jpg){.capa fig-alt="Uma lupa sobre um relatório: quatro linhas marcadas como conferidas e uma linha com erro. Uma pessoa observa."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/conferir.html){.botao}
+[Atividade prática](atividade-06.qmd){.botao}
 :::
 
 ## Um relatório bem escrito {#conferir-caso}

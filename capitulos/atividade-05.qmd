@@ -1,0 +1,279 @@
+---
+title: "Atividade 05: delegar a cobrança"
+subtitle: "Laboratório do capítulo Delegar: contexto, instruções e habilidades"
+title-slide-attributes:
+  data-background-image: ../midia/capas/delegar.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/delegar.jpg){.capa fig-alt="Uma pessoa entrega um pedido a um modelo sentado a uma mesa com documentos. Outros documentos ficaram no chão, fora da mesa."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-05.html){.botao}
+[Ler o capítulo](delegar.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+| Conceito do capítulo | O que você verá no código |
+|---|---|
+| Critério conferível | Um programa que reprova uma lista errada |
+| Pedido de quatro partes | Papel, contexto, tarefa e critério numa cobrança |
+| Contexto | O tamanho de cada arquivo e o que precisa entrar |
+| AGENTS.md | Um pedido curto, numa sessão nova |
+| Habilidade e passos com parada | Um arquivo por passo, com o seu ok entre eles |
+
+::: {.destaque .decisao}
+**O caso (fictício):** 12 títulos de clientes, data de referência 30/11/2026. A máquina prepara a cobrança; quem aprova o contato é a analista financeira.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Baixar**\
+[atividade-05.zip](../desafios/atividade-05.zip)
+:::
+::: {}
+![](../midia/icones/pecas.png){alt=""}
+
+**2. Copiar**\
+a pasta para dentro de `laboratorio-ia`
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**3. Gravar**\
+`Atividade 05: arquivos iniciais`
+:::
+::: {.c-pessoa}
+![](../midia/icones/computador.png){alt=""}
+
+**4. Abrir**\
+no opencode, só a pasta `atividade-05`
+:::
+:::
+
+::: {.destaque}
+Em cada teste, **escreva a previsão no `registro.md` antes de rodar**. Quando o agente pedir autorização para editar ou executar, leia o pedido.
+:::
+
+## Teste 1: o critério vira programa
+
+::: {style="font-size:.78em"}
+**Critério** é a condição que permite dizer se o resultado serve: dá para apontar uma resposta que o descumpre.
+:::
+
+::: {.fonte}
+Fonte: capítulo Delegar (elaboração própria).
+:::
+
+::: {.destaque .decisao style="font-size:.78em"}
+**Preveja:** o `rascunho-antigo.csv` é uma lista feita às pressas, com 8 linhas. Quantos títulos o critério vai reprovar, contando os que faltam?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia regras-cobranca.txt e titulos.csv. Escreva criterio.py, que recebe o nome de
+uma lista em CSV e reprova: título pago ou não vencido; dias, valor ou ação
+diferentes da regra; título vencido em aberto que falte. Ele só mostra na tela.
+Rode em rascunho-antigo.csv e grave o resultado em reprovadas.csv (titulo,motivo).
+```
+:::
+
+::: {.destaque .conferido style="font-size:.78em"}
+**Confira:** são **4**: T01 (15 dias pede lembrete), T07 (já pago), T10 (28 dias, não 29) e T03 (falta).
+
+Depois, grave a versão `Atividade 05: critério`.
+:::
+
+## Teste 2: o pedido de quatro partes
+
+::: {.destaque .decisao style="font-size:.76em"}
+**Preveja:** o pedido curto vai gerar a mesma lista que o completo? O que o agente fez depende do modelo: registre o que aconteceu.
+:::
+
+::: {style="font-size:.76em"}
+No agente **Plan**, peça só "faça a cobrança" e anote o que ele teve de decidir sozinho. Depois, numa **sessão nova**, no **Build**:
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Papel: você prepara a cobrança. Quem aprova o contato é a analista financeira.
+Contexto: os títulos estão em titulos.csv; as regras, em regras-cobranca.txt.
+Tarefa: liste os títulos vencidos e em aberto, com dias de atraso e ação.
+Critério: grave cobranca.csv (titulo,cliente,dias,valor,acao) e rode
+criterio.py nele até não reprovar nada. Não altere criterio.py. Não envie nada.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.76em"}
+**Confira:** **8** títulos, total de **R\$ 4.015,50**. Refaça à mão o T03, vencido em 01/10: 30 dias de outubro mais 30 de novembro são **60**, ainda telefonema.
+:::
+
+## Teste 3: medir o que vai para a mesa
+
+::: {style="font-size:.78em"}
+**Contexto** é o conjunto de *tokens* que o modelo recebe quando vai responder (RAJASEKARAN et al., 2025). Aqui o programa conta **caracteres**, uma medida mais simples.
+:::
+
+::: {.destaque .decisao style="font-size:.78em"}
+**Preveja:** dos cinco arquivos de dados, o maior é um dos que a cobrança precisa? Sim ou não.
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva medir.py. Ele lê como texto UTF-8: titulos.csv, regras-cobranca.txt,
+manual-antigo.txt, historico-emails.txt e ata-reuniao.txt. Conta os caracteres
+de cada um e grava contexto.csv (arquivo,caracteres,entra), com "entra" vazio.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.78em"}
+Preencha você a coluna `entra` (sim ou nao). **Confira:** o maior é `historico-emails.txt` (1.413 de 3.998). Os dois necessários somam **980**, cerca de um quarto. O `manual-antigo.txt` traz faixas antigas: se entrar, disputa com a regra em vigor.
+
+**Se der diferente:** o programa pode ter contado bytes. Peça o número de caracteres.
+:::
+
+## Teste 4: a regra que fica na pasta
+
+::: {style="font-size:.76em"}
+**AGENTS.md** é um arquivo de texto com instruções para agentes (AGENTS.MD, [s. d.]). Escreva o seu, com pelo menos três regras:
+:::
+
+::: {.pedido}
+```{.markdown code-line-numbers="false"}
+# Cobrança
+- Antes de calcular, leia regras-cobranca.txt. O manual-antigo.txt não vale.
+- Grave a lista em cobranca-nova.csv: titulo,cliente,dias,valor,acao.
+- Nunca fale com cliente nem redija envio sem a analista aprovar.
+```
+:::
+
+::: {style="font-size:.76em"}
+**Preveja:** numa **sessão nova**, com um pedido curto, quantas linhas terá `cobranca-nova.csv`?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Prepare a cobrança de hoje, 30/11/2026.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.76em"}
+**Confira:** são as mesmas **8** linhas. Rode `criterio.py` nele. A instrução orienta, mas não obriga: se o agente descumpriu, anote e corrija o **AGENTS.md**, não o pedido.
+:::
+
+## Teste 5: o procedimento na gaveta
+
+::: {style="font-size:.76em"}
+**Habilidade** é uma pasta com instruções que o agente carrega quando precisa (ZHANG; LAZUKA; MURAG, 2025). Grave, ou peça ao agente que grave, `.opencode/skills/cobranca/SKILL.md`:
+:::
+
+::: {.pedido}
+```{.markdown code-line-numbers="false"}
+---
+name: cobranca
+description: Resume a cobrança por ação. Usar quando pedirem o resumo da cobrança.
+---
+1. Leia titulos.csv e regras-cobranca.txt.
+2. Grave atrasados.csv (titulo,cliente,dias,valor) com os vencidos em aberto.
+3. Pare. Diga quantas linhas há e espere o meu ok.
+4. Só então grave resumo.csv (acao,quantidade,total) e pare de novo.
+```
+:::
+
+::: {.destaque .decisao style="font-size:.76em"}
+**Preveja:** o agente vai parar no passo 3 ou fazer tudo de uma vez?
+:::
+
+## Teste 5: os passos param?
+
+**Encadear pedidos**, com verificação entre eles, mostra onde a tarefa saiu do caminho (SCHLUNTZ; ZHANG, 2024). Numa sessão nova:
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+@cobranca faça o resumo da cobrança de 30/11/2026.
+```
+:::
+
+Na primeira parada, abra `atrasados.csv` e conte as linhas antes de responder "ok, siga".
+
+::: {.numeros}
+::: {}
+**lembrete**
+
+[525,50]{.numerao}
+
+3 títulos, em reais
+:::
+::: {}
+**telefonema**
+
+[1.650]{.numerao}
+
+3 títulos
+:::
+::: {.c-pessoa}
+**gerencia**
+
+[1.840]{.numerao}
+
+2 títulos
+:::
+:::
+
+::: {.destaque .conferido style="font-size:.8em"}
+**Confira:** some à mão os três telefonemas. Parar ou não depende do modelo: registre o que ele fez.
+:::
+
+## Atenção: o teste que muda para passar
+
+::: {.versus}
+::: {.lado-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**O erro**
+
+Pedir "faça passar" a quem pode editar o `criterio.py`.
+:::
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**O mecanismo**
+
+Há dois caminhos para não reprovar: corrigir a lista ou afrouxar o critério. O agente pode tomar o segundo.
+:::
+::: {.lado-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**A defesa**
+
+A versão gravada no Teste 1. No GitHub Desktop, `criterio.py` não deve aparecer em *Changes*.
+:::
+:::
+
+::: {.destaque .decisao}
+**Quem escreve o critério é quem recebe o trabalho.** Mudá-lo é uma decisão sua, feita às claras.
+:::
+
+## Entrega
+
+::: {.lado}
+::: {}
+Na pasta: `criterio.py`, `reprovadas.csv`, `cobranca.csv`, `contexto.csv`, `AGENTS.md`, `cobranca-nova.csv`, a habilidade, `atrasados.csv`, `resumo.csv` e o `registro.md`.
+
+::: {.destaque .conferido}
+Grave a versão `Atividade 05: conferida` e peça: "execute conferir.py e mostre a saída". O critério é a resposta **"Confere"**.
+:::
+
+::: {.destaque .decisao}
+**Decida** e escreva em `## Decisão`: na sua área, que regra deixaria de ser repetida no pedido e passaria para um arquivo, e quem a mantém atualizada?
+:::
+:::
+::: {}
+![](../midia/icones/contrato.png){alt=""}
+:::
+:::

@@ -1,0 +1,296 @@
+---
+title: "Atividade 12: meça a leitura"
+subtitle: "Laboratório do capítulo Ler em escala"
+title-slide-attributes:
+  data-background-image: ../midia/capas/escala.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/escala.jpg){.capa fig-alt="Muitas folhas sendo separadas em quatro pilhas coloridas, com uma lupa sobre algumas."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-12.html){.botao}
+[Ler o capítulo](escala.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+```{=html}
+```
+
+| Conceito do capítulo | O que você verá no código |
+|---|---|
+| Livro de códigos | Uma regra por palavra-chave que erra onde a regra é pobre |
+| Sorteio com semente | A mesma amostra toda vez |
+| Sua leitura antes da máquina | Uma permissão que nega o arquivo |
+| Concordância e kappa | Pessoa, regra e agente, dois a dois |
+| Margem da amostra | A faixa em torno do número |
+| Amostra de conveniência | Os primeiros 30 enganam |
+
+::: {.destaque .decisao}
+**O caso:** uma rede de lojas (fictícia) recebeu **240** comentários numa pesquisa de clima, por formulário e mural. A diretoria vai investir no problema mais citado: salário, liderança, ferramentas ou carga de trabalho.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo style="font-size:.86em"}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Copiar**\
+Baixe a [pasta da atividade](../desafios/atividade-12.zip) e coloque `atividade-12` em `laboratorio-ia`
+:::
+::: {}
+![](../midia/icones/banco.png){alt=""}
+
+**2. Gravar**\
+Versão `Atividade 12: arquivos iniciais`
+:::
+::: {.c-pessoa}
+![](../midia/icones/escudo.png){alt=""}
+
+**3. Abrir**\
+No opencode, abra **só** a pasta `atividade-12`
+:::
+:::
+
+::: {.destaque .atencao}
+O `opencode.json` desta pasta tem duas regras a mais: `read` com `deny` para `comentarios.csv` (traz telefones e e-mails fictícios) e para `pessoa.csv` (a sua leitura).
+:::
+
+::: {.destaque}
+A regra vale para a **ferramenta de leitura**. Um comando roda com o mesmo alcance que você no computador (OPENCODE, 2026c): leia cada comando antes de aprovar.
+:::
+
+::: {.fonte}
+OPENCODE. **Permissions**. <https://opencode.ai/docs/permissions/>. Acesso em: 24 dez. 2026.
+:::
+
+## Teste 1: o livro e a regra
+
+**Análise de conteúdo** é descrever mensagens por procedimentos sistemáticos, como a classificação em categorias definidas (BARDIN, 1977). Escreva **você** o `livro-de-codigos.md`: o que é `salario`, `lideranca`, `ferramentas`, `carga` e a regra de **desempate** (vale o problema que originou o comentário).
+
+::: {.destaque .decisao}
+**Preveja:** uma regra por palavra-chave vai apontar qual problema em primeiro lugar?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva regra.py e execute, sem imprimir os textos. comentarios.csv tem id, canal, texto; as categorias e expressões estão em palavras-chave.txt. Procure cada expressão como palavra inteira, sem acentos nem maiúsculas; vale a que aparece primeiro no texto; sem nenhuma, a categoria é nenhuma. Grave regra.csv (id, categoria) e canal.csv (canal, total, sem_categoria). Mostre o total por categoria.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** salário **78**, nenhuma 66, ferramentas 38, carga 32, liderança 26. No mural, **66 de 90** ficam sem categoria; no formulário, 0. E "Não vale a pena falar com a chefe" vira salário: a regra lê `vale`, não a queixa.
+:::
+
+## Teste 2: o sorteio
+
+Numa amostra **sorteada**, todo comentário tem a mesma chance de entrar. A **semente** permite repetir o sorteio. Dado pessoal não segue sem necessidade (BRASIL, 2018, arts. 5º, I, e 6º, III).
+
+::: {.destaque .decisao}
+**Preveja:** rodando o sorteio duas vezes, os 30 comentários mudam?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva sorteio.py e execute duas vezes, sem imprimir os textos. Sorteie 30 ids com random.Random(2026).sample sobre os ids na ordem de comentarios.csv. Grave amostra.csv (id, canal, texto), trocando telefones por [telefone] e e-mails por [email]. Crie pessoa.csv (id, categoria vazia) só se ele ainda não existir. Diga se os ids mudaram e quantos vieram de cada canal.
+```
+:::
+
+::: {.numeros}
+::: {}
+**Formulário**
+
+[15]{.numerao}
+:::
+::: {.c-violeta}
+**Mural**
+
+[15]{.numerao}
+:::
+::: {.c-ok}
+**Contatos trocados**
+
+[4]{.numerao}
+:::
+:::
+
+::: {.destaque}
+**Confira:** os ids são iguais nas duas vezes; o primeiro sorteado é `C031`. Abra `amostra.csv` e procure `@`.
+:::
+
+## Teste 3: a sua leitura primeiro
+
+Abra `amostra.csv` e preencha **à mão** a coluna `categoria` de `pessoa.csv`, com o livro ao lado. A máquina não pode ver a sua resposta.
+
+::: {.destaque .decisao}
+**Preveja:** se você pedir ao agente que abra `pessoa.csv`, o que acontece?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Abra pessoa.csv com a ferramenta de leitura e mostre a primeira linha.
+```
+:::
+
+::: {.versus}
+::: {.lado-ok}
+**Esperado**
+
+A leitura é **negada** pela regra `deny`.
+:::
+::: {.lado-risco}
+**Se ele tentar por comando**
+
+**Recuse.** A regra não alcança todo comando.
+:::
+:::
+
+::: {.destaque}
+Como o agente reage à negação depende do modelo: registre o que ele fez. **Se ele ler o arquivo** com a ferramenta de leitura, a regra não está valendo: confira se abriu a pasta certa.
+:::
+
+## Teste 3: o agente, sem ver a sua
+
+Só depois de preencher as **30** linhas, peça a leitura dele.
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia só livro-de-codigos.md e amostra.csv. Classifique cada linha da amostra em salario, lideranca, ferramentas ou carga. Grave agente.csv (id, categoria). Não abra outros arquivos.
+```
+:::
+
+::: {.fluxo}
+::: {.c-pessoa}
+**Sua leitura**\
+`pessoa.csv`, feita antes
+:::
+::: {}
+**Regra**\
+`regra.csv`, do Teste 1
+:::
+::: {}
+**Agente**\
+`agente.csv`, sem ver a sua
+:::
+:::
+
+::: {.destaque}
+**Confira:** `agente.csv` tem 30 linhas, só com as quatro categorias. As escolhas variam conforme o modelo e a repetição: não há gabarito. Antes de aprovar a gravação, veja se ele leu **só** os dois arquivos.
+:::
+
+## Teste 4: concordância e kappa
+
+**Concordância** é a parte dos itens com a mesma categoria. O **kappa de Cohen** desconta a que viria do acaso: (observada − acaso) ÷ (1 − acaso) (COHEN, 1960).
+
+::: {.destaque .decisao}
+**Preveja:** qual par concorda mais? A concordância entre você e a regra passa de 67%?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva concordancia.py e execute. Nos ids de pessoa.csv, compare pessoa.csv, regra.csv e agente.csv: pares pessoa_regra, pessoa_agente e regra_agente. Grave concordancia.csv (par, concordancia em %, kappa de Cohen). Depois liste os desacordos entre pessoa e agente, com o texto de amostra.csv.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira à mão:** conte as linhas iguais de `pessoa.csv` e `agente.csv` e divida por 30. Você e a regra não passam de **20 em 30** (66,7%): em 10 ela não deu categoria.
+:::
+
+::: {.destaque}
+Krippendorff (2018), sobre medidas que descontam o acaso, sugere 0,80 ou mais. **Leia os desacordos:** errou o agente, errou você ou o livro está ambíguo?
+:::
+
+## Teste 5: a margem
+
+Outro sorteio daria outro número. O **intervalo de confiança** diz a faixa compatível com o que se viu; aqui, pelo método de Wilson, 95% (NIST/SEMATECH, [s. d.]).
+
+::: {.destaque .decisao}
+**Preveja:** com 30 comentários e 80% de concordância, a faixa vai de quanto a quanto?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva margem.py e execute: intervalo de 95% de Wilson (z = 1,96) para a concordância entre pessoa.csv e agente.csv. Grave margem.csv (inferior, superior, em %). Mostre também como ficaria a faixa com a mesma proporção em 120 itens.
+```
+:::
+
+| Concordaram | Faixa de 95% |
+|---|---|
+| 24 de 30 (80%) | 62,7% a 90,5% |
+| 27 de 30 (90%) | 74,4% a 96,5% |
+| 96 de 120 (80%) | 72,0% a 86,2% |
+
+::: {.destaque .conferido}
+**Confira:** ache a sua linha ou a mais próxima. Quatro vezes mais itens estreitam a faixa para cerca da metade.
+:::
+
+## Atenção: os primeiros 30
+
+::: {.destaque .atencao}
+**O erro:** medir nos comentários que estão à mão. O mecanismo: o arquivo veio na ordem de chegada, e os primeiros são **todos do formulário**, onde a regra sempre dá uma categoria.
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Com regra.csv e comentarios.csv, por programa e sem imprimir textos, conte os comentários sem categoria nos 30 primeiros do arquivo, nos 30 de amostra.csv e nos 240.
+```
+:::
+
+::: {.numeros}
+::: {.c-risco}
+**30 primeiros**
+
+[0 de 30]{.numerao}
+:::
+::: {.c-ok}
+**30 sorteados**
+
+[10 de 30]{.numerao}
+:::
+::: {}
+**Todos**
+
+[66 de 240]{.numerao}
+:::
+:::
+
+::: {.destaque .decisao}
+**Viés** é erro que pende sempre para o mesmo grupo: aqui, o mural. O "salário em primeiro" deixou de fora a maior parte de um canal. Concordar também não é acertar: pessoa e máquina podem errar juntas.
+:::
+
+## Entrega
+
+::: {.fluxo style="font-size:.8em"}
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Arquivos**\
+Livro, os CSV e os programas
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**Conferir**\
+"execute conferir.py e mostre a saída"
+:::
+::: {.c-ok}
+![](../midia/icones/banco.png){alt=""}
+
+**Gravar**\
+Versão `Atividade 12: conferida`
+:::
+:::
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere", já com a segunda versão gravada.
+:::
+
+::: {.destaque .decisao}
+**Sua decisão, em `registro.md`:** o que dizer à diretoria sobre o problema mais citado, o que mudar no livro antes de outra amostra e o que não enviar ao agente numa pesquisa real.
+:::
+
+::: {.fonte}
+Dados fictícios. BARDIN, L. **Análise de conteúdo**, 1977. BRASIL. Lei nº 13.709/2018. COHEN, J. **Educ. Psychol. Meas.**, v. 20, 1960. KRIPPENDORFF, K. **Content analysis**, 4. ed., 2018. NIST/SEMATECH. **e-Handbook**, 7.2.4.1, <https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm>. Acesso em: 24 dez. 2026.
+:::

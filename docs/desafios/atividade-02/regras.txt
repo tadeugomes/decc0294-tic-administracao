@@ -1,0 +1,11 @@
+REGRAS DO EXERCÍCIO (empresa e cargo fictícios)
+
+Destino de cada tarefa, na ordem. Vale a primeira regra que se aplicar.
+1. Se erro_caro = sim: apoiar quando ha_dado = sim; manter quando ha_dado = nao. Uma pessoa decide.
+2. Se repete, tem_regra e ha_dado são "sim" (e o erro é barato): automatizar.
+3. Se ha_dado = sim: apoiar.
+4. Nos demais casos: manter.
+
+Prazo de férias (regra da empresa fictícia)
+O pedido precisa ser feito pelo menos 30 dias antes do início das férias.
+Situação: "no prazo", "fora do prazo" ou "sem data" (quando falta a data do pedido).

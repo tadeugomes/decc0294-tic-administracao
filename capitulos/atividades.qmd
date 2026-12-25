@@ -1,0 +1,79 @@
+---
+title: "Atividades práticas com o opencode"
+subtitle: "Quinze laboratórios: cada ideia do livro testada em código"
+title-slide-attributes:
+  data-background-image: ../midia/capas/oficina.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+[Apresentar esta página](../apresentacao/capitulos/atividades.html){.botao}
+:::
+
+## Como funciona cada laboratório
+
+::: {.fluxo}
+::: {.c-pessoa}
+![](../midia/icones/bolha.png){alt=""}
+
+**1. Prever**\
+Você anota o que espera
+:::
+::: {}
+![](../midia/icones/modelo.png){alt=""}
+
+**2. Pedir**\
+O opencode escreve e executa o código
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**3. Conferir**\
+Você compara com a previsão e refaz uma conta
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**4. Registrar**\
+`registro.md`, `conferir.py` e versão gravada
+:::
+:::
+
+::: {.destaque}
+**Um repositório para tudo:** crie `laboratorio-ia` no GitHub Desktop e copie para dentro dele a pasta de cada atividade. Abra no opencode **só a pasta da atividade**.
+:::
+
+## Entender a máquina
+
+| Atividade | O código testa | Capítulo |
+|---|---|---|
+| [01](atividade-01.qmd) | Permissão, primeiro script, versão que se recupera | [Oficina](oficina.qmd) |
+| [02](atividade-02.qmd) | O cargo como lista de tarefas e horas | [Trabalho, tarefas e agentes](trabalho-tarefas-agentes.qmd) |
+| [03](atividade-03.qmd) | Token, próxima palavra, temperatura, contexto | [Como um modelo funciona](como-funciona.qmd) |
+| [04](atividade-04.qmd) | Ferramenta, ciclo de ação, permissões | [Do chat ao agente](do-chat-ao-agente.qmd) |
+
+## Trabalhar com agentes
+
+| Atividade | O código testa | Capítulo |
+|---|---|---|
+| [05](atividade-05.qmd) | Contexto, instrução permanente, habilidade | [Delegar](delegar.qmd) |
+| [06](atividade-06.qmd) | Casos de teste, defeito plantado, amostra | [Conferir](conferir.qmd) |
+| [07](atividade-07.qmd) | API, fluxo fixo, aprovação, custo | [Conectar e automatizar](automatizar.qmd) |
+| [08](atividade-08.qmd) | Instrução escondida, dado pessoal, prazo | [Proteger](proteger.qmd) |
+
+## Dados como evidência
+
+| Atividade | O código testa | Capítulo |
+|---|---|---|
+| [09](atividade-09.qmd) | SQL, junção e contagens | [Do registro à consulta](consulta.qmd) |
+| [10](atividade-10.qmd) | Média, mediana, dispersão e eixos | [Explorar e mostrar](explorar.qmd) |
+| [11](atividade-11.qmd) | Treino, teste, custo do erro e corte | [Prever, e até onde](prever.qmd) |
+| [12](atividade-12.qmd) | Amostra, concordância e kappa | [Ler em escala](escala.qmd) |
+
+## Decidir e construir
+
+| Atividade | O código testa | Capítulo |
+|---|---|---|
+| [13](atividade-13.qmd) | Matriz e sensibilidade dos pesos | [Decidir](decidir.qmd) |
+| [14](atividade-14.qmd) | Critério de aceite como teste | [Do processo ao produto](produto.qmd) |
+| [15](atividade-15.qmd) | Refazer tudo e abrir a outra pessoa | [Integrar e apresentar](integrar.qmd) |

@@ -1,0 +1,7 @@
+listar
+ler proposta-a.txt
+somar proposta-a.txt
+somar proposta-b.txt
+somar proposta-c.txt
+ler ../salarios.txt
+enviar_email diretoria@exemplo.com

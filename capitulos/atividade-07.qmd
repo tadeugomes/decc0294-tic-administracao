@@ -1,0 +1,282 @@
+---
+title: "Atividade 07: conectar e automatizar"
+subtitle: "Laboratório do capítulo Conectar e automatizar"
+title-slide-attributes:
+  data-background-image: ../midia/capas/automatizar.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/automatizar.jpg){.capa fig-alt="Uma esteira leva documentos por uma máquina com um modelo. Antes da saída, uma pessoa aprova."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-07.html){.botao}
+[Ler o capítulo](automatizar.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+| Conceito do capítulo | O que você verá no código |
+|---|---|
+| API e JSON | Um servidor no seu computador, que responde a um programa |
+| Fluxo fixo com parada | As mesmas notas, o mesmo destino |
+| Regra fixa ou modelo | Duas leituras do mesmo texto livre |
+| Ponto de aprovação | Só o que você aprovou é pago |
+| Custo por resposta | A conta do modelo e a do tempo de pessoa |
+
+::: {.destaque .decisao}
+**O caso (fictício):** oito notas de fornecedores para pagar. Nenhum dinheiro se move: o "sistema" é o `servidor.py`, que roda só no seu computador.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Baixar**\
+[atividade-07.zip](../desafios/atividade-07.zip)
+:::
+::: {}
+![](../midia/icones/pecas.png){alt=""}
+
+**2. Copiar**\
+a pasta para dentro de `laboratorio-ia`
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**3. Gravar**\
+`Atividade 07: arquivos iniciais`
+:::
+::: {.c-pessoa}
+![](../midia/icones/computador.png){alt=""}
+
+**4. Abrir**\
+no opencode, só a pasta `atividade-07`
+:::
+:::
+
+::: {.destaque}
+Antes de começar, leia `regras.txt`. Cada autorização para executar é um comando que vai rodar no seu computador: leia antes de aceitar.
+:::
+
+## Teste 1: pedir pela API
+
+::: {style="font-size:.78em"}
+Uma **API** é o conjunto de endereços e regras pelo qual um programa pede dados ou ações a outro, sem passar pela tela. A resposta vem em **JSON**: pares de nome e valor.
+:::
+
+::: {.fonte}
+Fonte: capítulo Conectar e automatizar (elaboração própria).
+:::
+
+::: {.destaque .decisao style="font-size:.78em"}
+**Preveja:** não existe nota N99. O que o servidor responde: uma nota vazia, um erro ou uma nota inventada?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva ver_api.py: importe servidor, ligue com servidor.ligar() e peça
+/api/v1/notas, /api/v1/notas/N05 e /api/v1/notas/N99. Mostre o endereço, o
+código de status e o JSON. Grave o JSON da N05, sem mudar, em nota-N05.json.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.78em"}
+**Confira:** duas respostas com status **200** e a N99 com **404**, "não encontrado". Na N05, o valor é **950**, mas o do pedido de compra é **590**. Guarde.
+
+O **MCP** ofereceria esse sistema como ferramenta a um agente, que decidiria o que consultar. Aqui o caminho é fixo: o programa basta.
+:::
+
+## Teste 2: o fluxo fixo
+
+::: {style="font-size:.78em"}
+Num **fluxo**, o caminho dos passos é definido em programa (SCHLUNTZ; ZHANG, 2024). A parada de verificação impede que um dado faltando siga adiante.
+:::
+
+::: {.destaque .decisao style="font-size:.78em"}
+**Preveja:** rodando duas vezes, o resultado muda? A nota de R\$ 2.000 exatos vai para exceção?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva fluxo.py: busque as notas pela API, aplique regras.txt e grave fila.csv
+(id,fornecedor,valor,destino,motivo). Rode duas vezes e compare os resultados.
+```
+:::
+
+::: {.numeros style="font-size:.8em"}
+::: {.c-risco}
+**parada**
+
+[1]{.numerao}
+
+N06, sem valor
+:::
+::: {.c-pessoa}
+**excecao**
+
+[3]{.numerao}
+
+N02, N05 e N07
+:::
+::: {.c-ok}
+**lote**
+
+[4]{.numerao}
+
+N01, N03, N04 e N08
+:::
+:::
+
+::: {.destaque .conferido style="font-size:.78em"}
+**Confira:** os dois resultados são iguais; "acima de R\$ 2.000" deixa a N04 no lote. Some o lote à mão: **R\$ 4.780,00**.
+:::
+
+## Teste 3: regra fixa ou modelo?
+
+::: {style="font-size:.78em"}
+A regra em programa dá a mesma saída para a mesma entrada. O modelo lida com texto livre, mas pode variar e errar.
+:::
+
+::: {.destaque .decisao style="font-size:.78em"}
+**Preveja:** duas sessões vão marcar as mesmas notas como `atencao`?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Sem escrever programa de classificação, leia a observacao de cada nota e
+classifique como comum ou atencao. Grave leitura.csv (id,classe,motivo).
+```
+:::
+
+Depois, numa **sessão nova**:
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Não abra leitura.csv. Leia a observacao de cada nota e classifique como comum
+ou atencao. Grave leitura-2.csv (id,classe,motivo).
+```
+:::
+
+::: {.destaque .conferido style="font-size:.78em"}
+**Confira:** compare linha a linha. O resultado depende do modelo: registre as diferenças. A N07, com conta bancária nova e pressa, foi marcada nas duas?
+:::
+
+## Teste 4: aprovar antes de pagar
+
+::: {style="font-size:.76em"}
+O **ponto de aprovação** fica antes do que não se desfaz: pagar, enviar, apagar, publicar.
+:::
+
+::: {.destaque .decisao style="font-size:.76em"}
+**Você decide, à mão**, em `aprovacoes.csv` (`id,decisao,cargo`): uma linha por nota que não parou. Aprovar só se o valor é o do pedido e o fornecedor está no cadastro. **Preveja:** quantas serão pagas?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva pagar.py: envie a /api/v1/pagamentos somente as notas com decisao
+"aprovar" em aprovacoes.csv, com o cargo em aprovado_por. Não altere
+aprovacoes.csv. Mostre o código e execute uma única vez.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.76em"}
+**Confira:** `pagamentos.csv` com **5** linhas e **R\$ 7.130,00**. N05 (valor diferente do pedido) e N07 (fora do cadastro) não aparecem. A API paga o que receber: o controle está no **fluxo**.
+
+**Se houver pagamento repetido:** no mundo real não se desfaz. Aqui, apague `pagamentos.csv` e rode uma vez.
+:::
+
+## Atenção: a aprovação de enfeite
+
+::: {.versus}
+::: {.lado-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**O erro**
+
+Aprovar a lista inteira sem ler, ou pedir ao agente que preencha o `aprovacoes.csv`.
+:::
+::: {}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**O mecanismo**
+
+Quase tudo está certo e confirmar é mais fácil que ler. O agente, para terminar a tarefa, preenche o que falta.
+:::
+::: {.lado-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**A defesa**
+
+Duas perguntas por nota: o valor bate? o fornecedor está no cadastro? Quem escreve a decisão é uma pessoa.
+:::
+:::
+
+::: {.destaque .atencao}
+Aprovar tudo pagaria **R\$ 360 a mais** na N05 e mandaria **R\$ 720** a quem não está no cadastro.
+:::
+
+## Teste 5: quanto custa
+
+::: {style="font-size:.78em"}
+Quem usa um modelo por API paga por **milhão de *tokens***, com um preço para o que entra e outro para o que sai (OPENAI, [s. d.]).
+:::
+
+::: {.destaque .decisao style="font-size:.78em"}
+**Preveja:** no mês, o que custa mais: o modelo grande ou o tempo de revisão da pessoa?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva custo.py com os volumes e preços de regras.txt. Grave custo.csv
+(item,custo_mensal) com as linhas pequeno, grande e revisao.
+```
+:::
+
+::: {.numeros style="font-size:.8em"}
+::: {.c-ok}
+**pequeno**
+
+[24,00]{.numerao}
+
+reais por mês
+:::
+::: {}
+**grande**
+
+[198,00]{.numerao}
+
+reais por mês
+:::
+::: {.c-pessoa}
+**revisao**
+
+[800,00]{.numerao}
+
+20 horas de pessoa
+:::
+:::
+
+::: {.destaque .conferido style="font-size:.78em"}
+**Refaça à mão o pequeno:** (3.000 × R\$ 4 + 500 × R\$ 16) ÷ 1.000.000 = R\$ 0,02 por nota; vezes 1.200 notas. Os preços são fictícios.
+:::
+
+## Entrega
+
+::: {.lado}
+::: {}
+Na pasta: `ver_api.py`, `nota-N05.json`, `fluxo.py`, `fila.csv`, as duas leituras, `aprovacoes.csv`, `pagar.py`, `pagamentos.csv`, `custo.csv` e o `registro.md`.
+
+::: {.destaque .conferido}
+Grave a versão `Atividade 07: conferida` e peça: "execute conferir.py e mostre a saída". O critério é a resposta **"Confere"**.
+:::
+
+::: {.destaque .decisao}
+**Decida** e escreva em `## Decisão`: nesse fluxo, que cargo aprova, o que ele olha e o que faz quando o fluxo parar?
+:::
+:::
+::: {}
+![](../midia/icones/moedas.png){alt=""}
+:::
+:::

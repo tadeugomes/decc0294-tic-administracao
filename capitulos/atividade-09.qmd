@@ -1,0 +1,291 @@
+---
+title: "Atividade 09: a soma que fecha"
+subtitle: "Laboratório do capítulo Do registro à consulta"
+title-slide-attributes:
+  data-background-image: ../midia/capas/consulta.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/consulta.jpg){.capa fig-alt="Duas tabelas grandes ligadas por uma chave dourada."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-09.html){.botao}
+[Ler o capítulo](consulta.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+```{=html}
+```
+
+| Conceito do capítulo | O que você verá no código |
+|---|---|
+| Chave primária e estrangeira | O banco recusa um código repetido |
+| Junção interna e à esquerda | O número de linhas muda conforme a junção |
+| Junção que multiplica | Uma compra conta duas vezes, sem aviso |
+| Três contagens | Linhas, soma e sem par num arquivo |
+| Consulta SQL e agrupamento | O total por região muda a decisão |
+
+::: {.destaque .decisao}
+**O caso:** a Móveis Angelim (fictícia) vai fechar um contrato de frete na **região de fornecedores onde mais compra**. São 24 compras de agosto.
+:::
+
+::: {.destaque}
+**SQL** é a linguagem de consulta a bancos de tabelas. O Python já traz um banco pequeno, o **sqlite3**: não há nada para instalar além do Python.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo style="font-size:.86em"}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Copiar**\
+Baixe a [pasta da atividade](../desafios/atividade-09.zip) e coloque `atividade-09` em `laboratorio-ia`
+:::
+::: {}
+![](../midia/icones/banco.png){alt=""}
+
+**2. Gravar**\
+Versão `Atividade 09: arquivos iniciais`
+:::
+::: {.c-pessoa}
+![](../midia/icones/escudo.png){alt=""}
+
+**3. Abrir**\
+No opencode, abra **só** a pasta `atividade-09`
+:::
+:::
+
+::: {.versus}
+::: {}
+**compras.csv**
+
+Uma linha é uma **compra**: código da compra, data, `id_fornecedor` e valor.
+:::
+::: {.lado-violeta}
+**fornecedores.csv**
+
+Uma linha deveria ser um **fornecedor**: `id_fornecedor`, nome e região.
+:::
+:::
+
+::: {.destaque}
+Escreva `Previ:` no `registro.md` **antes** de cada pedido e `Vi:` depois. Leia o que o agente vai fazer antes de aprovar.
+:::
+
+## Teste 1: a chave
+
+A **chave primária** identifica cada linha da própria tabela: não se repete nem fica vazia. A **chave estrangeira** guarda essa chave em outra tabela e pode repetir (CODD, 1970).
+
+::: {.destaque .decisao}
+**Preveja:** o banco aceita o cadastro inteiro numa tabela em que `id_fornecedor` é chave primária?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva chave.py com o módulo sqlite3 e execute. Carregue compras.csv e fornecedores.csv. Tente copiar o cadastro para uma tabela com id_fornecedor TEXT PRIMARY KEY NOT NULL e mostre a mensagem do banco. Depois, para cada CSV, conte linhas, códigos distintos, códigos vazios e códigos repetidos. Não altere os CSV.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** o banco recusa, com `UNIQUE constraint failed`. No cadastro há 9 linhas e 8 códigos: o `F03` está em duas. Em compras há 24 linhas, códigos repetidos (normal: é chave estrangeira) e **2 vazios**. Abra o cadastro e ache as duas linhas do `F03`.
+:::
+
+## Teste 2: junção interna ou à esquerda
+
+**Junção** liga linhas de duas tabelas pelo **mesmo valor de chave**. Na junção à esquerda, a linha sem par fica, com campos vazios (SQLITE, [s. d.]).
+
+::: {.destaque .decisao}
+**Preveja:** sem a linha repetida no cadastro, a junção **interna** devolve 24, mais ou menos linhas?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva juncoes.py com sqlite3 e execute. Junte compras com (SELECT DISTINCT id_fornecedor, regiao FROM fornecedores) de duas formas: JOIN e LEFT JOIN. Mostre o número de linhas e a soma dos valores de cada uma.
+```
+:::
+
+::: {.numeros}
+::: {.c-risco}
+**Interna** (`JOIN`)
+
+[20]{.numerao}
+
+linhas, R\$ 27.800
+:::
+::: {.c-ok}
+**À esquerda** (`LEFT JOIN`)
+
+[24]{.numerao}
+
+linhas, R\$ 30.700
+:::
+:::
+
+::: {.destaque}
+**Confira:** as 4 linhas que faltam na interna são compras sem par. Nenhum aviso apareceu.
+:::
+
+## Teste 3: a junção que multiplica
+
+A junção devolve **uma linha para cada par** que encontra. Com duas linhas `F03` no cadastro, cada compra do `F03` encontra dois pares.
+
+::: {.destaque .decisao}
+**Preveja:** usando o cadastro como ele está, a junção à esquerda devolve 24, 25 ou mais linhas?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Em juncoes.py, acrescente uma terceira consulta: LEFT JOIN direto com a tabela fornecedores, sem DISTINCT. Mostre linhas e soma. Mostre também quantas compras o F03 tem e quanto elas somam. Execute.
+```
+:::
+
+::: {.numeros}
+::: {.c-risco}
+**Linhas**
+
+[29]{.numerao}
+
+eram 24
+:::
+::: {.c-risco}
+**Soma, em R\$**
+
+[37.200]{.numerao}
+
+eram 30.700
+:::
+::: {.c-pessoa}
+**Compras do F03**
+
+[5]{.numerao}
+
+R\$ 6.500
+:::
+:::
+
+::: {.destaque .conferido}
+**Confira à mão:** 24 + 5 = 29 e 30.700 + 6.500 = 37.200. Contagem maior que a original é chave repetida.
+:::
+
+## Teste 4: três contagens
+
+Antes de usar um total, confira **linhas** antes e depois, **soma** contra a origem e as linhas **sem par**, declaradas.
+
+::: {.destaque .decisao}
+**Preveja:** das quatro consultas (origem, interna, repetida, esquerda), quais fecham com a origem em linhas **e** em soma?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva contagens.py com sqlite3 e execute. Grave contagens.csv com as colunas consulta, linhas, soma, com uma linha para cada consulta: origem (só a tabela compras), interna, repetida (LEFT JOIN sem DISTINCT) e esquerda. Grave sem-par.csv com as colunas compra, id_fornecedor, valor, só com as compras que não acham cadastro.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** só a **esquerda** fecha: 24 linhas e R\$ 30.700. São **4 compras sem par** (2 sem código, `F09` e `F10`), que somam R\$ 2.900. Some os quatro valores de `sem-par.csv` e compare.
+:::
+
+::: {.destaque}
+**Se der diferente:** veja se a consulta `esquerda` usa `DISTINCT` e se o valor foi lido como número.
+:::
+
+## Teste 5: o total por região
+
+Peça a consulta **antes** de executar: quem assina o número é quem o entrega, mesmo quando a máquina escreveu.
+
+::: {.destaque .decisao}
+**Preveja:** qual região fica em primeiro, Norte ou Sul? E na consulta sem `DISTINCT`?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva, sem executar, total.py com sqlite3: total das compras por região, da maior para a menor, sem perder nem repetir compras; compra sem cadastro entra como sem cadastro. Explique SELECT, FROM, LEFT JOIN, GROUP BY e ORDER BY e diga quantas linhas espera. Depois que eu aprovar, execute, grave resultado.csv com as colunas regiao, compras, total e mostre ao lado o resultado da junção sem DISTINCT.
+```
+:::
+
+::: {.versus}
+::: {.lado-risco}
+**Sem `DISTINCT`**
+
+Sul R\$ 17.000, Norte R\$ 12.200. O frete iria para o **Sul**.
+:::
+::: {.lado-ok}
+**Conferida**
+
+Norte R\$ 12.200, Sul R\$ 10.500. O frete vai para o **Norte**.
+:::
+:::
+
+::: {.destaque .conferido}
+**Refaça à mão** o Norte: 2.400 + 2.100 + 2.300 (`F01`) e 1.800 + 1.700 + 1.900 (`F02`).
+:::
+
+## Atenção: DISTINCT não conserta cadastro
+
+::: {.destaque .atencao}
+**O erro:** achar que o `DISTINCT` resolve qualquer repetição. O mecanismo: ele só junta linhas **idênticas nas colunas pedidas**. As duas linhas `F03` sumiram numa só porque têm o mesmo código e a mesma região. O nome, diferente, não foi pedido.
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Num programa teste_regiao.py, carregue os dois CSV no sqlite3 e, só na memória, troque para Leste a região de TINTAS JATOBA LTDA. Rode o total por região com DISTINCT e mostre linhas e soma. Não altere os CSV.
+```
+:::
+
+::: {.numeros}
+::: {.c-risco}
+**Linhas**
+
+[29]{.numerao}
+
+de novo
+:::
+::: {.c-risco}
+**Leste, em R\$**
+
+[8.600]{.numerao}
+
+eram 2.100
+:::
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** `DISTINCT` é remendo da consulta. A correção é um cadastro com **um código por fornecedor**, feito por quem cuida dele.
+:::
+
+## Entrega
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Arquivos**\
+`contagens.csv`, `sem-par.csv`, `resultado.csv` e os programas
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**Conferir**\
+Peça: "execute conferir.py e mostre a saída"
+:::
+::: {.c-ok}
+![](../midia/icones/banco.png){alt=""}
+
+**Gravar**\
+Versão `Atividade 09: conferida`
+:::
+:::
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere". A primeira conferência pede a segunda versão: grave e execute de novo.
+:::
+
+::: {.destaque .decisao}
+**Sua decisão, em `registro.md`:** em qual região negociar o frete, o que declarar sobre as compras sem cadastro e a quem pedir a correção do `F03`.
+:::
+
+::: {.fonte}
+Dados fictícios. Fontes: CODD, E. F. A relational model of data for large shared data banks. **Communications of the ACM**, v. 13, n. 6, 1970; SQLITE. **SELECT**, [s. d.], <https://www.sqlite.org/lang_select.html>. Acesso em: 24 dez. 2026.
+:::

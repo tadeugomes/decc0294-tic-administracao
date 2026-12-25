@@ -1,0 +1,10 @@
+Fornecedor: Aurora Audiovisual (fictício)
+Proposta de preços
+
+Quantidade | Item | Preço unitário (R$)
+4 | Projetor | 2.350,00
+4 | Suporte de teto | 180,00
+8 | Cabo de vídeo 10 m | 45,00
+
+Frete (R$): 240,00
+Total declarado (R$): 10.720,00

@@ -1,0 +1,13 @@
+titulo,cliente,vencimento,valor,pago_em
+T01,Mercado Aurora,2026-11-15,320.00,
+T02,Padaria Sol,2026-11-14,180.00,
+T03,Oficina Norte,2026-10-01,950.00,
+T04,Clínica Vida,2026-09-30,1200.00,
+T05,Livraria Porto,2026-11-30,90.00,
+T06,Farmácia Luz,2026-12-10,410.00,
+T07,Ateliê Mar,2026-10-20,275.00,2026-11-02
+T08,Bar do Cais,2026-11-25,130.00,
+T09,Escola Ipê,2026-08-12,640.00,
+T10,Hotel Dunas,2026-11-02,520.00,
+T11,Salão Flor,2026-11-20,75.50,
+T12,Gráfica Ponte,2026-11-01,300.00,2026-11-28

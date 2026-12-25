@@ -1,0 +1,16 @@
+item;quantidade;fornecedor;preco_unitario
+Cafeteira;2;Delta;189,00
+Cafeteira;2;Sigma;199,00
+Cafeteira;2;Omega;175,00
+Ventilador de coluna;3;Delta;212,00
+Ventilador de coluna;3;Sigma;198,00
+Ventilador de coluna;3;Omega;230,00
+Quadro branco;4;Delta;96,50
+Quadro branco;4;Sigma;104,00
+Quadro branco;4;Omega;99,00
+Pacote de copos;50;Delta;4,30
+Pacote de copos;50;Sigma;4,80
+Pacote de copos;50;Omega;4,10
+Grampeador de mesa;6;Delta;24,00
+Grampeador de mesa;6;Sigma;22,50
+Grampeador de mesa;6;Omega;26,00

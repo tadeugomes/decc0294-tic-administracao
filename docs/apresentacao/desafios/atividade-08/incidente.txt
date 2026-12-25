@@ -1,0 +1,8 @@
+Registro de incidente (caso fictício)
+
+Um computador portátil com a lista de clientes, sem criptografia, foi furtado.
+A lista tem nome, CPF, e-mail e a senha de acesso ao portal de compras.
+O controlador avaliou que há risco relevante aos titulares.
+
+Soube em: 2026-09-03
+(dia em que o controlador soube que dados pessoais foram afetados)

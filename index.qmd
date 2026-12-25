@@ -91,6 +91,8 @@ Use o botão no alto do capítulo. As setas avançam e a tecla `F` abre em tela 
 ::: {.capas}
 [![](midia/capas/oficina.jpg){alt=""} [Oficina: preparar o ambiente]{}](capitulos/oficina.qmd)
 
+[![](midia/capas/integrar.jpg){alt=""} [Atividades práticas: quinze laboratórios]{}](capitulos/atividades.qmd)
+
 [![](midia/capas/estado-atual.jpg){alt=""} [Estado atual das ferramentas e normas]{}](capitulos/estado-atual.qmd)
 
 :::

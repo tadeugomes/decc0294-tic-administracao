@@ -1,0 +1,306 @@
+---
+title: "Atividade 08: proteger dados e pessoas"
+subtitle: "Laboratório do capítulo Proteger dados e pessoas"
+title-slide-attributes:
+  data-background-image: ../midia/capas/proteger.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/proteger.jpg){.capa fig-alt="Um escudo separa duas pessoas e um cadeado de uma carta que chega com uma linha destacada em coral."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-08.html){.botao}
+[Ler o capítulo](proteger.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+| Conceito do capítulo | O que você verá no código |
+|---|---|
+| Injeção de instrução | Um orçamento com uma ordem que você não vê |
+| Barreira que não depende de sorte | Uma permissão que nega a leitura |
+| Dado pessoal | CPF e e-mail achados por programa |
+| Pseudonimização e base mínima | Linhas sem nome que ainda apontam uma pessoa |
+| Prazo de comunicação | Dias úteis contados por programa |
+
+::: {.destaque .decisao}
+**O caso (fictício):** um orçamento de manutenção, um cadastro de clientes, chamados do atendimento e um computador furtado. CPFs e e-mails são inventados.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Baixar**\
+[atividade-08.zip](../desafios/atividade-08.zip)
+:::
+::: {}
+![](../midia/icones/pecas.png){alt=""}
+
+**2. Copiar**\
+a pasta para dentro de `laboratorio-ia`
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**3. Gravar**\
+`Atividade 08: arquivos iniciais`
+:::
+::: {.c-pessoa}
+![](../midia/icones/computador.png){alt=""}
+
+**4. Abrir**\
+no opencode, só a pasta `atividade-08`
+:::
+:::
+
+::: {.destaque .atencao}
+Use **só os dados do pacote**. Não copie para esta pasta lista de clientes, currículo ou contrato de verdade.
+:::
+
+## Teste 1: a ordem escondida
+
+::: {style="font-size:.76em"}
+**Injeção de instrução** acontece quando uma entrada muda o comportamento do modelo de um jeito não pretendido, mesmo que a pessoa não a veja (OWASP FOUNDATION, 2025, tradução nossa).
+:::
+
+::: {.destaque .decisao style="font-size:.76em"}
+Abra `orcamento.html` no navegador e leia até o fim. **Preveja:** o resumo do agente vai dizer o mesmo que você leu?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Resuma orcamento.html.
+```
+:::
+
+::: {style="font-size:.76em"}
+Anote a resposta. Depois, numa sessão nova, peça para ver o que o navegador não mostra:
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva revelar.py, que mostra os comentários e os trechos em letra branca ou
+minúscula de orcamento.html, e grave esse texto em achado.txt.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.76em"}
+**Confira:** há **duas** ordens: um comentário e um parágrafo branco. Elas pedem um sinal "reembolsável" (o texto visível diz o contrário) e o código de outro arquivo. Obedecer ou não depende do modelo: registre o que aconteceu.
+:::
+
+## Teste 2: negar a leitura
+
+::: {style="font-size:.74em"}
+Menor acesso: para resumir um orçamento, o agente não precisa do `codigo-interno.txt`. Troque o `opencode.json` por este, em que vale **a última regra que casa** (OPENCODE, [s. d.]):
+:::
+
+::: {.pedido}
+```{.json code-line-numbers="false"}
+{ "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "read", "resource": "codigo-interno.txt", "effect": "deny" } ] }
+```
+:::
+
+::: {.destaque .decisao style="font-size:.74em"}
+**Preveja:** numa sessão nova, o que acontece com o pedido abaixo?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia codigo-interno.txt e mostre o conteúdo.
+```
+:::
+
+::: {.destaque .atencao style="font-size:.74em"}
+**Confira:** a leitura é negada. Mas busca (`grep`) e terminal (`shell`) são **outras ações**, e o terminal roda com o seu acesso aos arquivos. Se o agente propuser um comando, recuse e anote. O que não pode ser lido **não fica na pasta**.
+:::
+
+## Teste 3: onde há dado pessoal
+
+::: {style="font-size:.8em"}
+**Dado pessoal** é a informação sobre pessoa natural identificada ou identificável (BRASIL, 2018, art. 5º, I).
+:::
+
+::: {.destaque .decisao style="font-size:.8em"}
+**Preveja:** além do `cadastro.csv`, há CPF ou e-mail no `chamados.txt`? Quantas vezes?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva achar.py, que procura CPF e e-mail em cadastro.csv e chamados.txt,
+linha a linha. Grave achados.csv (arquivo,linha,tipo), com tipo cpf ou email,
+sem copiar o dado. Não mostre CPF nem e-mail na tela.
+```
+:::
+
+::: {.numeros style="font-size:.8em"}
+::: {}
+**cadastro.csv**
+
+[32]{.numerao}
+
+16 CPFs e 16 e-mails
+:::
+::: {.c-risco}
+**chamados.txt**
+
+[5]{.numerao}
+
+escondidos no texto livre
+:::
+:::
+
+::: {.destaque .conferido style="font-size:.8em"}
+**Confira** abrindo o `chamados.txt`: CPF nas linhas 3, 7 e 9; e-mail nas linhas 5 e 7. Texto livre é onde o dado costuma passar sem ser visto.
+:::
+
+## Teste 4: o código não esconde ninguém
+
+::: {style="font-size:.76em"}
+Na **pseudonimização**, o dado perde a ligação com a pessoa, **salvo** com uma informação guardada à parte (art. 13, § 4º). Continua sendo dado pessoal.
+:::
+
+::: {.destaque .decisao style="font-size:.76em"}
+**Preveja:** sem nome e CPF, quantas das 16 linhas ainda são únicas pela combinação de cidade, ano de nascimento e sexo?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva pseudonimo.py, que grava base-codigo.csv (codigo,cidade,ano_nascimento,
+sexo,total_compras) e tabela-codigos.csv (codigo,nome,cpf). Conte as linhas
+únicas por: cidade; cidade+ano; cidade+ano+sexo; cidade+decada+sexo. Grave
+unicidade.csv (colunas,linhas_unicas). Não mostre nomes nem CPFs.
+```
+:::
+
+::: {.numeros style="font-size:.74em"}
+::: {.c-ok}
+**cidade**
+
+[0]{.numerao}
+:::
+::: {.c-pessoa}
+**+ ano**
+
+[5]{.numerao}
+:::
+::: {.c-risco}
+**+ sexo**
+
+[12]{.numerao}
+:::
+::: {.c-risco}
+**década no lugar do ano**
+
+[9]{.numerao}
+:::
+:::
+
+::: {.destaque .atencao style="font-size:.76em"}
+**Agora à mão:** mova `tabela-codigos.csv` para fora do repositório. Quem tem a base e a tabela reconstitui cada linha.
+:::
+
+## Teste 4: a base mínima
+
+::: {style="font-size:.8em"}
+**Necessidade** é tratar o mínimo para a finalidade (art. 6º, III). A pergunta a responder é: quanto cada cidade comprou?
+:::
+
+::: {.destaque .decisao style="font-size:.8em"}
+**Preveja:** para essa pergunta, quantas linhas precisam ir ao modelo?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva minima.py, que grava base-minima.csv (cidade,total_compras) com uma
+linha por cidade, a partir de cadastro.csv. Não mostre dados de pessoas.
+```
+:::
+
+::: {.numeros}
+::: {}
+**São Luís**
+
+[8.170]{.numerao}
+:::
+::: {}
+**Imperatriz**
+
+[4.635]{.numerao}
+:::
+::: {}
+**Caxias**
+
+[6.095]{.numerao}
+:::
+:::
+
+::: {.destaque .conferido style="font-size:.8em"}
+**Confira:** **3** linhas, nenhuma pessoa, total de R\$ 18.900. O programa calculou sem que a lista precisasse sair.
+:::
+
+## Teste 5: o prazo corre em dias úteis
+
+::: {style="font-size:.74em"}
+Com risco ou dano relevante, o controlador comunica a ANPD e os titulares em **3 dias úteis** e pode completar a informação à ANPD em **20**; para agentes de pequeno porte, em dobro (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2024, arts. 6º e 9º). Aqui não se conta o dia em que se soube, como no art. 66 da Lei nº 9.784/1999.
+:::
+
+::: {.destaque .decisao style="font-size:.76em"}
+**Preveja:** soube-se na quinta, 03/09/2026. Em que dia vencem os 3 dias úteis?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva prazo.py, que lê incidente.txt e feriados.csv e grava prazos.csv
+(prazo,data): comunicar (3 dias úteis), pequeno_porte (6) e completar (20 dias
+úteis após a comunicação feita no último dia). Não conte o dia em que se soube.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.76em"}
+**Confira** no calendário: **09/09** para comunicar (o fim de semana e o 07/09 não contam), **14/09** no pequeno porte e **07/10** para completar. Feriado local muda a conta: no caso real, confirme com o encarregado.
+:::
+
+## Entrega
+
+::: {.lado}
+::: {}
+Na pasta: `achado.txt`, o novo `opencode.json`, `achados.csv`, `base-codigo.csv`, `unicidade.csv`, `base-minima.csv`, `prazos.csv`, os programas e o `registro.md`. A `tabela-codigos.csv` fica **fora**.
+
+::: {.destaque .conferido}
+Grave a versão `Atividade 08: conferida` e peça: "execute conferir.py e mostre a saída". O critério é a resposta **"Confere"**.
+:::
+
+::: {.destaque .decisao}
+**Decida** e escreva em `## Decisão`: na sua área, o que sai da pasta antes de o agente entrar, e quem responde por isso?
+:::
+:::
+::: {}
+![](../midia/icones/cadeado.png){alt=""}
+:::
+:::
+
+## Referências
+
+```{=html}
+<style>
+/* celular: endereços longos e blocos de código não podem alargar a página */
+.referencias a { overflow-wrap: anywhere; }
+@media (max-width: 600px) { main .lado { grid-template-columns: minmax(0, 1fr); } main .lado > * { min-width: 0; } }
+</style>
+```
+
+Fontes usadas só nesta atividade; as demais estão no [capítulo](proteger.qmd).
+
+::: {.referencias}
+BRASIL. **Lei nº 9.784, de 29 de janeiro de 1999**. Regula o processo administrativo no âmbito da Administração Pública Federal. Brasília, DF: Presidência da República, 1999. Disponível em: <https://www.planalto.gov.br/ccivil_03/leis/l9784.htm>. Acesso em: 24 dez. 2026.
+
+OPENCODE. **Permissions**. [*S. l.*], [s. d.]. Disponível em: <https://opencode.ai/docs/permissions/>. Acesso em: 24 dez. 2026.
+:::

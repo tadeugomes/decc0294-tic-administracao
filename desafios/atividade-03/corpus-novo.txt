@@ -1,0 +1,9 @@
+o pedido foi cancelado .
+o orçamento foi cancelado .
+o contrato foi cancelado .
+o boleto foi cancelado .
+o pagamento foi cancelado .
+o relatório foi cancelado .
+o pedido foi cancelado .
+o contrato foi cancelado .
+o pedido foi cancelado .

@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/oficina.jpg){.capa fig-alt="Um computador com uma conversa na tela, ao lado de uma pasta, uma caixa de ferramentas, um modelo de inteligência artificial e uma linha de versões salvas."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/oficina.html){.botao}
+[Atividade prática](atividade-01.qmd){.botao}
 :::
 
 ## A planilha que encolheu {#o-caso}

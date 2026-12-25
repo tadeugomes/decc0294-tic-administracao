@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/proteger.jpg){.capa fig-alt="Um escudo separa duas pessoas e um cadeado de uma carta que chega com uma linha destacada em coral."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/proteger.html){.botao}
+[Atividade prática](atividade-08.qmd){.botao}
 :::
 
 ## Uma proposta chega por e-mail {#proteger-caso}

@@ -1,0 +1,304 @@
+---
+title: "Atividade 11: quem vai faltar?"
+subtitle: "Laboratório do capítulo Prever, e até onde"
+title-slide-attributes:
+  data-background-image: ../midia/capas/prever.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/prever.jpg){.capa fig-alt="Esferas de duas cores separadas por uma linha de corte dourada."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-11.html){.botao}
+[Ler o capítulo](prever.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+```{=html}
+```
+
+| Conceito do capítulo | O que você verá no código |
+|---|---|
+| Linha de base | Duas regras sem modelo, em acerto e em reais |
+| Treino e teste | Um modelo que acerta 100% e erra no caso novo |
+| Matriz, precisão e cobertura | Os quatro resultados contados |
+| Custo do erro e corte | O corte de menor custo |
+| Até onde a previsão vai | O mesmo modelo no mês seguinte |
+| Vazamento | Uma coluna que vem do futuro |
+
+::: {.destaque .decisao}
+**O caso:** a Clínica Mangaba (fictícia) quer ligar antes para quem tem chance de faltar. Uma ligação custa **R\$ 20**; um horário vazio, **R\$ 80**. Supomos que a ligação evita a falta: uma simplificação.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo style="font-size:.86em"}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Copiar**\
+Baixe a [pasta da atividade](../desafios/atividade-11.zip) e coloque `atividade-11` em `laboratorio-ia`
+:::
+::: {}
+![](../midia/icones/banco.png){alt=""}
+
+**2. Gravar**\
+Versão `Atividade 11: arquivos iniciais`
+:::
+::: {.c-pessoa}
+![](../midia/icones/escudo.png){alt=""}
+
+**3. Abrir**\
+No opencode, abra **só** a pasta `atividade-11`
+:::
+:::
+
+::: {.numeros}
+::: {}
+**Treino**
+
+[200]{.numerao}
+
+consultas, janeiro a março
+:::
+::: {.c-pessoa}
+**Teste**
+
+[80]{.numerao}
+
+consultas de abril, 23 faltas
+:::
+::: {.c-risco}
+**Guardado**
+
+[80]{.numerao}
+
+de maio, para o fim
+:::
+:::
+
+::: {.destaque}
+Leia no `LEIA-ME.md` o que é cada coluna. Escreva `Previ:` no `registro.md` **antes** de cada pedido e `Vi:` depois.
+:::
+
+## Teste 1: linha de base
+
+**Linha de base** é o resultado de uma regra que não exige modelo. É o mínimo que um projeto precisa superar, em acerto **e** em dinheiro.
+
+::: {.destaque .decisao}
+**Preveja:** em abril, quanto acerta a regra "ninguém vai faltar"? E qual das duas regras sai mais barata?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva base.py, só com a biblioteca padrão, e execute. Em consultas.csv, o teste são as linhas com mes igual a abril. Avalie duas regras: "ninguem falta" e "ligar para todos". Cada ligação desnecessária custa 20 e cada falta sem ligação custa 80. Grave base.csv com regra, acerto (em %) e custo.
+```
+:::
+
+| Regra, nos 80 de abril | Acerto | Custo dos erros |
+|---|---:|---:|
+| Ninguém falta | 71,25% | R\$ 1.840 |
+| Ligar para todos | 28,75% | R\$ 1.140 |
+
+::: {.destaque .conferido}
+**Confira à mão:** 23 faltas × 80 = 1.840 e 57 ligações à toa × 20 = 1.140.
+:::
+
+## Teste 2: o modelo que decora
+
+Um programa **aprende** quando seu desempenho numa tarefa melhora com a experiência (MITCHELL, 1997). **Sobreajuste** é decorar os casos vistos.
+
+::: {.destaque .decisao}
+**Preveja:** um modelo que copia o caso mais parecido do treino acerta quanto no treino? E em abril?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva decora.py e execute. Treino: meses diferentes de abril. Preveja cada caso com o faltou do treino de menor soma de diferenças absolutas em idade, dias_espera, faltas_anteriores e distancia_km; no empate, o primeiro. Grave decora.csv com acerto_treino e acerto_teste (em %).
+```
+:::
+
+| | Treino | Abril |
+|---|---:|---:|
+| Acerto do modelo que copia | **100%** | **60%** (abaixo de 71,25%) |
+
+::: {.destaque}
+**Confira:** no treino, cada caso acha a si mesmo. **Se der diferente:** há empates; um ou dois casos podem mudar.
+:::
+
+## Teste 3: os quatro resultados
+
+A **matriz de confusão** cruza o que aconteceu com o que o modelo disse. **Precisão:** dos marcados, quantos faltaram. **Cobertura:** dos que faltaram, quantos foram marcados (FAWCETT, 2006).
+
+::: {.destaque .decisao}
+**Preveja:** marcando quem tem nota 0,5 ou mais, o modelo acha mais da metade das faltas?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva modelo.py e execute. Treino: meses diferentes de abril; teste: abril. A nota de um caso é a fração de faltas, no treino, entre os casos com o mesmo grupo de faltas_anteriores (0, 1, 2 ou mais) e a mesma faixa de dias_espera (até 7, de 8 a 20, 21 ou mais). Marque nota 0,5 ou mais. Grave matriz.csv com vp, fp, fn, vn, precisao e cobertura (em %).
+```
+:::
+
+::: {.numeros style="font-size:.86em"}
+::: {.c-ok}
+**vp**
+
+[8]{.numerao}
+:::
+::: {.c-violeta}
+**fp**
+
+[3]{.numerao}
+:::
+::: {.c-risco}
+**fn**
+
+[15]{.numerao}
+:::
+::: {}
+**vn**
+
+[54]{.numerao}
+:::
+:::
+
+::: {.destaque .conferido}
+**Confira:** acerto 77,5% (acima da linha de base), precisão 73% (8 de 11), cobertura **35%** (8 de 23). Custo: R\$ 1.260, **mais caro** que ligar para todos.
+:::
+
+## Teste 4: o corte
+
+**Limiar:** a nota a partir da qual se age. Se a nota representa bem a chance, o melhor corte é 20 ÷ (20 + 80) = **0,20** (ELKAN, 2001).
+
+::: {.destaque .decisao}
+**Preveja:** o melhor corte fica acima ou abaixo de 0,5? O acerto sobe ou cai?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva corte.py e execute. Com as notas de modelo.py, calcule em abril vp, fp, fn, vn e custo (20 por fp, 80 por fn) nos cortes de 0,05 a 0,95, de 0,05 em 0,05, e mostre. No empate, pergunte qual escolho. Grave resposta.csv com limiar, vp, fp, fn, vn, custo só desse corte.
+```
+:::
+
+::: {.numeros}
+::: {.c-ok}
+**Custo, em R\$**
+
+[740]{.numerao}
+
+contra 1.260 no corte 0,5
+:::
+::: {}
+**Ligações**
+
+[11 → 55]{.numerao}
+:::
+::: {.c-risco}
+**Acerto**
+
+[57,5%]{.numerao}
+
+eram 77,5%
+:::
+:::
+
+::: {.destaque}
+**Confira:** de 0,10 a 0,25 o custo empata em 740. Fique com **0,20**.
+:::
+
+## Teste 5: a coluna do futuro
+
+Usar uma informação que só existe **depois** do desfecho chama-se **vazamento** (KAUFMAN et al., 2012).
+
+::: {.destaque .decisao}
+**Preveja:** com a coluna `duracao_atendimento`, o acerto em abril sobe ou desce? Em que dia ela passa a existir?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva vazamento.py e execute: a nota é a fração de faltas, no treino (meses diferentes de abril), entre os casos com duracao_atendimento igual a zero, ou maior que zero. Corte 0,5. Grave vazamento.csv com acerto_teste (em %) de abril. Depois mostre as cinco colunas usadas nos testes, sem classificar.
+```
+:::
+
+::: {.numeros}
+::: {.c-risco}
+**Acerto em abril**
+
+[100%]{.numerao}
+:::
+:::
+
+::: {.destaque .atencao}
+**Confira:** perfeito demais. Crie você `colunas.csv`, com `coluna,quando`, e escreva `antes` ou `depois` para as cinco: `idade`, `distancia_km`, `dias_espera`, `faltas_anteriores` e `duracao_atendimento`.
+:::
+
+## Atenção: o mês seguinte
+
+::: {.destaque .atencao}
+**O erro:** tomar o custo de abril como promessa. O corte foi escolhido olhando o próprio abril, e um modelo repete o passado: se a rotina muda, o padrão aprendido deixa de valer.
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva maio.py e execute: aplique a maio.csv as notas aprendidas em janeiro a março, sem reajustar, com corte 0,20. Compare o custo com ligar para todos e com ninguem falta. Grave maio-resposta.csv com regra (modelo, todos, ninguem) e custo.
+```
+:::
+
+::: {.numeros}
+::: {.c-risco}
+**Modelo, corte 0,20**
+
+[1.360]{.numerao}
+:::
+::: {.c-ok}
+**Ligar para todos**
+
+[1.080]{.numerao}
+:::
+::: {}
+**Ninguém falta**
+
+[2.080]{.numerao}
+:::
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** em maio o modelo, em R\$, perde para uma regra sem modelo. Marque a data de medir de novo e diga quem pode desligá-lo.
+:::
+
+## Entrega
+
+::: {.fluxo style="font-size:.8em"}
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Arquivos**\
+Os CSV gravados e os programas
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**Conferir**\
+"execute conferir.py e mostre a saída"
+:::
+::: {.c-ok}
+![](../midia/icones/banco.png){alt=""}
+
+**Gravar**\
+Versão `Atividade 11: conferida`
+:::
+:::
+
+::: {.destaque}
+**Critério de aceite:** o `conferir.py` responde "Confere", já com a segunda versão gravada.
+:::
+
+::: {.destaque .decisao}
+**Sua decisão, em `registro.md`:** usar o modelo ou uma regra simples; quando medir de novo; e se a clínica pode **recusar agendamento** pela nota (a LGPD prevê revisão de decisão só automatizada, art. 20).
+:::
+
+::: {.fonte}
+Dados fictícios. MITCHELL, T. M. **Machine learning**, 1997. FAWCETT, T. **Pattern Recognition Letters**, v. 27, 2006. ELKAN, C. **IJCAI**, 2001. KAUFMAN, S. et al. **ACM TKDD**, v. 6, 2012. BRASIL. Lei nº 13.709/2018.
+:::

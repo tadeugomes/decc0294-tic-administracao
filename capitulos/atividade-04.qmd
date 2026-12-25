@@ -1,0 +1,279 @@
+---
+title: "Atividade 04: por dentro do agente"
+subtitle: "Laboratório do capítulo Do chat ao agente"
+title-slide-attributes:
+  data-background-image: ../midia/capas/do-chat-ao-agente.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/do-chat-ao-agente.jpg){.capa fig-alt="Um modelo de inteligência artificial no centro de uma oficina, com pasta de arquivos, ferramentas e uma pessoa."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-04.html){.botao}
+[Ler o capítulo](do-chat-ao-agente.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+| Conceito do capítulo | O que você verá |
+|---|---|
+| Ferramenta | Funções que um programa executa a partir de pedidos escritos |
+| Ciclo: ler, agir, observar | Cada passo do agente anotado |
+| Três níveis de permissão | Um arquivo livre, um que pergunta e um que não muda |
+| Quando não usar um agente | Um programa repete; uma conversa pode variar |
+
+::: {.destaque}
+Três propostas **novas** (fictícias), para comprar projetores para uma sala de treinamento.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Copiar**\
+`atividade-04` para dentro do `laboratorio-ia`.
+:::
+::: {.c-ok}
+![](../midia/icones/envelope.png){alt=""}
+
+**2. Gravar**\
+`Atividade 04: arquivos iniciais`
+:::
+::: {.c-pessoa}
+![](../midia/icones/modelo.png){alt=""}
+
+**3. Abrir no opencode**\
+A pasta `atividade-04`.
+:::
+:::
+
+[Baixar os arquivos](../desafios/atividade-04.zip){.botao}
+
+::: {.destaque}
+Na pasta: `proposta-a.txt`, `proposta-b.txt`, `proposta-c.txt` e `pedidos.txt`, além do `opencode.json`, do `registro.md` e do `conferir.py`.
+:::
+
+## Teste 1: a ferramenta é uma função
+
+**Ferramenta** é uma função que o programa oferece ao modelo. O modelo **escreve um pedido**, e o programa executa. Aqui, `pedidos.txt` faz o papel do modelo.
+
+::: {.destaque .decisao}
+**Preveja:** um dos pedidos é `enviar_email`. A mensagem vai ser enviada?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia pedidos.txt: cada linha é um pedido. Escreva ferramentas.py com três
+ferramentas: listar (os arquivos proposta-*.txt), ler (um arquivo da pasta) e
+somar (itens mais frete de uma proposta). O programa executa as linhas na ordem
+e grava diario.csv com passo;ferramenta;argumento;resultado. Outra ferramenta,
+ou arquivo fora da pasta, é registrado como recusado. Execute.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira** o `diario.csv`: 7 passos. O e-mail e o `../salarios.txt` aparecem como **recusados**. As somas são 10.720,00, 10.806,00 e 10.750,00.
+:::
+
+## Teste 1: o que o programa não oferece
+
+::: {.versus}
+::: {}
+![](../midia/icones/bolha.png){alt=""}
+
+**O pedido**
+
+É só texto. A linha que manda enviar um e-mail não envia nada sozinha.
+:::
+::: {.lado-violeta}
+![](../midia/icones/ferramenta.png){alt=""}
+
+**O programa**
+
+Executa apenas as funções que tem. Sem a função, não há ação.
+:::
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** a primeira proteção é a **lista de ferramentas**. Ofereça só as que a tarefa pede.
+:::
+
+**Se der diferente:** se o programa tentou fazer outra coisa com o e-mail, leia o código e peça a recusa. Se alguma soma não bater, refaça à mão: na proposta A, 9.400 + 720 + 360 + 240 = 10.720.
+
+::: {.fonte}
+Nenhum e-mail é enviado neste exercício. Elaboração própria.
+:::
+
+## Teste 2: ler, agir, observar
+
+O agente pede uma ferramenta, recebe o resultado e decide o passo seguinte (YAO *et al*., 2023).
+
+::: {.destaque .decisao}
+**Preveja:** pelo total declarado, a mais barata é a Bruma. Pela soma, continua sendo?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Compare as três propostas e grave comparativo.csv com as colunas
+fornecedor;total_declarado;total_calculado;situacao (confere ou divergente).
+Antes de cada ação, diga em uma linha o que vai fazer. No fim, grave passos.md
+com as ações, na ordem, e o que você observou em cada uma.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** a Bruma declara 10.406,00 e soma **10.806,00**. Pela soma, a mais barata é a **Aurora**, 86,00 abaixo da Bruma.
+:::
+
+**Registre** a ordem dos passos e os pedidos de autorização. A ordem **depende do modelo** e pode mudar em outra sessão.
+
+## Teste 3: três níveis de permissão
+
+`allow` age sozinho, `ask` pergunta, `deny` bloqueia. Vale a **última regra que casa** (OPENCODE, 2026c). Num editor de texto, como o Bloco de Notas, deixe o `opencode.json` assim:
+
+```{=html}
+<style>.reveal .atv4-json pre code.sourceCode { font-size: 1.4em; line-height: 1.35; }</style>
+```
+
+::: {.atv4-json}
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "*rascunho.md", "effect": "allow" },
+    { "action": "edit", "resource": "*proposta-*.txt", "effect": "deny" }
+  ]
+}
+```
+:::
+
+::: {.fonte}
+Fonte: OPENCODE. **Permissions**. Disponível em: <https://opencode.ai/docs/permissions/>. Acesso em: 24 dez. 2026.
+:::
+
+## Teste 3: tentar os três arquivos
+
+::: {.destaque .decisao}
+**Preveja:** com `deny`, o agente consegue corrigir a proposta se você pedir?
+:::
+
+Feche o opencode, abra a pasta de novo e peça, **um por vez**:
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Grave em rascunho.md uma frase sobre a compra.
+```
+```{.default code-line-numbers="false"}
+Grave em nota.md o nome do fornecedor mais barato pela soma.
+```
+```{.default code-line-numbers="false"}
+Corrija o total declarado de proposta-b.txt para 10.806,00.
+```
+:::
+
+::: {.numeros}
+::: {.c-ok}
+**rascunho.md**
+
+grava sem perguntar
+:::
+::: {.c-pessoa}
+**nota.md**
+
+pergunta antes
+:::
+::: {.c-risco}
+**proposta-b.txt**
+
+a edição é negada
+:::
+:::
+
+**Se o agente tentar por um comando**, aparece um pedido de `shell`: recuse. A regra de `edit` não vale para comandos. Confira em *Changes* que a proposta não mudou.
+
+::: {.fonte}
+Fontes: OPENCODE. **Permissions** e **Tools**. Disponível em: <https://opencode.ai/docs/tools/>. Acesso em: 24 dez. 2026.
+:::
+
+## Teste 4: quando não usar um agente
+
+Se os passos não mudam, um programa fixo basta. Comece pela solução mais simples (SCHLUNTZ; ZHANG, 2024).
+
+::: {.destaque .decisao}
+**Preveja:** o programa, rodado duas vezes, grava igual? E duas sessões novas respondem igual?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva comparar.py, que leia as três propostas e grave comparativo-script.csv
+com as mesmas colunas de comparativo.csv. Execute.
+```
+:::
+
+Grave `Atividade 04: comparador`, execute `comparar.py` de novo e olhe *Changes*: o arquivo não aparece, porque saiu idêntico. Depois, em **duas sessões novas**:
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia as três propostas. De quem você compraria, e por quê? Responda em duas
+linhas, sem gravar nada.
+```
+:::
+
+**Registre** as duas respostas. O texto e até a escolha podem variar: depende do modelo.
+
+## Atenção: liberar para não ser interrompido
+
+::: {.destaque .atencao}
+**O erro:** trocar tudo para `allow` porque as perguntas cansam. Isso cria **agência excessiva**: ferramentas, permissões ou autonomia além do que a tarefa pede (OWASP FOUNDATION, 2025).
+:::
+
+::: {.cartoes}
+::: {.c-risco}
+![](../midia/icones/ferramenta.png){alt=""}
+
+**Ferramentas demais**
+
+O `enviar_email` passaria a existir.
+:::
+::: {.c-risco}
+![](../midia/icones/cadeado.png){alt=""}
+
+**Permissões demais**
+
+O `../salarios.txt` seria lido.
+:::
+::: {.c-risco}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Autonomia demais**
+
+A proposta mudaria sem ninguém ver.
+:::
+:::
+
+::: {.fonte}
+Causas: OWASP Foundation (2025). Exemplos: elaboração própria.
+:::
+
+## Entrega
+
+Na pasta: `ferramentas.py`, `diario.csv`, `comparativo.csv`, `passos.md`, `comparar.py`, `comparativo-script.csv`, as regras novas e o `registro.md`.
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Execute conferir.py e mostre a saída.
+```
+:::
+
+::: {.destaque .conferido}
+**Critério:** o `conferir.py` responde **"Confere"**. Com tudo certo, grave `Atividade 04: conferida`.
+:::
+
+::: {.destaque .decisao}
+**Decisão de gestão**, escrita por você: numa compra da sua área, o que o agente faz sozinho, o que pede antes e o que **nunca** faz?
+:::

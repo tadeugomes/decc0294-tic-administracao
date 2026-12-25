@@ -1,0 +1,14 @@
+Cobrança: regras em vigor (dados fictícios)
+
+Data de referência: 2026-11-30.
+
+Cobra-se somente o título vencido e sem data em pago_em.
+Dias de atraso: dias corridos entre o vencimento e a data de referência.
+Título que vence na própria data de referência não está atrasado.
+
+Ação conforme os dias de atraso:
+  de 1 a 15 dias    lembrete
+  de 16 a 60 dias   telefonema
+  mais de 60 dias   gerencia
+
+A máquina prepara a lista. Ninguém fala com o cliente sem a aprovação da analista financeira.

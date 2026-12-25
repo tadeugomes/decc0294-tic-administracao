@@ -120,3 +120,23 @@ details summary { cursor: pointer; font-weight: 700; color: var(--pessoa); }
 .capas img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: right center; }
 .capas span { display: block; padding: .5em .8em .65em; line-height: 1.25; }
 .referencias { overflow-wrap: anywhere; }
+
+/* pedido ao agente: bloco de texto para copiar, com quebra de linha e sem numeração */
+.pedido div.sourceCode { border-left: 6px solid #2a4bb8; }
+.pedido pre > code.sourceCode { white-space: pre-wrap !important; overflow-wrap: anywhere; }
+.pedido pre > code.sourceCode > span { text-indent: 0; padding-left: 0; display: inline; }
+.pedido pre.numberSource { margin-left: 0; }
+.pedido pre.numberSource code > span { left: 0 !important; }
+.pedido pre.numberSource code > span > a:first-child::before { content: none !important; }
+.reveal .pedido pre { width: 100%; box-sizing: border-box; font-size: .74em; line-height: 1.32; margin: .25em 0; }
+.reveal .pedido pre code { max-height: none; }
+/* telas com pedido: menos espaço entre os blocos para o pedido poder ser lido de longe */
+.reveal .slides section:has(.pedido) { line-height: 1.28; }
+.reveal .slides section:has(.pedido) h2 { margin-bottom: .25em; }
+.reveal .slides section:has(.pedido) p { margin: .28em 0; }
+.reveal .slides section:has(.pedido) :is(.destaque, .numeros, .versus, .cartoes, .fluxo) { margin: .28em 0; }
+.reveal .slides section:has(.pedido) .destaque { padding: .28em .8em; }
+.reveal .slides section:has(.pedido) .destaque p { margin: 0; }
+.reveal .slides section:has(.pedido) .numeros > div { padding: .2em .6em; }
+.reveal .slides section:has(.pedido) .numerao { font-size: 1.55em; }
+.reveal .slides section:has(.pedido) table { font-size: .76em; margin: .2em auto; }

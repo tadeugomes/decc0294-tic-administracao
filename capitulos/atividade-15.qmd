@@ -1,0 +1,230 @@
+---
+title: "Atividade 15: outra pessoa refaz"
+subtitle: "Laboratório do capítulo Integrar e apresentar"
+title-slide-attributes:
+  data-background-image: ../midia/capas/integrar.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/integrar.jpg){.capa fig-alt="Peças coloridas de um projeto se juntam numa pasta, examinada por uma lupa e marcada como conferida."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-15.html){.botao}
+[Ler o capítulo](integrar.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+```{=html}
+<style>
+.reveal .cartoes.banca img { width: 3em; height: 3em; }
+</style>
+```
+
+| Conceito do capítulo | O que você verá no código |
+|---|---|
+| Trabalho que outra pessoa refaz | Um comando roda as conferências do repositório |
+| Caminho feliz e dado errado | Um ensaio com atividades quebradas de propósito |
+| Antes de abrir a pasta | Busca de dado pessoal e senha, e o histórico |
+| LEIA-ME | Um colega segue o texto sem a sua ajuda |
+| Avaliação por pares | Três respostas com o que foi visto |
+
+::: {.destaque .decisao}
+**O que se fecha aqui:** o repositório `laboratorio-ia`. Falta alguma atividade anterior? Ela aparece como **ausente**, e o laboratório continua.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Baixar**\
+[atividade-15.zip](../desafios/atividade-15.zip); copie a pasta para `laboratorio-ia`
+:::
+::: {}
+![](../midia/icones/banco.png){alt=""}
+
+**2. Gravar**\
+"Atividade 15: arquivos iniciais", no GitHub Desktop
+:::
+::: {.c-pessoa}
+![](../midia/icones/computador.png){alt=""}
+
+**3. Abrir**\
+A pasta `atividade-15` no opencode
+:::
+:::
+
+::: {.destaque}
+**Critério verificável** é uma condição que outra pessoa confere, com o que está na pasta, e chega à mesma resposta (elaboração própria).
+:::
+
+## Teste 1: um comando refaz tudo
+
+No Scrum, a régua combinada antes para aceitar o trabalho é a **definição de pronto** (SCHWABER; SUTHERLAND, 2020).
+
+**Preveja:** alguma atividade que já respondeu "Confere" vai falhar agora: sim ou não?
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Crie refazer.py, executado como: python refazer.py <pasta-do-repositorio> <saida>. Para atividade-01 até atividade-14: se a pasta não existir, a situação é ausente; se o conferir.py dela, executado dentro dela, sair com código 0, é confere; em qualquer outro caso, inclusive erro ou falta do arquivo, é falhou. Limite de 120 segundos cada. Grave atividade;situacao;detalhe, com a última linha da saída. Sem argumentos: a pasta acima desta e refazer.csv. Não altere as outras pastas. Execute sem argumentos.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** 14 linhas; compare as ausentes com as pastas que você tem. Se algo falhou, abra aquela pasta e leia a mensagem. Em *Changes*, veja se algo mudou fora daqui.
+:::
+
+## Teste 2: caminho feliz e dado errado
+
+Ensaiar só com o dado certo esconde o que quebra. Teste o próprio `refazer.py` com o errado.
+
+**Preveja:** um `conferir.py` quebra no meio. O `refazer.py` diz *confere*, diz *falhou* ou para?
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Crie ensaio.py: monte numa pasta temporária (tempfile) um repositório de mentira com atividade-01, cujo conferir.py termina bem; atividade-02, cujo conferir.py sai com código 1; atividade-03, cujo conferir.py quebra; e sem atividade-04. Execute refazer.py sobre essa pasta, gravando em ensaio.csv, e mostre o resultado. Não copie nada para o repositório.
+```
+:::
+
+::: {.numeros}
+::: {.c-ok}
+confere\
+[1]{.numerao}
+:::
+::: {.c-risco}
+falhou\
+[2]{.numerao}
+:::
+::: {}
+ausente\
+[11]{.numerao}
+:::
+:::
+
+**Confira:** se o resultado for outro, o erro está no `refazer.py`: descreva o caso ao agente e rode de novo.
+
+## Teste 3: dado pessoal e senha
+
+Uma pasta publicada leva junto tudo o que está nela. Antes, procure.
+
+**Preveja:** quantas linhas do `rascunho.txt` o programa vai acusar?
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Crie varrer.py, executado como: python varrer.py <pasta> <saida>. Percorra a pasta e as subpastas, menos .git, nos arquivos .txt, .md, .csv, .json, .html e .py. Grave arquivo;linha;tipo, com o caminho relativo à pasta. Tipos: cpf (000.000.000-00), email e senha (senha, password, token ou api_key, depois : ou = e um valor). Nunca copie o valor encontrado, nem na tela. Sem argumentos: a pasta acima desta e achados.csv. Execute sem argumentos.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** `rascunho.txt` aparece três vezes: cpf, email e senha. Outros achados? Decida um a um: fictício, trocar ou retirar.
+:::
+
+::: {.fonte}
+Dados inventados. O programa só acha o que tem o formato descrito: nome de pessoa, por exemplo, passa.
+:::
+
+## Atenção: apagar não apaga o histórico
+
+**Preveja:** apagada a senha e gravada a versão, ela saiu do repositório?
+
+::: {.fluxo}
+::: {}
+**1. Apagar**\
+As linhas de CPF, e-mail e senha do `rascunho.txt`
+:::
+::: {}
+**2. Gravar**\
+"Atividade 15: rascunho limpo"
+:::
+::: {.c-risco}
+**3. Abrir *History***\
+Clique na primeira versão da atividade: a senha continua lá
+:::
+:::
+
+::: {.destaque .atencao}
+**O erro:** apagar o arquivo e publicar. A versão antiga vai junto. Uma senha de verdade que entrou no histórico precisa ser **trocada**.
+:::
+
+::: {.destaque .decisao}
+**Na dúvida, o repositório fica privado.** Publicar é uma decisão sua, e de quem responde pelos dados.
+:::
+
+## Teste 4: o LEIA-ME que outra pessoa segue
+
+Preencha **você** o `LEIA-ME-colega.md`: o que é, como abrir, como refazer, o que conferir à mão e o que ainda não funciona.
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia LEIA-ME-colega.md como quem nunca viu este trabalho. Liste o que falta para refazer e o que está ambíguo. Não altere arquivos.
+```
+:::
+
+**Preveja:** em qual título o seu colega vai parar primeiro?
+
+::: {.versus}
+::: {.lado-risco}
+**Você ajuda**
+
+"É só clicar ali." O texto parece completo e não está.
+:::
+::: {.lado-ok}
+**Você observa**
+
+Anote onde ele parou. Corrija o texto e peça que tente de novo.
+:::
+:::
+
+## Teste 5: a banca de um colega
+
+Na avaliação por pares, um colega examina o valor e a qualidade do trabalho (TOPPING, 1998). Mostre um caso certo (`refazer.py`) e um errado (`ensaio.py`).
+
+**Preveja:** o colega vai responder "sim" às três primeiras perguntas?
+
+::: {.cartoes .banca}
+::: {.c-violeta}
+![](../midia/icones/lupa.png){alt=""}
+
+**Sim ou não, e o que viu**
+
+O problema ficou claro? A demonstração funcionou? Disse o que não funciona?
+:::
+::: {.c-pessoa}
+![](../midia/icones/chave.png){alt=""}
+
+**Devolutiva**
+
+Aonde quer chegar, como está agora, qual o próximo passo (HATTIE; TIMPERLEY, 2007)
+:::
+:::
+
+::: {.destaque .conferido}
+**Confira:** em `banca.md`, cada resposta cita um arquivo, um número ou uma mensagem que o colega viu.
+:::
+
+## Entrega
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/pecas.png){alt=""}
+
+**Na pasta**
+
+`refazer.py`, `refazer.csv`, `ensaio.csv`, `varrer.py`, `achados.csv`, LEIA-ME e banca
+:::
+::: {.c-pessoa}
+![](../midia/icones/balanca.png){alt=""}
+
+**Decisão de gestão**
+
+Em `registro.md`: o que precisa estar pronto antes de outra pessoa usar o trabalho
+:::
+:::
+
+::: {.destaque .conferido}
+**Critério de aceite:** peça "execute conferir.py e mostre a saída"; ele responde **"Confere"**. Grave "Atividade 15: laboratório fechado".
+:::
+
+Para fechar o repositório, copie o seu LEIA-ME para a raiz de `laboratorio-ia` com o nome `README.md`.

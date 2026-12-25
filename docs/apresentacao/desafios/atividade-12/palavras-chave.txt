@@ -1,0 +1,4 @@
+salario: salario, salarios, beneficio, beneficios, vale, aumento, pagamento
+lideranca: gestor, gestora, chefe, lider, coordenador, feedback
+ferramentas: sistema, computador, internet, impressora, planilha
+carga: hora extra, horas extras, prazo, sobrecarga, demanda

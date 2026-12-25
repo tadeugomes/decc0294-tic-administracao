@@ -1,0 +1,5 @@
+RASCUNHO DO PROJETO (tudo inventado, usado no teste 3)
+Reclamação de teste, aberta por Fulana de Tal.
+CPF: 123.456.789-00
+Contato: fulana.tal@exemplo.test
+senha: abacaxi123

@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/como-funciona.jpg){.capa fig-alt="Uma esteira leva pedaços de texto até um modelo de inteligência artificial, que mostra candidatos ao próximo pedaço com barras de probabilidade."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/como-funciona.html){.botao}
+[Atividade prática](atividade-03.qmd){.botao}
 :::
 
 ## O número que veio do nada {#o-caso}

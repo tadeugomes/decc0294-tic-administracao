@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/escala.jpg){.capa fig-alt="Muitas folhas sendo separadas em quatro pilhas coloridas, com uma lupa sobre algumas."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/escala.html){.botao}
+[Atividade prática](atividade-12.qmd){.botao}
 :::
 
 ## Onde está o maior problema? {#o-caso}

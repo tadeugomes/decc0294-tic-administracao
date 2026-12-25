@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/consulta.jpg){.capa fig-alt="Duas tabelas grandes ligadas por uma chave dourada."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/consulta.html){.botao}
+[Atividade prática](atividade-09.qmd){.botao}
 :::
 
 ## Um total que não fecha {#o-caso}

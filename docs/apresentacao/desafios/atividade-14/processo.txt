@@ -1,0 +1,19 @@
+PROCESSO (FICTÍCIO): reembolso de quilometragem
+
+Quem faz hoje: assistente financeiro.
+Cada pedido: uma pessoa usou o próprio carro numa viagem de trabalho de um dia.
+
+A conta: quilômetros x R$ 1,20 + pedágio.
+
+O setor recusa o pedido quando:
+- quilômetros ou pedágio estão em branco;
+- há texto no lugar de número;
+- os quilômetros são zero ou negativos;
+- os quilômetros passam de 800 num único dia;
+- o pedágio é negativo.
+
+Pedágio zero é aceito: há viagens sem pedágio.
+Vírgula decimal é aceita: 12,50.
+
+SEGUNDA VERSÃO (só depois da primeira):
+total acima de R$ 300,00 precisa da aprovação do gestor.

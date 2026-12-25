@@ -1,0 +1,26 @@
+Contas a pagar (regras fictícias)
+
+As notas vêm da API do servidor.py. O cadastro está em fornecedores.csv.
+
+Destino de cada nota (arquivo fila.csv, colunas id,fornecedor,valor,destino,motivo):
+  "parada"   valor ou fornecedor vazio. A nota não segue no fluxo.
+  "excecao"  valor acima de R$ 2.000, ou valor diferente de valor_pedido,
+             ou fornecedor fora do cadastro.
+  "lote"     todas as demais.
+"Acima de R$ 2.000" não inclui o próprio número.
+
+Aprovação (arquivo aprovacoes.csv, colunas id,decisao,cargo), preenchida por uma pessoa:
+  uma linha para cada nota que não está parada.
+  decisao: aprovar ou recusar.
+  Aprovar somente se o valor é igual ao valor_pedido e o fornecedor está no cadastro.
+  cargo: o cargo de quem decidiu.
+
+Pagamento: somente nota com decisao "aprovar", uma única vez, pelo endereço /api/v1/pagamentos.
+
+Custo do mês (arquivo custo.csv, colunas item,custo_mensal), com valores fictícios:
+  volume: 1.200 notas por mês
+  cada resposta do modelo: 3.000 tokens de entrada e 500 de saída
+  modelo pequeno: R$ 4,00 (entrada) e R$ 16,00 (saída) por milhão de tokens
+  modelo grande:  R$ 30,00 (entrada) e R$ 150,00 (saída) por milhão de tokens
+  revisão por pessoa: 1 min por nota, a R$ 40,00 por hora
+  itens: pequeno, grande e revisao

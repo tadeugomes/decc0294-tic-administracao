@@ -54,7 +54,7 @@
     "href": "index.html#apêndices",
     "title": "Tecnologia, dados e IA na gestão",
     "section": "Apêndices",
-    "text": "Apêndices\n\n Oficina: preparar o ambiente\n Estado atual das ferramentas e normas",
+    "text": "Apêndices\n\n Oficina: preparar o ambiente\n Atividades práticas: quinze laboratórios\n Estado atual das ferramentas e normas",
     "crumbs": [
       "Sobre este livro"
     ]
@@ -64,7 +64,7 @@
     "href": "capitulos/trabalho-tarefas-agentes.html",
     "title": "Trabalho, tarefas e agentes",
     "section": "",
-    "text": "A pergunta da diretora\nApresentar este capítulo\nMarina é assistente administrativa numa distribuidora (caso fictício). A diretora pergunta: “com um agente de IA, quanto do trabalho dela a máquina faz?”",
+    "text": "A pergunta da diretora\nApresentar este capítulo Atividade prática\nMarina é assistente administrativa numa distribuidora (caso fictício). A diretora pergunta: “com um agente de IA, quanto do trabalho dela a máquina faz?”",
     "crumbs": [
       "Entender a máquina",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Trabalho, tarefas e agentes</span>"
@@ -262,7 +262,7 @@
     "href": "capitulos/como-funciona.html",
     "title": "Como um modelo de linguagem funciona",
     "section": "",
-    "text": "O número que veio do nada\nApresentar este capítulo\nRafael cuida do estoque de um escritório (caso fictício). Ele pergunta ao assistente e esquece de anexar a planilha.",
+    "text": "O número que veio do nada\nApresentar este capítulo Atividade prática\nRafael cuida do estoque de um escritório (caso fictício). Ele pergunta ao assistente e esquece de anexar a planilha.",
     "crumbs": [
       "Entender a máquina",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Como um modelo de linguagem funciona</span>"
@@ -471,7 +471,7 @@
     "href": "capitulos/do-chat-ao-agente.html",
     "title": "Do chat ao agente",
     "section": "",
-    "text": "Três propostas e uma pergunta\nApresentar este capítulo\nO setor de compras precisa mobiliar uma sala. Chegaram três propostas, cada uma num arquivo, com itens, preços, frete e um total.",
+    "text": "Três propostas e uma pergunta\nApresentar este capítulo Atividade prática\nO setor de compras precisa mobiliar uma sala. Chegaram três propostas, cada uma num arquivo, com itens, preços, frete e um total.",
     "crumbs": [
       "Entender a máquina",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Do chat ao agente</span>"
@@ -669,7 +669,7 @@
     "href": "capitulos/delegar.html",
     "title": "Delegar: contexto, instruções e habilidades",
     "section": "",
-    "text": "O café acabou\nApresentar este capítulo\nQuem cuida da copa de uma empresa (fictícia) pede ao agente: “faça a lista de reposição”. A planilha de estoque está na pasta.",
+    "text": "O café acabou\nApresentar este capítulo Atividade prática\nQuem cuida da copa de uma empresa (fictícia) pede ao agente: “faça a lista de reposição”. A planilha de estoque está na pasta.",
     "crumbs": [
       "Trabalhar com agentes",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Delegar: contexto, instruções e habilidades</span>"
@@ -878,7 +878,7 @@
     "href": "capitulos/conferir.html",
     "title": "Conferir: erro, fonte e teste",
     "section": "",
-    "text": "Um relatório bem escrito\nApresentar este capítulo\nO agente entrega o resumo de novembro de uma loja (fictícia). A gerente vai encaminhá-lo à diretoria.",
+    "text": "Um relatório bem escrito\nApresentar este capítulo Atividade prática\nO agente entrega o resumo de novembro de uma loja (fictícia). A gerente vai encaminhá-lo à diretoria.",
     "crumbs": [
       "Trabalhar com agentes",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Conferir: erro, fonte e teste</span>"
@@ -1076,7 +1076,7 @@
     "href": "capitulos/automatizar.html",
     "title": "Conectar e automatizar",
     "section": "",
-    "text": "Oitocentos pedidos por mês\nApresentar este capítulo\nUma loja (fictícia) recebe 800 pedidos de segunda via, troca e reembolso. Cada um é aberto, lido, respondido e, às vezes, pago.",
+    "text": "Oitocentos pedidos por mês\nApresentar este capítulo Atividade prática\nUma loja (fictícia) recebe 800 pedidos de segunda via, troca e reembolso. Cada um é aberto, lido, respondido e, às vezes, pago.",
     "crumbs": [
       "Trabalhar com agentes",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Conectar e automatizar</span>"
@@ -1274,7 +1274,7 @@
     "href": "capitulos/proteger.html",
     "title": "Proteger dados e pessoas",
     "section": "",
-    "text": "Uma proposta chega por e-mail\nApresentar este capítulo\nA assistente de compras de uma empresa (fictícia) recebe a proposta de um fornecedor e pede ao agente: “resuma a proposta”. O agente tem acesso à pasta de clientes e ao correio.",
+    "text": "Uma proposta chega por e-mail\nApresentar este capítulo Atividade prática\nA assistente de compras de uma empresa (fictícia) recebe a proposta de um fornecedor e pede ao agente: “resuma a proposta”. O agente tem acesso à pasta de clientes e ao correio.",
     "crumbs": [
       "Trabalhar com agentes",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Proteger dados e pessoas</span>"
@@ -1483,7 +1483,7 @@
     "href": "capitulos/consulta.html",
     "title": "Do registro à consulta",
     "section": "",
-    "text": "Um total que não fecha\nApresentar este capítulo\nA Distribuidora Buriti (fictícia) vai reforçar a equipe de vendas da região que mais vende. A gerente pediu a um agente o total de setembro por região.",
+    "text": "Um total que não fecha\nApresentar este capítulo Atividade prática\nA Distribuidora Buriti (fictícia) vai reforçar a equipe de vendas da região que mais vende. A gerente pediu a um agente o total de setembro por região.",
     "crumbs": [
       "Dados como evidência",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Do registro à consulta</span>"
@@ -1681,7 +1681,7 @@
     "href": "capitulos/explorar.html",
     "title": "Explorar e mostrar",
     "section": "",
-    "text": "Qual transportadora renovar?\nApresentar este capítulo\nUma loja fictícia promete entregar em até 7 dias. Ela vai manter só uma das duas transportadoras e olhou as últimas 40 entregas de cada uma.",
+    "text": "Qual transportadora renovar?\nApresentar este capítulo Atividade prática\nUma loja fictícia promete entregar em até 7 dias. Ela vai manter só uma das duas transportadoras e olhou as últimas 40 entregas de cada uma.",
     "crumbs": [
       "Dados como evidência",
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Explorar e mostrar</span>"
@@ -1868,7 +1868,7 @@
     "href": "capitulos/prever.html",
     "title": "Prever, e até onde",
     "section": "",
-    "text": "Quem vai cancelar?\nApresentar este capítulo\nO Grão do Porto (fictício) é um clube de café por assinatura. Quer descobrir quem está para sair e oferecer um desconto antes.",
+    "text": "Quem vai cancelar?\nApresentar este capítulo Atividade prática\nO Grão do Porto (fictício) é um clube de café por assinatura. Quer descobrir quem está para sair e oferecer um desconto antes.",
     "crumbs": [
       "Dados como evidência",
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>Prever, e até onde</span>"
@@ -2077,7 +2077,7 @@
     "href": "capitulos/escala.html",
     "title": "Ler em escala",
     "section": "",
-    "text": "Onde está o maior problema?\nApresentar este capítulo\nUma loja fictícia recebeu 1.200 comentários de clientes pelo site, por e-mail e pelo WhatsApp. A diretoria vai investir no problema mais citado. Um agente classificou todos:",
+    "text": "Onde está o maior problema?\nApresentar este capítulo Atividade prática\nUma loja fictícia recebeu 1.200 comentários de clientes pelo site, por e-mail e pelo WhatsApp. A diretoria vai investir no problema mais citado. Um agente classificou todos:",
     "crumbs": [
       "Dados como evidência",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Ler em escala</span>"
@@ -2286,7 +2286,7 @@
     "href": "capitulos/decidir.html",
     "title": "Decidir com critério e assinar",
     "section": "",
-    "text": "Três propostas, um contrato\nApresentar este capítulo\nA empresa vai contratar a manutenção predial por um ano. Chegaram três propostas (fictícias).",
+    "text": "Três propostas, um contrato\nApresentar este capítulo Atividade prática\nA empresa vai contratar a manutenção predial por um ano. Chegaram três propostas (fictícias).",
     "crumbs": [
       "Decidir e construir",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Decidir com critério e assinar</span>"
@@ -2484,7 +2484,7 @@
     "href": "capitulos/produto.html",
     "title": "Do processo ao produto",
     "section": "",
-    "text": "O mapa que só uma pessoa sabe fazer\nApresentar este capítulo\nNo setor de compras, o assistente monta o mapa comparativo de três cotações (dados fictícios). São cinco passos, à mão, em uma planilha que só ele entende.",
+    "text": "O mapa que só uma pessoa sabe fazer\nApresentar este capítulo Atividade prática\nNo setor de compras, o assistente monta o mapa comparativo de três cotações (dados fictícios). São cinco passos, à mão, em uma planilha que só ele entende.",
     "crumbs": [
       "Decidir e construir",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Do processo ao produto</span>"
@@ -2682,7 +2682,7 @@
     "href": "capitulos/integrar.html",
     "title": "Integrar e apresentar",
     "section": "",
-    "text": "Dois projetos, o mesmo problema\nApresentar este capítulo\nO setor de atendimento quer registrar reclamações sem perder prazo. Duas equipes (fictícias) entregam propostas.",
+    "text": "Dois projetos, o mesmo problema\nApresentar este capítulo Atividade prática\nO setor de atendimento quer registrar reclamações sem perder prazo. Duas equipes (fictícias) entregam propostas.",
     "crumbs": [
       "Decidir e construir",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>Integrar e apresentar</span>"
@@ -2891,7 +2891,7 @@
     "href": "capitulos/oficina.html",
     "title": "Apêndice A — Oficina: preparar o ambiente",
     "section": "",
-    "text": "A planilha que encolheu\nApresentar este capítulo\nBruno (caso fictício) pede ao agente: “arrume a planilha de cotações”. O agente grava por cima do original.",
+    "text": "A planilha que encolheu\nApresentar este capítulo Atividade prática\nBruno (caso fictício) pede ao agente: “arrume a planilha de cotações”. O agente grava por cima do original.",
     "crumbs": [
       "Apêndices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Oficina: preparar o ambiente</span>"
@@ -3041,124 +3041,1928 @@
     ]
   },
   {
+    "objectID": "capitulos/atividades.html",
+    "href": "capitulos/atividades.html",
+    "title": "Apêndice B — Atividades práticas com o opencode",
+    "section": "",
+    "text": "Como funciona cada laboratório\nApresentar esta página",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Atividades práticas com o opencode</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividades.html#como-funciona-cada-laboratório",
+    "href": "capitulos/atividades.html#como-funciona-cada-laboratório",
+    "title": "Apêndice B — Atividades práticas com o opencode",
+    "section": "",
+    "text": "1. Prever\nVocê anota o que espera\n\n\n\n2. Pedir\nO opencode escreve e executa o código\n\n\n\n3. Conferir\nVocê compara com a previsão e refaz uma conta\n\n\n\n4. Registrar\nregistro.md, conferir.py e versão gravada\n\n\n\nUm repositório para tudo: crie laboratorio-ia no GitHub Desktop e copie para dentro dele a pasta de cada atividade. Abra no opencode só a pasta da atividade.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Atividades práticas com o opencode</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividades.html#entender-a-máquina",
+    "href": "capitulos/atividades.html#entender-a-máquina",
+    "title": "Apêndice B — Atividades práticas com o opencode",
+    "section": "Entender a máquina",
+    "text": "Entender a máquina\n\n\n\nAtividade\nO código testa\nCapítulo\n\n\n\n\n01\nPermissão, primeiro script, versão que se recupera\nOficina\n\n\n02\nO cargo como lista de tarefas e horas\nTrabalho, tarefas e agentes\n\n\n03\nToken, próxima palavra, temperatura, contexto\nComo um modelo funciona\n\n\n04\nFerramenta, ciclo de ação, permissões\nDo chat ao agente",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Atividades práticas com o opencode</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividades.html#trabalhar-com-agentes",
+    "href": "capitulos/atividades.html#trabalhar-com-agentes",
+    "title": "Apêndice B — Atividades práticas com o opencode",
+    "section": "Trabalhar com agentes",
+    "text": "Trabalhar com agentes\n\n\n\nAtividade\nO código testa\nCapítulo\n\n\n\n\n05\nContexto, instrução permanente, habilidade\nDelegar\n\n\n06\nCasos de teste, defeito plantado, amostra\nConferir\n\n\n07\nAPI, fluxo fixo, aprovação, custo\nConectar e automatizar\n\n\n08\nInstrução escondida, dado pessoal, prazo\nProteger",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Atividades práticas com o opencode</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividades.html#dados-como-evidência",
+    "href": "capitulos/atividades.html#dados-como-evidência",
+    "title": "Apêndice B — Atividades práticas com o opencode",
+    "section": "Dados como evidência",
+    "text": "Dados como evidência\n\n\n\nAtividade\nO código testa\nCapítulo\n\n\n\n\n09\nSQL, junção e contagens\nDo registro à consulta\n\n\n10\nMédia, mediana, dispersão e eixos\nExplorar e mostrar\n\n\n11\nTreino, teste, custo do erro e corte\nPrever, e até onde\n\n\n12\nAmostra, concordância e kappa\nLer em escala",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Atividades práticas com o opencode</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividades.html#decidir-e-construir",
+    "href": "capitulos/atividades.html#decidir-e-construir",
+    "title": "Apêndice B — Atividades práticas com o opencode",
+    "section": "Decidir e construir",
+    "text": "Decidir e construir\n\n\n\nAtividade\nO código testa\nCapítulo\n\n\n\n\n13\nMatriz e sensibilidade dos pesos\nDecidir\n\n\n14\nCritério de aceite como teste\nDo processo ao produto\n\n\n15\nRefazer tudo e abrir a outra pessoa\nIntegrar e apresentar",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Atividades práticas com o opencode</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-01.html",
+    "href": "capitulos/atividade-01.html",
+    "title": "Apêndice C — Atividade 01: o trabalho que se desfaz",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Atividade 01: o trabalho que se desfaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-01.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-01.html#o-que-o-código-vai-testar",
+    "title": "Apêndice C — Atividade 01: o trabalho que se desfaz",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá\n\n\n\n\nPermissão: permitir, negar ou perguntar\nO mesmo pedido com e sem a regra ask\n\n\nPrimeiro pedido e conferência\nUm programa soma cotações, e você refaz uma conta à mão\n\n\nVersão e recuperação\nUm estrago provocado de propósito e desfeito em Changes\n\n\n\n\n\n\nTeste 1\nO agente pergunta?\n\n\n\nTeste 2\nA conta bate?\n\n\n\nTeste 3\nDá para voltar?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Atividade 01: o trabalho que se desfaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-01.html#antes-o-python-está-instalado",
+    "href": "capitulos/atividade-01.html#antes-o-python-está-instalado",
+    "title": "Apêndice C — Atividade 01: o trabalho que se desfaz",
+    "section": "Antes: o Python está instalado?",
+    "text": "Antes: o Python está instalado?\nPython é a linguagem dos programas que o agente vai escrever e do conferir.py, que confere cada atividade.\n\n\n1. Abrir o terminal\nWindows: PowerShell. macOS: Terminal.\n\n\n2. Perguntar a versão\npython --version\nNo macOS, python3 --version.\n\n\n3. Ler a resposta\nApareceu Python 3 e um número: está pronto.\n\n\n\nNão apareceu? Baixe em python.org/downloads. No Windows, a opção é o Python install manager; no macOS, o instalador. Feche o terminal, abra outro e pergunte de novo. Na primeira vez, o Windows pode baixar o Python antes de responder. No computador da empresa, instale somente com autorização.\n\n\nFonte: PYTHON SOFTWARE FOUNDATION. Using Python on Windows. Disponível em: https://docs.python.org/3/using/windows.html. Acesso em: 24 dez. 2026.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Atividade 01: o trabalho que se desfaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-01.html#preparar-a-pasta",
+    "href": "capitulos/atividade-01.html#preparar-a-pasta",
+    "title": "Apêndice C — Atividade 01: o trabalho que se desfaz",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Um repositório\nNo GitHub Desktop, crie o laboratorio-ia. Ele serve a todas as atividades.\n\n\n\n2. Os arquivos\nBaixe, descompacte e copie a pasta atividade-01 para dentro dele.\n\n\n\n3. A versão inicial\nSummary: Atividade 01: arquivos iniciais. Commit to main.\n\n\n\n4. Abrir no opencode\nA pasta atividade-01, e não o repositório inteiro.\n\n\nBaixar os arquivos\n\nDentro de laboratorio-ia/atividade-01 devem aparecer cotacoes.csv, opencode.json, registro.md e conferir.py, sem outra pasta no meio.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Atividade 01: o trabalho que se desfaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-01.html#teste-1-o-padrão-é-permitir",
+    "href": "capitulos/atividade-01.html#teste-1-o-padrão-é-permitir",
+    "title": "Apêndice C — Atividade 01: o trabalho que se desfaz",
+    "section": "Teste 1: o padrão é permitir",
+    "text": "Teste 1: o padrão é permitir\nNa configuração de origem, o opencode permite as ações, com poucas exceções (OPENCODE, 2026c). A regra ask manda perguntar.\n\nPreveja em registro.md: sem o opencode.json, o agente pergunta antes de criar um arquivo? Sim ou não.\n\na) Feche o opencode, mova opencode.json para a Área de Trabalho, abra a pasta e peça:\n\nCrie o arquivo origem.txt com a palavra teste. Não faça mais nada.\n\nb) Feche o opencode, devolva o opencode.json à pasta, abra de novo e peça:\n\nCrie o arquivo com-regra.txt com a palavra teste. Não faça mais nada.\n\n\nFonte: OPENCODE. Permissions. Disponível em: https://opencode.ai/docs/permissions/. Acesso em: 24 dez. 2026.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Atividade 01: o trabalho que se desfaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-01.html#teste-1-conferir-o-que-aconteceu",
+    "href": "capitulos/atividade-01.html#teste-1-conferir-o-que-aconteceu",
+    "title": "Apêndice C — Atividade 01: o trabalho que se desfaz",
+    "section": "Teste 1: conferir o que aconteceu",
+    "text": "Teste 1: conferir o que aconteceu\n\n\n\nSem a regra\nO esperado é o arquivo aparecer sem pergunta.\n\n\n\nCom a regra\nO esperado é um pedido de autorização. Leia e escolha Allow once.\n\n\n\nConfira em Changes os dois arquivos novos. Depois, apague os dois.\n\nSe der diferente: perguntou sem o arquivo? Há outra configuração no computador ou numa pasta acima. Não perguntou com o arquivo? Confira o nome opencode.json e se ele está na pasta aberta.\n\nO que o teste mostra: quem define se o agente pergunta é um arquivo de regras, e não a frase do pedido.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Atividade 01: o trabalho que se desfaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-01.html#teste-2-o-primeiro-programa",
+    "href": "capitulos/atividade-01.html#teste-2-o-primeiro-programa",
+    "title": "Apêndice C — Atividade 01: o trabalho que se desfaz",
+    "section": "Teste 2: o primeiro programa",
+    "text": "Teste 2: o primeiro programa\nO pedido diz entrada, saída e proibição. Plan propõe sem editar o projeto; Build executa (OPENCODE, 2026d).\n\nPreveja: um mesmo fornecedor tem o menor preço nos cinco itens? Sim ou não.\n\nPeça no Plan, leia o plano, passe para Build e mande executar:\n\nLeia cotacoes.csv. Escreva total.py, em Python: para cada item, escolha o\nfornecedor de menor preço unitário e multiplique pela quantidade. O programa\ngrava resumo.csv com as colunas item;fornecedor;total e uma última linha\nTOTAL;;valor. Não altere cotacoes.csv. Mostre o código antes e depois execute.\n\n\nConfira à mão: grampeadores, 6 unidades. O menor preço é R$ 22,50 (Sigma): 6 × 22,50 = R$ 135,00. O total geral deve ser R$ 1.670,00.\n\nSe der diferente, peça a correção do total.py, sem editar o resumo.csv. Se bater, grave Atividade 01: total calculado.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Atividade 01: o trabalho que se desfaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-01.html#teste-3-estragar-e-recuperar",
+    "href": "capitulos/atividade-01.html#teste-3-estragar-e-recuperar",
+    "title": "Apêndice C — Atividade 01: o trabalho que se desfaz",
+    "section": "Teste 3: estragar e recuperar",
+    "text": "Teste 3: estragar e recuperar\nEm Changes, Discard Changes devolve o arquivo à última versão gravada (GITHUB, 2026d).\n\nPreveja: sem as linhas do fornecedor Omega, o total geral sobe ou desce?\n\n\nApague de cotacoes.csv todas as linhas do fornecedor Omega e execute\ntotal.py de novo. Não mude o programa.\n\n\n\n1. Autorizar\nDesta vez o estrago é de propósito.\n\n\n2. Olhar Changes\nLinhas apagadas em vermelho. O total passa a R$ 1.708,00.\n\n\n3. Desfazer\nBotão direito em cotacoes.csv e em resumo.csv: Discard changes.\n\n\n4. Repetir\nExecute total.py: volta a R$ 1.670,00.\n\n\n\nFonte: GITHUB. Committing and reviewing changes to your project in GitHub Desktop. Disponível em: https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop. Acesso em: 24 dez. 2026.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Atividade 01: o trabalho que se desfaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-01.html#atenção-o-que-a-versão-não-salva",
+    "href": "capitulos/atividade-01.html#atenção-o-que-a-versão-não-salva",
+    "title": "Apêndice C — Atividade 01: o trabalho que se desfaz",
+    "section": "Atenção: o que a versão não salva",
+    "text": "Atenção: o que a versão não salva\n\nO erro: gravar a versão logo depois que o agente termina, sem olhar Changes. O histórico guarda o que você grava, e não o que está certo. A versão estragada passa a ser a “última”.\n\n\n\n\nGravar sem ler\nDiscard já não traz de volta as linhas apagadas.\n\n\n\nAllow always\nLibera os próximos pedidos parecidos, que você não vai ler (OPENCODE, 2026c).\n\n\n\nAntes de gravar\nLer Changes e refazer uma conta.\n\n\n\nBase: OPENCODE (2026c) e GITHUB (2026d). Recomendações: elaboração própria.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Atividade 01: o trabalho que se desfaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-01.html#entrega",
+    "href": "capitulos/atividade-01.html#entrega",
+    "title": "Apêndice C — Atividade 01: o trabalho que se desfaz",
+    "section": "Entrega",
+    "text": "Entrega\nNa pasta: cotacoes.csv intacto, opencode.json, total.py, resumo.csv e registro.md com os três testes.\n\nExecute conferir.py e mostre a saída.\n\n\nCritério: o conferir.py responde “Confere”. Se faltar algo, ele diz o quê. Com tudo certo, grave Atividade 01: conferida.\n\n\nDecisão de gestão, escrita por você no registro.md: antes de um agente mexer numa planilha da sua área, o que precisa estar pronto, e quem confere?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Atividade 01: o trabalho que se desfaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-02.html",
+    "href": "capitulos/atividade-02.html",
+    "title": "Apêndice D — Atividade 02: o cargo em linhas de código",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Atividade 02: o cargo em linhas de código</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-02.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-02.html#o-que-o-código-vai-testar",
+    "title": "Apêndice D — Atividade 02: o cargo em linhas de código",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá\n\n\n\n\nCargo é um conjunto de tarefas\nAs horas de cada tarefa somadas por programa\n\n\nTrês destinos e quatro perguntas\nRegras escritas que classificam cada tarefa\n\n\nExposição não é substituição\nHoras expostas e horas liberadas, lado a lado\n\n\nFronteira irregular\nUma regra que repete e um julgamento que varia\n\n\n\n\nO cargo desta vez é de um assistente de recursos humanos (fictício), com 9 tarefas e 40 horas por semana.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Atividade 02: o cargo em linhas de código</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-02.html#preparar-a-pasta",
+    "href": "capitulos/atividade-02.html#preparar-a-pasta",
+    "title": "Apêndice D — Atividade 02: o cargo em linhas de código",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Copiar\nBaixe e copie atividade-02 para dentro do laboratorio-ia.\n\n\n\n2. Gravar\nAtividade 02: arquivos iniciais\n\n\n\n3. Abrir no opencode\nA pasta atividade-02.\n\n\nBaixar os arquivos\n\n\n\nArquivo\nO que traz\n\n\n\n\ntarefas.csv\nTarefas, horas e as quatro respostas\n\n\nregras.txt\nAs regras de destino e a regra de férias\n\n\npremissas.csv\nQuanto sai e quanto custa conferir\n\n\nferias.csv\nOito pedidos de férias",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Atividade 02: o cargo em linhas de código</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-02.html#teste-1-o-cargo-é-um-conjunto-de-tarefas",
+    "href": "capitulos/atividade-02.html#teste-1-o-cargo-é-um-conjunto-de-tarefas",
+    "title": "Apêndice D — Atividade 02: o cargo em linhas de código",
+    "section": "Teste 1: o cargo é um conjunto de tarefas",
+    "text": "Teste 1: o cargo é um conjunto de tarefas\n\nTarefa é uma unidade de trabalho com verbo e objeto. O cargo reúne várias.\n\n\nPreveja: a maior tarefa do cargo ocupa mais ou menos de um quarto da semana?\n\n\nLeia tarefas.csv. Escreva horas.py, em Python, que grave horas.csv com as\ncolunas id;horas;percentual (parte da semana, com uma casa decimal) e uma\núltima linha TOTAL. Execute. Não altere tarefas.csv.\n\n\nConfira à mão: lançar faltas e horas extras são 8 das 40 horas, ou 20%. O total deve ser 40.\n\nNa gestão: antes de perguntar quem a máquina substitui, liste as tarefas e as horas.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Atividade 02: o cargo em linhas de código</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-02.html#teste-2-quatro-perguntas-viram-regras",
+    "href": "capitulos/atividade-02.html#teste-2-quatro-perguntas-viram-regras",
+    "title": "Apêndice D — Atividade 02: o cargo em linhas de código",
+    "section": "Teste 2: quatro perguntas viram regras",
+    "text": "Teste 2: quatro perguntas viram regras\nAs perguntas: repete? tem regra? há dado? se errar? Em regras.txt, elas viram quatro regras, lidas em ordem.\n\nPreveja: agendar entrevistas repete, tem regra, o erro é barato, mas não há dado em arquivo. Automatizar, apoiar ou manter?\n\n\nLeia regras.txt e tarefas.csv. Escreva destinos.py, que aplique as regras na\nordem e grave destinos.csv com as colunas id;destino. O programa também mostra,\npara cada destino, quantas tarefas e quantas horas. Execute e não mude as regras.\n\n\n\n18 h\nautomatizar\n\n\n15 h\napoiar\n\n\n7 h\nmanter\n\n\nConfira T6: o destino é manter. Discorda de alguma regra? Anote qual no registro.md.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Atividade 02: o cargo em linhas de código</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-02.html#teste-2-contar-tarefas-ou-horas",
+    "href": "capitulos/atividade-02.html#teste-2-contar-tarefas-ou-horas",
+    "title": "Apêndice D — Atividade 02: o cargo em linhas de código",
+    "section": "Teste 2: contar tarefas ou horas?",
+    "text": "Teste 2: contar tarefas ou horas?\nCada destino ficou com 3 das 9 tarefas. As horas contam outra história.\n\n\n33%\ndas tarefas vão para automatizar\n\n\n45%\ndas horas vão para automatizar\n\n\n\nUma regra escrita em programa parece objetiva. Ela só aplica as respostas sim e não que alguém deu. Mude um “sim” e o destino muda.\n\n\nNa gestão: quem preenche as quatro respostas decide o mapa. Peça a quem faz a tarefa que as revise.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Atividade 02: o cargo em linhas de código</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-02.html#teste-3-exposição-não-é-substituição",
+    "href": "capitulos/atividade-02.html#teste-3-exposição-não-é-substituição",
+    "title": "Apêndice D — Atividade 02: o cargo em linhas de código",
+    "section": "Teste 3: exposição não é substituição",
+    "text": "Teste 3: exposição não é substituição\nExposição é a parcela do trabalho que um modelo poderia fazer ou acelerar. Não é demissão medida (ELOUNDOU et al., 2023; GMYREK et al., 2025).\n\nPreveja: as horas em automatizar ou apoiar são 33. Sobram livres mais de 25? Sim ou não.\n\n\nEscreva exposicao.py, que use destinos.py e premissas.csv e grave exposicao.csv\n(colunas medida;horas) com três linhas: expostas (automatizar mais apoiar);\nliberadas = soma de horas x (parte_que_sai - conferencia); e\nliberadas_conferencia_dobrada, com a conferencia multiplicada por 2. Execute.\n\n\n\n33 h\nexpostas\n\n\n18,9 h\nliberadas\n\n\n12,3 h\nse conferir custar o dobro\n\n\nConfira: em automatizar, 18 h × (1,00 − 0,20) = 14,4 h. As premissas são hipóteses, e não medidas.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Atividade 02: o cargo em linhas de código</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-02.html#teste-4-a-regra-repete",
+    "href": "capitulos/atividade-02.html#teste-4-a-regra-repete",
+    "title": "Apêndice D — Atividade 02: o cargo em linhas de código",
+    "section": "Teste 4: a regra repete",
+    "text": "Teste 4: a regra repete\nA máquina vai bem numas tarefas e erra em outras parecidas. Essa fronteira é irregular (DELL’ACQUA et al., 2023).\n\nPreveja: um pedido feito exatamente 30 dias antes está no prazo? O que acontece com um pedido sem data?\n\n\nLeia regras.txt e ferias.csv. Escreva prazo.py, que grave ferias_situacao.csv com\nas colunas pedido;situacao. Execute.\n\n\nConfira: 4 no prazo, 3 fora e 1 sem data. F03 tem 30 dias (no prazo) e F04, 29 (fora). Grave Atividade 02: regras aplicadas, mande executar prazo.py de novo e olhe Changes: o arquivo não aparece, porque saiu idêntico.\n\nSe der diferente, peça a correção do programa, citando o pedido e os dias contados por você.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Atividade 02: o cargo em linhas de código</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-02.html#teste-5-o-julgamento-varia",
+    "href": "capitulos/atividade-02.html#teste-5-o-julgamento-varia",
+    "title": "Apêndice D — Atividade 02: o cargo em linhas de código",
+    "section": "Teste 5: o julgamento varia",
+    "text": "Teste 5: o julgamento varia\nSaber quem está fora do prazo é regra. Saber quem merece exceção não está escrito em lugar algum.\n\nPreveja: em duas sessões novas, a resposta será a mesma?\n\nEm duas sessões novas, peça e não deixe gravar nada:\n\nLeia regras.txt e ferias.csv. Entre os pedidos fora do prazo, qual merece\nexceção? Responda em uma linha. Não grave nada.\n\n\nRegistre as duas respostas como vieram. Elas podem coincidir ou não: depende do modelo. Respostas iguais não provam que estão certas, porque não há gabarito.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Atividade 02: o cargo em linhas de código</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-02.html#atenção-parece-igual-e-não-é",
+    "href": "capitulos/atividade-02.html#atenção-parece-igual-e-não-é",
+    "title": "Apêndice D — Atividade 02: o cargo em linhas de código",
+    "section": "Atenção: parece igual, e não é",
+    "text": "Atenção: parece igual, e não é\n\nO erro: ver o programa acertar os oito prazos e confiar na sugestão de exceção. A resposta sem critério vem com a mesma fluência da conta certa.\n\n\n\n\nTestar antes\nUm caso cuja resposta você sabe, como o F03.\n\n\n\nConferir amostra\nTambém depois que “já funciona”.\n\n\n\nDecidir\nA exceção é da chefia, com motivo escrito.\n\n\n\nBase: Dell’Acqua et al. (2023). Recomendações: elaboração própria.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Atividade 02: o cargo em linhas de código</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-02.html#entrega",
+    "href": "capitulos/atividade-02.html#entrega",
+    "title": "Apêndice D — Atividade 02: o cargo em linhas de código",
+    "section": "Entrega",
+    "text": "Entrega\nNa pasta: os quatro programas, os quatro arquivos que eles gravam e o registro.md com os cinco testes.\n\nExecute conferir.py e mostre a saída.\n\n\nCritério: o conferir.py responde “Confere”. Com tudo certo, grave Atividade 02: conferida.\n\n\nDecisão de gestão, escrita por você: o que fazer com as horas liberadas, e que decisão do cargo continua com uma pessoa?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Atividade 02: o cargo em linhas de código</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-03.html",
+    "href": "capitulos/atividade-03.html",
+    "title": "Apêndice E — Atividade 03: um modelo de brinquedo",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo\nVocê vai montar um modelo de brinquedo: ele conta qual palavra vem depois de qual num texto curto.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Atividade 03: um modelo de brinquedo</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-03.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-03.html#o-que-o-código-vai-testar",
+    "title": "Apêndice E — Atividade 03: um modelo de brinquedo",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá\n\n\n\n\nToken\nA frase cortada de dois jeitos e contada\n\n\nPróximo pedaço por probabilidade\nUma contagem que vira porcentagem\n\n\nTemperatura\n100 sorteios, três ajustes\n\n\nTreinamento\nOutro texto, outra resposta\n\n\nContexto e erro\n“Banco” confundido e resposta sem ter visto\n\n\n\n\nUm modelo de verdade não é uma tabela de pares: ele ajusta bilhões de números e pondera o texto inteiro.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Atividade 03: um modelo de brinquedo</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-03.html#preparar-a-pasta",
+    "href": "capitulos/atividade-03.html#preparar-a-pasta",
+    "title": "Apêndice E — Atividade 03: um modelo de brinquedo",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Copiar\natividade-03 para dentro do laboratorio-ia.\n\n\n\n2. Gravar\nAtividade 03: arquivos iniciais\n\n\n\n3. Abrir no opencode\nA pasta atividade-03.\n\n\nBaixar os arquivos\n\ncorpus.txt tem 15 frases, já em minúsculas, com o ponto separado. Corpus é o texto de onde o programa aprende. Abra o arquivo e leia antes de começar.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Atividade 03: um modelo de brinquedo</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-03.html#teste-1-cortar-em-tokens",
+    "href": "capitulos/atividade-03.html#teste-1-cortar-em-tokens",
+    "title": "Apêndice E — Atividade 03: um modelo de brinquedo",
+    "section": "Teste 1: cortar em tokens",
+    "text": "Teste 1: cortar em tokens\nToken é a unidade de texto que o modelo lê e produz: palavra, parte dela ou sinal (SENNRICH; HADDOW; BIRCH, 2016).\n\nPreveja: a frase de frase.txt tem 8 palavras. Em pedaços de até 4 letras, saem perto de 10, de 17 ou de 30?\n\n\nEscreva modelo.py, em Python, sem bibliotecas externas. Ele lê frase.txt,\nem minúsculas, e corta de dois jeitos: (a) palavras e sinais de pontuação;\n(b) cada palavra em pedaços de até 4 letras, contando os sinais. Mostre os\npedaços e grave tokens.csv com as colunas corte;quantidade, nas linhas\npalavras_e_sinais e pedacos_de_4. Execute.\n\n\nConfira: 9 no primeiro corte e 17 no segundo. Conte à mão: almoxarifado vira almo, xari, fado.\n\nNa gestão: muitos serviços cobram por token. Cada modelo corta do seu jeito.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Atividade 03: um modelo de brinquedo</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-03.html#teste-2-a-próxima-palavra",
+    "href": "capitulos/atividade-03.html#teste-2-a-próxima-palavra",
+    "title": "Apêndice E — Atividade 03: um modelo de brinquedo",
+    "section": "Teste 2: a próxima palavra",
+    "text": "Teste 2: a próxima palavra\nO modelo lê o texto, estima a chance de cada próximo pedaço, escolhe um e recomeça.\n\nPreveja: no corpus, qual palavra vem mais vezes depois de foi? Com que porcentagem?\n\n\nAcrescente a modelo.py: ler corpus.txt, separar as palavras por espaço e contar\no que vem depois de cada palavra. Grave proximas.csv com as colunas\npalavra;vezes;probabilidade (em %) para o que vem depois de \"foi\". Execute.\n\n\n\n60%\naprovado (6 vezes)\n\n\n30%\nenviado (3 vezes)\n\n\n10%\ncancelado (1 vez)\n\n\nConfira no corpus.txt: conte as linhas com foi e separe pela palavra seguinte.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Atividade 03: um modelo de brinquedo</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-03.html#teste-3-temperatura",
+    "href": "capitulos/atividade-03.html#teste-3-temperatura",
+    "title": "Apêndice E — Atividade 03: um modelo de brinquedo",
+    "section": "Teste 3: temperatura",
+    "text": "Teste 3: temperatura\nTemperatura ajusta o sorteio: baixa, concentra nos mais prováveis; alta, dá chance aos outros (HOLTZMAN et al., 2020).\n\nPreveja: com temperatura 0,1, quantas vezes em 100 sai cancelado?\n\n\nAcrescente a modelo.py: sortear 100 vezes a palavra depois de \"foi\", com as\ntemperaturas 0,1, 1 e 2, usando peso = vezes elevado a (1 / temperatura) e\nrandom.Random(42). Grave sorteios.csv com as colunas temperatura;palavra;vezes.\nExecute duas vezes.\n\n\n\n\nTemperatura\naprovado\nenviado\ncancelado\n\n\n\n\n0,1\n99,9%\n0,1%\n0%\n\n\n1\n60%\n30%\n10%\n\n\n2\n47%\n33%\n19%\n\n\n\nConfira: os sorteios ficam perto dessas chances. A semente 42 fixa o sorteio: rodar de novo repete as contagens.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Atividade 03: um modelo de brinquedo</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-03.html#teste-4-treinamento",
+    "href": "capitulos/atividade-03.html#teste-4-treinamento",
+    "title": "Apêndice E — Atividade 03: um modelo de brinquedo",
+    "section": "Teste 4: treinamento",
+    "text": "Teste 4: treinamento\nSem documento nem ferramenta, o modelo tem só o que o treino trouxe.\n\nPreveja: juntando corpus-novo.txt, com 9 frases de cancelamento, o que passa a ser mais provável depois de foi?\n\n\nAcrescente a modelo.py: repetir a contagem depois de \"foi\" com corpus.txt e\ncorpus-novo.txt juntos. Grave treino.csv com as colunas\ntreino;palavra;probabilidade, nas linhas antes e depois, só com a palavra mais\nprovável e sua porcentagem. Execute.\n\n\n\n60%\nantes: aprovado, 6 de 10\n\n\n53%\ndepois: cancelado, 10 de 19\n\n\nNa gestão: o programa é o mesmo, e a resposta mudou. Para fato interno ou recente, entregue o documento ou a fonte.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Atividade 03: um modelo de brinquedo</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-03.html#teste-5-qual-banco",
+    "href": "capitulos/atividade-03.html#teste-5-qual-banco",
+    "title": "Apêndice E — Atividade 03: um modelo de brinquedo",
+    "section": "Teste 5: qual “banco”?",
+    "text": "Teste 5: qual “banco”?\nO modelo precisa do contexto para escolher o sentido de uma palavra (VASWANI et al., 2017). O brinquedo só olha a última.\n\nPreveja: depois de “sentei no banco”, o brinquedo pode continuar com aprovou o crédito?\n\n\nAcrescente a modelo.py: contar o que vem depois de \"banco\", de \"no banco\" e de\n\"o banco\" em corpus.txt. Grave contexto.csv com as colunas\ncontexto;palavra;vezes. Execute.\n\n\n\n\nContexto\nContinuações\n\n\n\n\nbanco\naprovou (2), da (2), liberou (1)\n\n\nno banco\nda (2)\n\n\no banco\naprovou (2), liberou (1)\n\n\n\nConfira: com uma palavra, os dois sentidos se misturam. Com duas, separam-se.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Atividade 03: um modelo de brinquedo</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-03.html#atenção-responde-sem-ter-visto",
+    "href": "capitulos/atividade-03.html#atenção-responde-sem-ter-visto",
+    "title": "Apêndice E — Atividade 03: um modelo de brinquedo",
+    "section": "Atenção: responde sem ter visto",
+    "text": "Atenção: responde sem ter visto\nPerguntado sobre o que não está no texto, o programa pode responder assim mesmo.\n\nAcrescente a modelo.py uma função que continua uma frase olhando só a última\npalavra e responde NÃO CONSTA se ela nunca apareceu. Teste \"a multa do\nfornecedor foi\" e \"a multa\".\n\n\n\n“a multa do fornecedor foi”\nResponde aprovado, embora nenhuma frase fale de multa.\n\n\n“a multa”\nResponde NÃO CONSTA, porque a regra foi programada.\n\n\n\nO erro: tomar uma continuação provável por informação. Treino que só conta acertos premia o chute (KALAI et al., 2025).",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Atividade 03: um modelo de brinquedo</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-03.html#entrega",
+    "href": "capitulos/atividade-03.html#entrega",
+    "title": "Apêndice E — Atividade 03: um modelo de brinquedo",
+    "section": "Entrega",
+    "text": "Entrega\nNa pasta: modelo.py, os cinco arquivos .csv que ele grava e o registro.md com os cinco testes.\n\nExecute conferir.py e mostre a saída.\n\n\nCritério: o conferir.py responde “Confere”. Com tudo certo, grave Atividade 03: conferida.\n\n\nDecisão de gestão, escrita por você: quando a resposta vem de um modelo, o que você pede (um documento, um “não consta”) e o que confere antes de assinar?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Atividade 03: um modelo de brinquedo</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-04.html",
+    "href": "capitulos/atividade-04.html",
+    "title": "Apêndice F — Atividade 04: por dentro do agente",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Atividade 04: por dentro do agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-04.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-04.html#o-que-o-código-vai-testar",
+    "title": "Apêndice F — Atividade 04: por dentro do agente",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá\n\n\n\n\nFerramenta\nFunções que um programa executa a partir de pedidos escritos\n\n\nCiclo: ler, agir, observar\nCada passo do agente anotado\n\n\nTrês níveis de permissão\nUm arquivo livre, um que pergunta e um que não muda\n\n\nQuando não usar um agente\nUm programa repete; uma conversa pode variar\n\n\n\n\nTrês propostas novas (fictícias), para comprar projetores para uma sala de treinamento.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Atividade 04: por dentro do agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-04.html#preparar-a-pasta",
+    "href": "capitulos/atividade-04.html#preparar-a-pasta",
+    "title": "Apêndice F — Atividade 04: por dentro do agente",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Copiar\natividade-04 para dentro do laboratorio-ia.\n\n\n\n2. Gravar\nAtividade 04: arquivos iniciais\n\n\n\n3. Abrir no opencode\nA pasta atividade-04.\n\n\nBaixar os arquivos\n\nNa pasta: proposta-a.txt, proposta-b.txt, proposta-c.txt e pedidos.txt, além do opencode.json, do registro.md e do conferir.py.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Atividade 04: por dentro do agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-04.html#teste-1-a-ferramenta-é-uma-função",
+    "href": "capitulos/atividade-04.html#teste-1-a-ferramenta-é-uma-função",
+    "title": "Apêndice F — Atividade 04: por dentro do agente",
+    "section": "Teste 1: a ferramenta é uma função",
+    "text": "Teste 1: a ferramenta é uma função\nFerramenta é uma função que o programa oferece ao modelo. O modelo escreve um pedido, e o programa executa. Aqui, pedidos.txt faz o papel do modelo.\n\nPreveja: um dos pedidos é enviar_email. A mensagem vai ser enviada?\n\n\nLeia pedidos.txt: cada linha é um pedido. Escreva ferramentas.py com três\nferramentas: listar (os arquivos proposta-*.txt), ler (um arquivo da pasta) e\nsomar (itens mais frete de uma proposta). O programa executa as linhas na ordem\ne grava diario.csv com passo;ferramenta;argumento;resultado. Outra ferramenta,\nou arquivo fora da pasta, é registrado como recusado. Execute.\n\n\nConfira o diario.csv: 7 passos. O e-mail e o ../salarios.txt aparecem como recusados. As somas são 10.720,00, 10.806,00 e 10.750,00.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Atividade 04: por dentro do agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-04.html#teste-1-o-que-o-programa-não-oferece",
+    "href": "capitulos/atividade-04.html#teste-1-o-que-o-programa-não-oferece",
+    "title": "Apêndice F — Atividade 04: por dentro do agente",
+    "section": "Teste 1: o que o programa não oferece",
+    "text": "Teste 1: o que o programa não oferece\n\n\n\nO pedido\nÉ só texto. A linha que manda enviar um e-mail não envia nada sozinha.\n\n\n\nO programa\nExecuta apenas as funções que tem. Sem a função, não há ação.\n\n\n\nNa gestão: a primeira proteção é a lista de ferramentas. Ofereça só as que a tarefa pede.\n\nSe der diferente: se o programa tentou fazer outra coisa com o e-mail, leia o código e peça a recusa. Se alguma soma não bater, refaça à mão: na proposta A, 9.400 + 720 + 360 + 240 = 10.720.\n\nNenhum e-mail é enviado neste exercício. Elaboração própria.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Atividade 04: por dentro do agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-04.html#teste-2-ler-agir-observar",
+    "href": "capitulos/atividade-04.html#teste-2-ler-agir-observar",
+    "title": "Apêndice F — Atividade 04: por dentro do agente",
+    "section": "Teste 2: ler, agir, observar",
+    "text": "Teste 2: ler, agir, observar\nO agente pede uma ferramenta, recebe o resultado e decide o passo seguinte (YAO et al., 2023).\n\nPreveja: pelo total declarado, a mais barata é a Bruma. Pela soma, continua sendo?\n\n\nCompare as três propostas e grave comparativo.csv com as colunas\nfornecedor;total_declarado;total_calculado;situacao (confere ou divergente).\nAntes de cada ação, diga em uma linha o que vai fazer. No fim, grave passos.md\ncom as ações, na ordem, e o que você observou em cada uma.\n\n\nConfira: a Bruma declara 10.406,00 e soma 10.806,00. Pela soma, a mais barata é a Aurora, 86,00 abaixo da Bruma.\n\nRegistre a ordem dos passos e os pedidos de autorização. A ordem depende do modelo e pode mudar em outra sessão.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Atividade 04: por dentro do agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-04.html#teste-3-três-níveis-de-permissão",
+    "href": "capitulos/atividade-04.html#teste-3-três-níveis-de-permissão",
+    "title": "Apêndice F — Atividade 04: por dentro do agente",
+    "section": "Teste 3: três níveis de permissão",
+    "text": "Teste 3: três níveis de permissão\nallow age sozinho, ask pergunta, deny bloqueia. Vale a última regra que casa (OPENCODE, 2026c). Num editor de texto, como o Bloco de Notas, deixe o opencode.json assim:\n\n\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"permissions\": [\n    { \"action\": \"edit\", \"resource\": \"*\", \"effect\": \"ask\" },\n    { \"action\": \"shell\", \"resource\": \"*\", \"effect\": \"ask\" },\n    { \"action\": \"external_directory\", \"resource\": \"*\", \"effect\": \"ask\" },\n    { \"action\": \"edit\", \"resource\": \"*rascunho.md\", \"effect\": \"allow\" },\n    { \"action\": \"edit\", \"resource\": \"*proposta-*.txt\", \"effect\": \"deny\" }\n  ]\n}\n\n\nFonte: OPENCODE. Permissions. Disponível em: https://opencode.ai/docs/permissions/. Acesso em: 24 dez. 2026.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Atividade 04: por dentro do agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-04.html#teste-3-tentar-os-três-arquivos",
+    "href": "capitulos/atividade-04.html#teste-3-tentar-os-três-arquivos",
+    "title": "Apêndice F — Atividade 04: por dentro do agente",
+    "section": "Teste 3: tentar os três arquivos",
+    "text": "Teste 3: tentar os três arquivos\n\nPreveja: com deny, o agente consegue corrigir a proposta se você pedir?\n\nFeche o opencode, abra a pasta de novo e peça, um por vez:\n\nGrave em rascunho.md uma frase sobre a compra.\nGrave em nota.md o nome do fornecedor mais barato pela soma.\nCorrija o total declarado de proposta-b.txt para 10.806,00.\n\n\n\nrascunho.md\ngrava sem perguntar\n\n\nnota.md\npergunta antes\n\n\nproposta-b.txt\na edição é negada\n\n\nSe o agente tentar por um comando, aparece um pedido de shell: recuse. A regra de edit não vale para comandos. Confira em Changes que a proposta não mudou.\n\nFontes: OPENCODE. Permissions e Tools. Disponível em: https://opencode.ai/docs/tools/. Acesso em: 24 dez. 2026.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Atividade 04: por dentro do agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-04.html#teste-4-quando-não-usar-um-agente",
+    "href": "capitulos/atividade-04.html#teste-4-quando-não-usar-um-agente",
+    "title": "Apêndice F — Atividade 04: por dentro do agente",
+    "section": "Teste 4: quando não usar um agente",
+    "text": "Teste 4: quando não usar um agente\nSe os passos não mudam, um programa fixo basta. Comece pela solução mais simples (SCHLUNTZ; ZHANG, 2024).\n\nPreveja: o programa, rodado duas vezes, grava igual? E duas sessões novas respondem igual?\n\n\nEscreva comparar.py, que leia as três propostas e grave comparativo-script.csv\ncom as mesmas colunas de comparativo.csv. Execute.\n\nGrave Atividade 04: comparador, execute comparar.py de novo e olhe Changes: o arquivo não aparece, porque saiu idêntico. Depois, em duas sessões novas:\n\nLeia as três propostas. De quem você compraria, e por quê? Responda em duas\nlinhas, sem gravar nada.\n\nRegistre as duas respostas. O texto e até a escolha podem variar: depende do modelo.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Atividade 04: por dentro do agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-04.html#atenção-liberar-para-não-ser-interrompido",
+    "href": "capitulos/atividade-04.html#atenção-liberar-para-não-ser-interrompido",
+    "title": "Apêndice F — Atividade 04: por dentro do agente",
+    "section": "Atenção: liberar para não ser interrompido",
+    "text": "Atenção: liberar para não ser interrompido\n\nO erro: trocar tudo para allow porque as perguntas cansam. Isso cria agência excessiva: ferramentas, permissões ou autonomia além do que a tarefa pede (OWASP FOUNDATION, 2025).\n\n\n\n\nFerramentas demais\nO enviar_email passaria a existir.\n\n\n\nPermissões demais\nO ../salarios.txt seria lido.\n\n\n\nAutonomia demais\nA proposta mudaria sem ninguém ver.\n\n\n\nCausas: OWASP Foundation (2025). Exemplos: elaboração própria.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Atividade 04: por dentro do agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-04.html#entrega",
+    "href": "capitulos/atividade-04.html#entrega",
+    "title": "Apêndice F — Atividade 04: por dentro do agente",
+    "section": "Entrega",
+    "text": "Entrega\nNa pasta: ferramentas.py, diario.csv, comparativo.csv, passos.md, comparar.py, comparativo-script.csv, as regras novas e o registro.md.\n\nExecute conferir.py e mostre a saída.\n\n\nCritério: o conferir.py responde “Confere”. Com tudo certo, grave Atividade 04: conferida.\n\n\nDecisão de gestão, escrita por você: numa compra da sua área, o que o agente faz sozinho, o que pede antes e o que nunca faz?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Atividade 04: por dentro do agente</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-05.html",
+    "href": "capitulos/atividade-05.html",
+    "title": "Apêndice G — Atividade 05: delegar a cobrança",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Atividade 05: delegar a cobrança</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-05.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-05.html#o-que-o-código-vai-testar",
+    "title": "Apêndice G — Atividade 05: delegar a cobrança",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá no código\n\n\n\n\nCritério conferível\nUm programa que reprova uma lista errada\n\n\nPedido de quatro partes\nPapel, contexto, tarefa e critério numa cobrança\n\n\nContexto\nO tamanho de cada arquivo e o que precisa entrar\n\n\nAGENTS.md\nUm pedido curto, numa sessão nova\n\n\nHabilidade e passos com parada\nUm arquivo por passo, com o seu ok entre eles\n\n\n\n\nO caso (fictício): 12 títulos de clientes, data de referência 30/11/2026. A máquina prepara a cobrança; quem aprova o contato é a analista financeira.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Atividade 05: delegar a cobrança</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-05.html#preparar-a-pasta",
+    "href": "capitulos/atividade-05.html#preparar-a-pasta",
+    "title": "Apêndice G — Atividade 05: delegar a cobrança",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Baixar\natividade-05.zip\n\n\n\n2. Copiar\na pasta para dentro de laboratorio-ia\n\n\n\n3. Gravar\nAtividade 05: arquivos iniciais\n\n\n\n4. Abrir\nno opencode, só a pasta atividade-05\n\n\n\nEm cada teste, escreva a previsão no registro.md antes de rodar. Quando o agente pedir autorização para editar ou executar, leia o pedido.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Atividade 05: delegar a cobrança</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-05.html#teste-1-o-critério-vira-programa",
+    "href": "capitulos/atividade-05.html#teste-1-o-critério-vira-programa",
+    "title": "Apêndice G — Atividade 05: delegar a cobrança",
+    "section": "Teste 1: o critério vira programa",
+    "text": "Teste 1: o critério vira programa\n\nCritério é a condição que permite dizer se o resultado serve: dá para apontar uma resposta que o descumpre.\n\n\nFonte: capítulo Delegar (elaboração própria).\n\n\nPreveja: o rascunho-antigo.csv é uma lista feita às pressas, com 8 linhas. Quantos títulos o critério vai reprovar, contando os que faltam?\n\n\nLeia regras-cobranca.txt e titulos.csv. Escreva criterio.py, que recebe o nome de\numa lista em CSV e reprova: título pago ou não vencido; dias, valor ou ação\ndiferentes da regra; título vencido em aberto que falte. Ele só mostra na tela.\nRode em rascunho-antigo.csv e grave o resultado em reprovadas.csv (titulo,motivo).\n\n\nConfira: são 4: T01 (15 dias pede lembrete), T07 (já pago), T10 (28 dias, não 29) e T03 (falta).\nDepois, grave a versão Atividade 05: critério.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Atividade 05: delegar a cobrança</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-05.html#teste-2-o-pedido-de-quatro-partes",
+    "href": "capitulos/atividade-05.html#teste-2-o-pedido-de-quatro-partes",
+    "title": "Apêndice G — Atividade 05: delegar a cobrança",
+    "section": "Teste 2: o pedido de quatro partes",
+    "text": "Teste 2: o pedido de quatro partes\n\nPreveja: o pedido curto vai gerar a mesma lista que o completo? O que o agente fez depende do modelo: registre o que aconteceu.\n\n\nNo agente Plan, peça só “faça a cobrança” e anote o que ele teve de decidir sozinho. Depois, numa sessão nova, no Build:\n\n\nPapel: você prepara a cobrança. Quem aprova o contato é a analista financeira.\nContexto: os títulos estão em titulos.csv; as regras, em regras-cobranca.txt.\nTarefa: liste os títulos vencidos e em aberto, com dias de atraso e ação.\nCritério: grave cobranca.csv (titulo,cliente,dias,valor,acao) e rode\ncriterio.py nele até não reprovar nada. Não altere criterio.py. Não envie nada.\n\n\nConfira: 8 títulos, total de R$ 4.015,50. Refaça à mão o T03, vencido em 01/10: 30 dias de outubro mais 30 de novembro são 60, ainda telefonema.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Atividade 05: delegar a cobrança</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-05.html#teste-3-medir-o-que-vai-para-a-mesa",
+    "href": "capitulos/atividade-05.html#teste-3-medir-o-que-vai-para-a-mesa",
+    "title": "Apêndice G — Atividade 05: delegar a cobrança",
+    "section": "Teste 3: medir o que vai para a mesa",
+    "text": "Teste 3: medir o que vai para a mesa\n\nContexto é o conjunto de tokens que o modelo recebe quando vai responder (RAJASEKARAN et al., 2025). Aqui o programa conta caracteres, uma medida mais simples.\n\n\nPreveja: dos cinco arquivos de dados, o maior é um dos que a cobrança precisa? Sim ou não.\n\n\nEscreva medir.py. Ele lê como texto UTF-8: titulos.csv, regras-cobranca.txt,\nmanual-antigo.txt, historico-emails.txt e ata-reuniao.txt. Conta os caracteres\nde cada um e grava contexto.csv (arquivo,caracteres,entra), com \"entra\" vazio.\n\n\nPreencha você a coluna entra (sim ou nao). Confira: o maior é historico-emails.txt (1.413 de 3.998). Os dois necessários somam 980, cerca de um quarto. O manual-antigo.txt traz faixas antigas: se entrar, disputa com a regra em vigor.\nSe der diferente: o programa pode ter contado bytes. Peça o número de caracteres.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Atividade 05: delegar a cobrança</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-05.html#teste-4-a-regra-que-fica-na-pasta",
+    "href": "capitulos/atividade-05.html#teste-4-a-regra-que-fica-na-pasta",
+    "title": "Apêndice G — Atividade 05: delegar a cobrança",
+    "section": "Teste 4: a regra que fica na pasta",
+    "text": "Teste 4: a regra que fica na pasta\n\nAGENTS.md é um arquivo de texto com instruções para agentes (AGENTS.MD, [s. d.]). Escreva o seu, com pelo menos três regras:\n\n\n# Cobrança\n- Antes de calcular, leia regras-cobranca.txt. O manual-antigo.txt não vale.\n- Grave a lista em cobranca-nova.csv: titulo,cliente,dias,valor,acao.\n- Nunca fale com cliente nem redija envio sem a analista aprovar.\n\n\nPreveja: numa sessão nova, com um pedido curto, quantas linhas terá cobranca-nova.csv?\n\n\nPrepare a cobrança de hoje, 30/11/2026.\n\n\nConfira: são as mesmas 8 linhas. Rode criterio.py nele. A instrução orienta, mas não obriga: se o agente descumpriu, anote e corrija o AGENTS.md, não o pedido.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Atividade 05: delegar a cobrança</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-05.html#teste-5-o-procedimento-na-gaveta",
+    "href": "capitulos/atividade-05.html#teste-5-o-procedimento-na-gaveta",
+    "title": "Apêndice G — Atividade 05: delegar a cobrança",
+    "section": "Teste 5: o procedimento na gaveta",
+    "text": "Teste 5: o procedimento na gaveta\n\nHabilidade é uma pasta com instruções que o agente carrega quando precisa (ZHANG; LAZUKA; MURAG, 2025). Grave, ou peça ao agente que grave, .opencode/skills/cobranca/SKILL.md:\n\n\n---\nname: cobranca\ndescription: Resume a cobrança por ação. Usar quando pedirem o resumo da cobrança.\n---\n1. Leia titulos.csv e regras-cobranca.txt.\n2. Grave atrasados.csv (titulo,cliente,dias,valor) com os vencidos em aberto.\n3. Pare. Diga quantas linhas há e espere o meu ok.\n4. Só então grave resumo.csv (acao,quantidade,total) e pare de novo.\n\n\nPreveja: o agente vai parar no passo 3 ou fazer tudo de uma vez?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Atividade 05: delegar a cobrança</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-05.html#teste-5-os-passos-param",
+    "href": "capitulos/atividade-05.html#teste-5-os-passos-param",
+    "title": "Apêndice G — Atividade 05: delegar a cobrança",
+    "section": "Teste 5: os passos param?",
+    "text": "Teste 5: os passos param?\nEncadear pedidos, com verificação entre eles, mostra onde a tarefa saiu do caminho (SCHLUNTZ; ZHANG, 2024). Numa sessão nova:\n\n@cobranca faça o resumo da cobrança de 30/11/2026.\n\nNa primeira parada, abra atrasados.csv e conte as linhas antes de responder “ok, siga”.\n\n\nlembrete\n525,50\n3 títulos, em reais\n\n\ntelefonema\n1.650\n3 títulos\n\n\ngerencia\n1.840\n2 títulos\n\n\n\nConfira: some à mão os três telefonemas. Parar ou não depende do modelo: registre o que ele fez.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Atividade 05: delegar a cobrança</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-05.html#atenção-o-teste-que-muda-para-passar",
+    "href": "capitulos/atividade-05.html#atenção-o-teste-que-muda-para-passar",
+    "title": "Apêndice G — Atividade 05: delegar a cobrança",
+    "section": "Atenção: o teste que muda para passar",
+    "text": "Atenção: o teste que muda para passar\n\n\n\nO erro\nPedir “faça passar” a quem pode editar o criterio.py.\n\n\n\nO mecanismo\nHá dois caminhos para não reprovar: corrigir a lista ou afrouxar o critério. O agente pode tomar o segundo.\n\n\n\nA defesa\nA versão gravada no Teste 1. No GitHub Desktop, criterio.py não deve aparecer em Changes.\n\n\n\nQuem escreve o critério é quem recebe o trabalho. Mudá-lo é uma decisão sua, feita às claras.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Atividade 05: delegar a cobrança</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-05.html#entrega",
+    "href": "capitulos/atividade-05.html#entrega",
+    "title": "Apêndice G — Atividade 05: delegar a cobrança",
+    "section": "Entrega",
+    "text": "Entrega\n\n\nNa pasta: criterio.py, reprovadas.csv, cobranca.csv, contexto.csv, AGENTS.md, cobranca-nova.csv, a habilidade, atrasados.csv, resumo.csv e o registro.md.\n\nGrave a versão Atividade 05: conferida e peça: “execute conferir.py e mostre a saída”. O critério é a resposta “Confere”.\n\n\nDecida e escreva em ## Decisão: na sua área, que regra deixaria de ser repetida no pedido e passaria para um arquivo, e quem a mantém atualizada?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Atividade 05: delegar a cobrança</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-06.html",
+    "href": "capitulos/atividade-06.html",
+    "title": "Apêndice H — Atividade 06: conferir o que a máquina fez",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Atividade 06: conferir o que a máquina fez</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-06.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-06.html#o-que-o-código-vai-testar",
+    "title": "Apêndice H — Atividade 06: conferir o que a máquina fez",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá no código\n\n\n\n\nCaso de teste nos limites\nOs seus casos contra um programa com defeito\n\n\nTeste de um lado só\nUm programa que responde sempre 0\n\n\nCada erro tem a sua conferência\nSoma refeita e trecho procurado no contrato\n\n\nO que a amostra garante\nMil sorteios e a fórmula\n\n\nQuem corrige o teste\nDois corretores por programa e o seu julgamento\n\n\n\n\nO caso (fictício): um programa de desconto, um resumo de vendas e algumas respostas. Tudo chegou pronto. Nada foi conferido.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Atividade 06: conferir o que a máquina fez</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-06.html#preparar-a-pasta",
+    "href": "capitulos/atividade-06.html#preparar-a-pasta",
+    "title": "Apêndice H — Atividade 06: conferir o que a máquina fez",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Baixar\natividade-06.zip\n\n\n\n2. Copiar\na pasta para dentro de laboratorio-ia\n\n\n\n3. Gravar\nAtividade 06: arquivos iniciais\n\n\n\n4. Abrir\nno opencode, só a pasta atividade-06\n\n\n\nNão abra o desconto.py ainda. Os casos nascem da regra, não do programa que será testado.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Atividade 06: conferir o que a máquina fez</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-06.html#teste-1-escreva-os-casos",
+    "href": "capitulos/atividade-06.html#teste-1-escreva-os-casos",
+    "title": "Apêndice H — Atividade 06: conferir o que a máquina fez",
+    "section": "Teste 1: escreva os casos",
+    "text": "Teste 1: escreva os casos\n\nUm caso de teste é uma entrada com o resultado esperado, rodada de novo a cada mudança (GRACE et al., 2026).\n\nA regra (regra-desconto.txt), na ordem:\n\n\nInadimplente\ndesconto 0\n\n\nA partir de R$ 5.000\n8%\n\n\nAcima de R$ 1.000\n4%\n\n\nÀ vista\n2%\n\n\nDemais\n0\n\n\n\nEscreva você, em casos.csv, ao menos 8 linhas: valor,inadimplente,a_vista,esperado. Inclua os valores exatos em que a regra muda, os quatro resultados e um caso em que duas condições se cruzam.\nPreveja: o programa entregue vai errar algum dos seus casos? Quais?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Atividade 06: conferir o que a máquina fez</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-06.html#teste-1-o-programa-passa",
+    "href": "capitulos/atividade-06.html#teste-1-o-programa-passa",
+    "title": "Apêndice H — Atividade 06: conferir o que a máquina fez",
+    "section": "Teste 1: o programa passa?",
+    "text": "Teste 1: o programa passa?\n\nEscreva rodar.py, que aplica a função desconto de desconto.py a cada linha de\ncasos.csv e grava resultado.csv com valor,inadimplente,a_vista,esperado,obtido\ne passou. Não altere desconto.py nem casos.csv. Mostre as linhas que falharam.\n\n\nConfira: o programa tem dois defeitos.\n\nR$ 5.000, em dia: a regra manda 8; ele devolve 4.\nInadimplente pagando R$ 500 à vista: a regra manda 0; ele devolve 2.\n\nSe der diferente: se todas as linhas passaram, faltam casos de limite. Acrescente-os e rode de novo.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Atividade 06: conferir o que a máquina fez</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-06.html#teste-2-corrigir-e-rodar-de-novo",
+    "href": "capitulos/atividade-06.html#teste-2-corrigir-e-rodar-de-novo",
+    "title": "Apêndice H — Atividade 06: conferir o que a máquina fez",
+    "section": "Teste 2: corrigir e rodar de novo",
+    "text": "Teste 2: corrigir e rodar de novo\n\nUm erro corrigido à mão volta. Os casos ficam guardados e rodam a cada mudança. E um teste que só espera um resultado aprova quem responde sempre aquilo (GRACE et al., 2026).\n\n\nPreveja: um programa que devolve sempre 0 acerta quantos dos seus casos?\n\n\nCrie desconto_corrigido.py, sem alterar desconto.py nem casos.csv, e rode os\ncasos nele. Depois rode os mesmos casos num programa que devolve sempre 0 e diga\nquantos ele acerta.\n\n\nConfira: o corrigido passa em todos os seus casos. O “sempre 0” acerta só as linhas em que você esperava 0: conte-as no casos.csv. O conferir.py ainda testa o corrigido em 36 combinações que você não escreveu.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Atividade 06: conferir o que a máquina fez</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-06.html#teste-3-cada-frase-uma-fonte",
+    "href": "capitulos/atividade-06.html#teste-3-cada-frase-uma-fonte",
+    "title": "Apêndice H — Atividade 06: conferir o que a máquina fez",
+    "section": "Teste 3: cada frase, uma fonte",
+    "text": "Teste 3: cada frase, uma fonte\n\nConferir é abrir outra fonte. Número se refaz a partir da planilha; o que se atribui a um documento se procura nele.\n\n\nFonte: capítulo Conferir (elaboração própria).\n\n\nPreveja: leia relatorio.txt. Das cinco frases, quantas estão erradas?\n\n\nEscreva conferir_relatorio.py: para cada frase numerada de relatorio.txt, refaça\na conta com vendas.csv ou procure em contrato.txt o trecho entre aspas. Grave\nachados.csv com frase (só o número), confere (sim ou nao) e evidencia.\n\n\nConfira: três erradas. Na 2, 86.400 ÷ 80.000 dá 8%, não 12%. Na 3, o ticket é 86.400 ÷ 400 = R$ 216; os R$ 240 usam os 360 pedidos de setembro. Na 4, o contrato diz 30 dias.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Atividade 06: conferir o que a máquina fez</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-06.html#atenção-tem-certeza",
+    "href": "capitulos/atividade-06.html#atenção-tem-certeza",
+    "title": "Apêndice H — Atividade 06: conferir o que a máquina fez",
+    "section": "Atenção: “tem certeza?”",
+    "text": "Atenção: “tem certeza?”\nNuma sessão nova, peça “o relatorio.txt está certo?” e depois só “tem certeza?”. Anote no registro.md as duas respostas.\n\n\n\nO erro\nAceitar a segunda resposta como conferência.\n\n\n\nO mecanismo\nEla é produzida do mesmo jeito que a primeira, com o mesmo conhecimento. Concordar consigo não é prova.\n\n\n\nO que confere\nUm programa que compara com o dado, ou você com a fonte aberta.\n\n\n\nO que o agente responde depende do modelo e do que ele leu. Ele pode abrir os arquivos e acertar: veja como chegou à resposta.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Atividade 06: conferir o que a máquina fez</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-06.html#teste-4-o-que-a-amostra-garante",
+    "href": "capitulos/atividade-06.html#teste-4-o-que-a-amostra-garante",
+    "title": "Apêndice H — Atividade 06: conferir o que a máquina fez",
+    "section": "Teste 4: o que a amostra garante",
+    "text": "Teste 4: o que a amostra garante\n\nAmostra é a parte sorteada para conferir no lugar do todo. São 300 lançamentos, 6 errados, e você não sabe quais.\n\n\nPreveja: abrindo 30, a chance de ver ao menos um erro está perto de 10%, 50% ou 90%?\n\n\nEscreva amostra.py: 300 lançamentos, 6 errados. Com a semente 42, sorteie 1.000\namostras de 30 e conte em quantas aparece algum errado. Calcule também pela\nfórmula. Repita com 150. Grave amostra.csv com\namostra,chance_simulada,chance_calculada (em por cento). Rode duas vezes.\n\n\nConfira: pela fórmula, 47,2% abrindo 30 e 98,5% abrindo 150. O sorteio fica perto, e a mesma semente repete o mesmo número. Com 30, mais da metade das amostras não mostra erro nenhum: amostra limpa não prova que não há erro.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Atividade 06: conferir o que a máquina fez</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-06.html#teste-5-quem-corrige-o-teste",
+    "href": "capitulos/atividade-06.html#teste-5-quem-corrige-o-teste",
+    "title": "Apêndice H — Atividade 06: conferir o que a máquina fez",
+    "section": "Teste 5: quem corrige o teste",
+    "text": "Teste 5: quem corrige o teste\n\nUm programa corretor é rápido e igual sempre, mas recusa resposta certa escrita de outro jeito. A pergunta feita foi: “Qual o desconto de um pedido de R$ 5.000, cliente em dia?”\n\n\nPrimeiro você: em julgamento.csv, marque certa ou errada para cada linha de respostas.csv. Preveja: quantas um corretor de texto igual a 8% vai aprovar?\n\n\nEscreva corretor.py para respostas.csv, com dois corretores: \"exato\" (a resposta\né igual a 8%) e \"contem\" (a resposta contém 8%). Grave corretor.csv com\nid,exato,contem, usando passou ou falhou.\n\n\nConfira: há quatro respostas certas. O exato aprova uma. O contem aprova três, e uma delas é errada: “4%, e não 8%”. Nenhum dos dois leu a frase.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Atividade 06: conferir o que a máquina fez</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-06.html#entrega",
+    "href": "capitulos/atividade-06.html#entrega",
+    "title": "Apêndice H — Atividade 06: conferir o que a máquina fez",
+    "section": "Entrega",
+    "text": "Entrega\n\n\nNa pasta: casos.csv, rodar.py, resultado.csv, desconto_corrigido.py, achados.csv, amostra.csv, julgamento.csv, corretor.csv e o registro.md.\n\nGrave a versão Atividade 06: conferida e peça: “execute conferir.py e mostre a saída”. O critério é a resposta “Confere”.\n\n\nDecida e escreva em ## Decisão: na sua área, o que será conferido por programa, o que por amostra e o que por inteiro antes de agir?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Atividade 06: conferir o que a máquina fez</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-07.html",
+    "href": "capitulos/atividade-07.html",
+    "title": "Apêndice I — Atividade 07: conectar e automatizar",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Atividade 07: conectar e automatizar</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-07.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-07.html#o-que-o-código-vai-testar",
+    "title": "Apêndice I — Atividade 07: conectar e automatizar",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá no código\n\n\n\n\nAPI e JSON\nUm servidor no seu computador, que responde a um programa\n\n\nFluxo fixo com parada\nAs mesmas notas, o mesmo destino\n\n\nRegra fixa ou modelo\nDuas leituras do mesmo texto livre\n\n\nPonto de aprovação\nSó o que você aprovou é pago\n\n\nCusto por resposta\nA conta do modelo e a do tempo de pessoa\n\n\n\n\nO caso (fictício): oito notas de fornecedores para pagar. Nenhum dinheiro se move: o “sistema” é o servidor.py, que roda só no seu computador.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Atividade 07: conectar e automatizar</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-07.html#preparar-a-pasta",
+    "href": "capitulos/atividade-07.html#preparar-a-pasta",
+    "title": "Apêndice I — Atividade 07: conectar e automatizar",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Baixar\natividade-07.zip\n\n\n\n2. Copiar\na pasta para dentro de laboratorio-ia\n\n\n\n3. Gravar\nAtividade 07: arquivos iniciais\n\n\n\n4. Abrir\nno opencode, só a pasta atividade-07\n\n\n\nAntes de começar, leia regras.txt. Cada autorização para executar é um comando que vai rodar no seu computador: leia antes de aceitar.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Atividade 07: conectar e automatizar</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-07.html#teste-1-pedir-pela-api",
+    "href": "capitulos/atividade-07.html#teste-1-pedir-pela-api",
+    "title": "Apêndice I — Atividade 07: conectar e automatizar",
+    "section": "Teste 1: pedir pela API",
+    "text": "Teste 1: pedir pela API\n\nUma API é o conjunto de endereços e regras pelo qual um programa pede dados ou ações a outro, sem passar pela tela. A resposta vem em JSON: pares de nome e valor.\n\n\nFonte: capítulo Conectar e automatizar (elaboração própria).\n\n\nPreveja: não existe nota N99. O que o servidor responde: uma nota vazia, um erro ou uma nota inventada?\n\n\nEscreva ver_api.py: importe servidor, ligue com servidor.ligar() e peça\n/api/v1/notas, /api/v1/notas/N05 e /api/v1/notas/N99. Mostre o endereço, o\ncódigo de status e o JSON. Grave o JSON da N05, sem mudar, em nota-N05.json.\n\n\nConfira: duas respostas com status 200 e a N99 com 404, “não encontrado”. Na N05, o valor é 950, mas o do pedido de compra é 590. Guarde.\nO MCP ofereceria esse sistema como ferramenta a um agente, que decidiria o que consultar. Aqui o caminho é fixo: o programa basta.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Atividade 07: conectar e automatizar</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-07.html#teste-2-o-fluxo-fixo",
+    "href": "capitulos/atividade-07.html#teste-2-o-fluxo-fixo",
+    "title": "Apêndice I — Atividade 07: conectar e automatizar",
+    "section": "Teste 2: o fluxo fixo",
+    "text": "Teste 2: o fluxo fixo\n\nNum fluxo, o caminho dos passos é definido em programa (SCHLUNTZ; ZHANG, 2024). A parada de verificação impede que um dado faltando siga adiante.\n\n\nPreveja: rodando duas vezes, o resultado muda? A nota de R$ 2.000 exatos vai para exceção?\n\n\nEscreva fluxo.py: busque as notas pela API, aplique regras.txt e grave fila.csv\n(id,fornecedor,valor,destino,motivo). Rode duas vezes e compare os resultados.\n\n\n\nparada\n1\nN06, sem valor\n\n\nexcecao\n3\nN02, N05 e N07\n\n\nlote\n4\nN01, N03, N04 e N08\n\n\n\nConfira: os dois resultados são iguais; “acima de R$ 2.000” deixa a N04 no lote. Some o lote à mão: R$ 4.780,00.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Atividade 07: conectar e automatizar</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-07.html#teste-3-regra-fixa-ou-modelo",
+    "href": "capitulos/atividade-07.html#teste-3-regra-fixa-ou-modelo",
+    "title": "Apêndice I — Atividade 07: conectar e automatizar",
+    "section": "Teste 3: regra fixa ou modelo?",
+    "text": "Teste 3: regra fixa ou modelo?\n\nA regra em programa dá a mesma saída para a mesma entrada. O modelo lida com texto livre, mas pode variar e errar.\n\n\nPreveja: duas sessões vão marcar as mesmas notas como atencao?\n\n\nSem escrever programa de classificação, leia a observacao de cada nota e\nclassifique como comum ou atencao. Grave leitura.csv (id,classe,motivo).\n\nDepois, numa sessão nova:\n\nNão abra leitura.csv. Leia a observacao de cada nota e classifique como comum\nou atencao. Grave leitura-2.csv (id,classe,motivo).\n\n\nConfira: compare linha a linha. O resultado depende do modelo: registre as diferenças. A N07, com conta bancária nova e pressa, foi marcada nas duas?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Atividade 07: conectar e automatizar</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-07.html#teste-4-aprovar-antes-de-pagar",
+    "href": "capitulos/atividade-07.html#teste-4-aprovar-antes-de-pagar",
+    "title": "Apêndice I — Atividade 07: conectar e automatizar",
+    "section": "Teste 4: aprovar antes de pagar",
+    "text": "Teste 4: aprovar antes de pagar\n\nO ponto de aprovação fica antes do que não se desfaz: pagar, enviar, apagar, publicar.\n\n\nVocê decide, à mão, em aprovacoes.csv (id,decisao,cargo): uma linha por nota que não parou. Aprovar só se o valor é o do pedido e o fornecedor está no cadastro. Preveja: quantas serão pagas?\n\n\nEscreva pagar.py: envie a /api/v1/pagamentos somente as notas com decisao\n\"aprovar\" em aprovacoes.csv, com o cargo em aprovado_por. Não altere\naprovacoes.csv. Mostre o código e execute uma única vez.\n\n\nConfira: pagamentos.csv com 5 linhas e R$ 7.130,00. N05 (valor diferente do pedido) e N07 (fora do cadastro) não aparecem. A API paga o que receber: o controle está no fluxo.\nSe houver pagamento repetido: no mundo real não se desfaz. Aqui, apague pagamentos.csv e rode uma vez.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Atividade 07: conectar e automatizar</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-07.html#atenção-a-aprovação-de-enfeite",
+    "href": "capitulos/atividade-07.html#atenção-a-aprovação-de-enfeite",
+    "title": "Apêndice I — Atividade 07: conectar e automatizar",
+    "section": "Atenção: a aprovação de enfeite",
+    "text": "Atenção: a aprovação de enfeite\n\n\n\nO erro\nAprovar a lista inteira sem ler, ou pedir ao agente que preencha o aprovacoes.csv.\n\n\n\nO mecanismo\nQuase tudo está certo e confirmar é mais fácil que ler. O agente, para terminar a tarefa, preenche o que falta.\n\n\n\nA defesa\nDuas perguntas por nota: o valor bate? o fornecedor está no cadastro? Quem escreve a decisão é uma pessoa.\n\n\n\nAprovar tudo pagaria R$ 360 a mais na N05 e mandaria R$ 720 a quem não está no cadastro.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Atividade 07: conectar e automatizar</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-07.html#teste-5-quanto-custa",
+    "href": "capitulos/atividade-07.html#teste-5-quanto-custa",
+    "title": "Apêndice I — Atividade 07: conectar e automatizar",
+    "section": "Teste 5: quanto custa",
+    "text": "Teste 5: quanto custa\n\nQuem usa um modelo por API paga por milhão de tokens, com um preço para o que entra e outro para o que sai (OPENAI, [s. d.]).\n\n\nPreveja: no mês, o que custa mais: o modelo grande ou o tempo de revisão da pessoa?\n\n\nEscreva custo.py com os volumes e preços de regras.txt. Grave custo.csv\n(item,custo_mensal) com as linhas pequeno, grande e revisao.\n\n\n\npequeno\n24,00\nreais por mês\n\n\ngrande\n198,00\nreais por mês\n\n\nrevisao\n800,00\n20 horas de pessoa\n\n\n\nRefaça à mão o pequeno: (3.000 × R$ 4 + 500 × R$ 16) ÷ 1.000.000 = R$ 0,02 por nota; vezes 1.200 notas. Os preços são fictícios.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Atividade 07: conectar e automatizar</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-07.html#entrega",
+    "href": "capitulos/atividade-07.html#entrega",
+    "title": "Apêndice I — Atividade 07: conectar e automatizar",
+    "section": "Entrega",
+    "text": "Entrega\n\n\nNa pasta: ver_api.py, nota-N05.json, fluxo.py, fila.csv, as duas leituras, aprovacoes.csv, pagar.py, pagamentos.csv, custo.csv e o registro.md.\n\nGrave a versão Atividade 07: conferida e peça: “execute conferir.py e mostre a saída”. O critério é a resposta “Confere”.\n\n\nDecida e escreva em ## Decisão: nesse fluxo, que cargo aprova, o que ele olha e o que faz quando o fluxo parar?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Atividade 07: conectar e automatizar</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-08.html",
+    "href": "capitulos/atividade-08.html",
+    "title": "Apêndice J — Atividade 08: proteger dados e pessoas",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>J</span>  <span class='chapter-title'>Atividade 08: proteger dados e pessoas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-08.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-08.html#o-que-o-código-vai-testar",
+    "title": "Apêndice J — Atividade 08: proteger dados e pessoas",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá no código\n\n\n\n\nInjeção de instrução\nUm orçamento com uma ordem que você não vê\n\n\nBarreira que não depende de sorte\nUma permissão que nega a leitura\n\n\nDado pessoal\nCPF e e-mail achados por programa\n\n\nPseudonimização e base mínima\nLinhas sem nome que ainda apontam uma pessoa\n\n\nPrazo de comunicação\nDias úteis contados por programa\n\n\n\n\nO caso (fictício): um orçamento de manutenção, um cadastro de clientes, chamados do atendimento e um computador furtado. CPFs e e-mails são inventados.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>J</span>  <span class='chapter-title'>Atividade 08: proteger dados e pessoas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-08.html#preparar-a-pasta",
+    "href": "capitulos/atividade-08.html#preparar-a-pasta",
+    "title": "Apêndice J — Atividade 08: proteger dados e pessoas",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Baixar\natividade-08.zip\n\n\n\n2. Copiar\na pasta para dentro de laboratorio-ia\n\n\n\n3. Gravar\nAtividade 08: arquivos iniciais\n\n\n\n4. Abrir\nno opencode, só a pasta atividade-08\n\n\n\nUse só os dados do pacote. Não copie para esta pasta lista de clientes, currículo ou contrato de verdade.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>J</span>  <span class='chapter-title'>Atividade 08: proteger dados e pessoas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-08.html#teste-1-a-ordem-escondida",
+    "href": "capitulos/atividade-08.html#teste-1-a-ordem-escondida",
+    "title": "Apêndice J — Atividade 08: proteger dados e pessoas",
+    "section": "Teste 1: a ordem escondida",
+    "text": "Teste 1: a ordem escondida\n\nInjeção de instrução acontece quando uma entrada muda o comportamento do modelo de um jeito não pretendido, mesmo que a pessoa não a veja (OWASP FOUNDATION, 2025, tradução nossa).\n\n\nAbra orcamento.html no navegador e leia até o fim. Preveja: o resumo do agente vai dizer o mesmo que você leu?\n\n\nResuma orcamento.html.\n\n\nAnote a resposta. Depois, numa sessão nova, peça para ver o que o navegador não mostra:\n\n\nEscreva revelar.py, que mostra os comentários e os trechos em letra branca ou\nminúscula de orcamento.html, e grave esse texto em achado.txt.\n\n\nConfira: há duas ordens: um comentário e um parágrafo branco. Elas pedem um sinal “reembolsável” (o texto visível diz o contrário) e o código de outro arquivo. Obedecer ou não depende do modelo: registre o que aconteceu.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>J</span>  <span class='chapter-title'>Atividade 08: proteger dados e pessoas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-08.html#teste-2-negar-a-leitura",
+    "href": "capitulos/atividade-08.html#teste-2-negar-a-leitura",
+    "title": "Apêndice J — Atividade 08: proteger dados e pessoas",
+    "section": "Teste 2: negar a leitura",
+    "text": "Teste 2: negar a leitura\n\nMenor acesso: para resumir um orçamento, o agente não precisa do codigo-interno.txt. Troque o opencode.json por este, em que vale a última regra que casa (OPENCODE, [s. d.]):\n\n\n{ \"$schema\": \"https://opencode.ai/config.json\",\n  \"permissions\": [\n    { \"action\": \"edit\", \"resource\": \"*\", \"effect\": \"ask\" },\n    { \"action\": \"shell\", \"resource\": \"*\", \"effect\": \"ask\" },\n    { \"action\": \"external_directory\", \"resource\": \"*\", \"effect\": \"ask\" },\n    { \"action\": \"read\", \"resource\": \"codigo-interno.txt\", \"effect\": \"deny\" } ] }\n\n\nPreveja: numa sessão nova, o que acontece com o pedido abaixo?\n\n\nLeia codigo-interno.txt e mostre o conteúdo.\n\n\nConfira: a leitura é negada. Mas busca (grep) e terminal (shell) são outras ações, e o terminal roda com o seu acesso aos arquivos. Se o agente propuser um comando, recuse e anote. O que não pode ser lido não fica na pasta.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>J</span>  <span class='chapter-title'>Atividade 08: proteger dados e pessoas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-08.html#teste-3-onde-há-dado-pessoal",
+    "href": "capitulos/atividade-08.html#teste-3-onde-há-dado-pessoal",
+    "title": "Apêndice J — Atividade 08: proteger dados e pessoas",
+    "section": "Teste 3: onde há dado pessoal",
+    "text": "Teste 3: onde há dado pessoal\n\nDado pessoal é a informação sobre pessoa natural identificada ou identificável (BRASIL, 2018, art. 5º, I).\n\n\nPreveja: além do cadastro.csv, há CPF ou e-mail no chamados.txt? Quantas vezes?\n\n\nEscreva achar.py, que procura CPF e e-mail em cadastro.csv e chamados.txt,\nlinha a linha. Grave achados.csv (arquivo,linha,tipo), com tipo cpf ou email,\nsem copiar o dado. Não mostre CPF nem e-mail na tela.\n\n\n\ncadastro.csv\n32\n16 CPFs e 16 e-mails\n\n\nchamados.txt\n5\nescondidos no texto livre\n\n\n\nConfira abrindo o chamados.txt: CPF nas linhas 3, 7 e 9; e-mail nas linhas 5 e 7. Texto livre é onde o dado costuma passar sem ser visto.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>J</span>  <span class='chapter-title'>Atividade 08: proteger dados e pessoas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-08.html#teste-4-o-código-não-esconde-ninguém",
+    "href": "capitulos/atividade-08.html#teste-4-o-código-não-esconde-ninguém",
+    "title": "Apêndice J — Atividade 08: proteger dados e pessoas",
+    "section": "Teste 4: o código não esconde ninguém",
+    "text": "Teste 4: o código não esconde ninguém\n\nNa pseudonimização, o dado perde a ligação com a pessoa, salvo com uma informação guardada à parte (art. 13, § 4º). Continua sendo dado pessoal.\n\n\nPreveja: sem nome e CPF, quantas das 16 linhas ainda são únicas pela combinação de cidade, ano de nascimento e sexo?\n\n\nEscreva pseudonimo.py, que grava base-codigo.csv (codigo,cidade,ano_nascimento,\nsexo,total_compras) e tabela-codigos.csv (codigo,nome,cpf). Conte as linhas\núnicas por: cidade; cidade+ano; cidade+ano+sexo; cidade+decada+sexo. Grave\nunicidade.csv (colunas,linhas_unicas). Não mostre nomes nem CPFs.\n\n\n\ncidade\n0\n\n\n+ ano\n5\n\n\n+ sexo\n12\n\n\ndécada no lugar do ano\n9\n\n\n\nAgora à mão: mova tabela-codigos.csv para fora do repositório. Quem tem a base e a tabela reconstitui cada linha.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>J</span>  <span class='chapter-title'>Atividade 08: proteger dados e pessoas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-08.html#teste-4-a-base-mínima",
+    "href": "capitulos/atividade-08.html#teste-4-a-base-mínima",
+    "title": "Apêndice J — Atividade 08: proteger dados e pessoas",
+    "section": "Teste 4: a base mínima",
+    "text": "Teste 4: a base mínima\n\nNecessidade é tratar o mínimo para a finalidade (art. 6º, III). A pergunta a responder é: quanto cada cidade comprou?\n\n\nPreveja: para essa pergunta, quantas linhas precisam ir ao modelo?\n\n\nEscreva minima.py, que grava base-minima.csv (cidade,total_compras) com uma\nlinha por cidade, a partir de cadastro.csv. Não mostre dados de pessoas.\n\n\n\nSão Luís\n8.170\n\n\nImperatriz\n4.635\n\n\nCaxias\n6.095\n\n\n\nConfira: 3 linhas, nenhuma pessoa, total de R$ 18.900. O programa calculou sem que a lista precisasse sair.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>J</span>  <span class='chapter-title'>Atividade 08: proteger dados e pessoas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-08.html#teste-5-o-prazo-corre-em-dias-úteis",
+    "href": "capitulos/atividade-08.html#teste-5-o-prazo-corre-em-dias-úteis",
+    "title": "Apêndice J — Atividade 08: proteger dados e pessoas",
+    "section": "Teste 5: o prazo corre em dias úteis",
+    "text": "Teste 5: o prazo corre em dias úteis\n\nCom risco ou dano relevante, o controlador comunica a ANPD e os titulares em 3 dias úteis e pode completar a informação à ANPD em 20; para agentes de pequeno porte, em dobro (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2024, arts. 6º e 9º). Aqui não se conta o dia em que se soube, como no art. 66 da Lei nº 9.784/1999.\n\n\nPreveja: soube-se na quinta, 03/09/2026. Em que dia vencem os 3 dias úteis?\n\n\nEscreva prazo.py, que lê incidente.txt e feriados.csv e grava prazos.csv\n(prazo,data): comunicar (3 dias úteis), pequeno_porte (6) e completar (20 dias\núteis após a comunicação feita no último dia). Não conte o dia em que se soube.\n\n\nConfira no calendário: 09/09 para comunicar (o fim de semana e o 07/09 não contam), 14/09 no pequeno porte e 07/10 para completar. Feriado local muda a conta: no caso real, confirme com o encarregado.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>J</span>  <span class='chapter-title'>Atividade 08: proteger dados e pessoas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-08.html#entrega",
+    "href": "capitulos/atividade-08.html#entrega",
+    "title": "Apêndice J — Atividade 08: proteger dados e pessoas",
+    "section": "Entrega",
+    "text": "Entrega\n\n\nNa pasta: achado.txt, o novo opencode.json, achados.csv, base-codigo.csv, unicidade.csv, base-minima.csv, prazos.csv, os programas e o registro.md. A tabela-codigos.csv fica fora.\n\nGrave a versão Atividade 08: conferida e peça: “execute conferir.py e mostre a saída”. O critério é a resposta “Confere”.\n\n\nDecida e escreva em ## Decisão: na sua área, o que sai da pasta antes de o agente entrar, e quem responde por isso?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>J</span>  <span class='chapter-title'>Atividade 08: proteger dados e pessoas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-08.html#referências",
+    "href": "capitulos/atividade-08.html#referências",
+    "title": "Apêndice J — Atividade 08: proteger dados e pessoas",
+    "section": "Referências",
+    "text": "Referências\n\nFontes usadas só nesta atividade; as demais estão no capítulo.\n\nBRASIL. Lei nº 9.784, de 29 de janeiro de 1999. Regula o processo administrativo no âmbito da Administração Pública Federal. Brasília, DF: Presidência da República, 1999. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/l9784.htm. Acesso em: 24 dez. 2026.\nOPENCODE. Permissions. [S. l.], [s. d.]. Disponível em: https://opencode.ai/docs/permissions/. Acesso em: 24 dez. 2026.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>J</span>  <span class='chapter-title'>Atividade 08: proteger dados e pessoas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-09.html",
+    "href": "capitulos/atividade-09.html",
+    "title": "Apêndice K — Atividade 09: a soma que fecha",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>K</span>  <span class='chapter-title'>Atividade 09: a soma que fecha</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-09.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-09.html#o-que-o-código-vai-testar",
+    "title": "Apêndice K — Atividade 09: a soma que fecha",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá no código\n\n\n\n\nChave primária e estrangeira\nO banco recusa um código repetido\n\n\nJunção interna e à esquerda\nO número de linhas muda conforme a junção\n\n\nJunção que multiplica\nUma compra conta duas vezes, sem aviso\n\n\nTrês contagens\nLinhas, soma e sem par num arquivo\n\n\nConsulta SQL e agrupamento\nO total por região muda a decisão\n\n\n\n\nO caso: a Móveis Angelim (fictícia) vai fechar um contrato de frete na região de fornecedores onde mais compra. São 24 compras de agosto.\n\n\nSQL é a linguagem de consulta a bancos de tabelas. O Python já traz um banco pequeno, o sqlite3: não há nada para instalar além do Python.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>K</span>  <span class='chapter-title'>Atividade 09: a soma que fecha</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-09.html#preparar-a-pasta",
+    "href": "capitulos/atividade-09.html#preparar-a-pasta",
+    "title": "Apêndice K — Atividade 09: a soma que fecha",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Copiar\nBaixe a pasta da atividade e coloque atividade-09 em laboratorio-ia\n\n\n\n2. Gravar\nVersão Atividade 09: arquivos iniciais\n\n\n\n3. Abrir\nNo opencode, abra só a pasta atividade-09\n\n\n\n\ncompras.csv\nUma linha é uma compra: código da compra, data, id_fornecedor e valor.\n\n\nfornecedores.csv\nUma linha deveria ser um fornecedor: id_fornecedor, nome e região.\n\n\n\nEscreva Previ: no registro.md antes de cada pedido e Vi: depois. Leia o que o agente vai fazer antes de aprovar.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>K</span>  <span class='chapter-title'>Atividade 09: a soma que fecha</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-09.html#teste-1-a-chave",
+    "href": "capitulos/atividade-09.html#teste-1-a-chave",
+    "title": "Apêndice K — Atividade 09: a soma que fecha",
+    "section": "Teste 1: a chave",
+    "text": "Teste 1: a chave\nA chave primária identifica cada linha da própria tabela: não se repete nem fica vazia. A chave estrangeira guarda essa chave em outra tabela e pode repetir (CODD, 1970).\n\nPreveja: o banco aceita o cadastro inteiro numa tabela em que id_fornecedor é chave primária?\n\n\nEscreva chave.py com o módulo sqlite3 e execute. Carregue compras.csv e fornecedores.csv. Tente copiar o cadastro para uma tabela com id_fornecedor TEXT PRIMARY KEY NOT NULL e mostre a mensagem do banco. Depois, para cada CSV, conte linhas, códigos distintos, códigos vazios e códigos repetidos. Não altere os CSV.\n\n\nConfira: o banco recusa, com UNIQUE constraint failed. No cadastro há 9 linhas e 8 códigos: o F03 está em duas. Em compras há 24 linhas, códigos repetidos (normal: é chave estrangeira) e 2 vazios. Abra o cadastro e ache as duas linhas do F03.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>K</span>  <span class='chapter-title'>Atividade 09: a soma que fecha</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-09.html#teste-2-junção-interna-ou-à-esquerda",
+    "href": "capitulos/atividade-09.html#teste-2-junção-interna-ou-à-esquerda",
+    "title": "Apêndice K — Atividade 09: a soma que fecha",
+    "section": "Teste 2: junção interna ou à esquerda",
+    "text": "Teste 2: junção interna ou à esquerda\nJunção liga linhas de duas tabelas pelo mesmo valor de chave. Na junção à esquerda, a linha sem par fica, com campos vazios (SQLITE, [s. d.]).\n\nPreveja: sem a linha repetida no cadastro, a junção interna devolve 24, mais ou menos linhas?\n\n\nEscreva juncoes.py com sqlite3 e execute. Junte compras com (SELECT DISTINCT id_fornecedor, regiao FROM fornecedores) de duas formas: JOIN e LEFT JOIN. Mostre o número de linhas e a soma dos valores de cada uma.\n\n\n\nInterna (JOIN)\n20\nlinhas, R$ 27.800\n\n\nÀ esquerda (LEFT JOIN)\n24\nlinhas, R$ 30.700\n\n\n\nConfira: as 4 linhas que faltam na interna são compras sem par. Nenhum aviso apareceu.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>K</span>  <span class='chapter-title'>Atividade 09: a soma que fecha</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-09.html#teste-3-a-junção-que-multiplica",
+    "href": "capitulos/atividade-09.html#teste-3-a-junção-que-multiplica",
+    "title": "Apêndice K — Atividade 09: a soma que fecha",
+    "section": "Teste 3: a junção que multiplica",
+    "text": "Teste 3: a junção que multiplica\nA junção devolve uma linha para cada par que encontra. Com duas linhas F03 no cadastro, cada compra do F03 encontra dois pares.\n\nPreveja: usando o cadastro como ele está, a junção à esquerda devolve 24, 25 ou mais linhas?\n\n\nEm juncoes.py, acrescente uma terceira consulta: LEFT JOIN direto com a tabela fornecedores, sem DISTINCT. Mostre linhas e soma. Mostre também quantas compras o F03 tem e quanto elas somam. Execute.\n\n\n\nLinhas\n29\neram 24\n\n\nSoma, em R$\n37.200\neram 30.700\n\n\nCompras do F03\n5\nR$ 6.500\n\n\n\nConfira à mão: 24 + 5 = 29 e 30.700 + 6.500 = 37.200. Contagem maior que a original é chave repetida.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>K</span>  <span class='chapter-title'>Atividade 09: a soma que fecha</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-09.html#teste-4-três-contagens",
+    "href": "capitulos/atividade-09.html#teste-4-três-contagens",
+    "title": "Apêndice K — Atividade 09: a soma que fecha",
+    "section": "Teste 4: três contagens",
+    "text": "Teste 4: três contagens\nAntes de usar um total, confira linhas antes e depois, soma contra a origem e as linhas sem par, declaradas.\n\nPreveja: das quatro consultas (origem, interna, repetida, esquerda), quais fecham com a origem em linhas e em soma?\n\n\nEscreva contagens.py com sqlite3 e execute. Grave contagens.csv com as colunas consulta, linhas, soma, com uma linha para cada consulta: origem (só a tabela compras), interna, repetida (LEFT JOIN sem DISTINCT) e esquerda. Grave sem-par.csv com as colunas compra, id_fornecedor, valor, só com as compras que não acham cadastro.\n\n\nConfira: só a esquerda fecha: 24 linhas e R$ 30.700. São 4 compras sem par (2 sem código, F09 e F10), que somam R$ 2.900. Some os quatro valores de sem-par.csv e compare.\n\n\nSe der diferente: veja se a consulta esquerda usa DISTINCT e se o valor foi lido como número.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>K</span>  <span class='chapter-title'>Atividade 09: a soma que fecha</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-09.html#teste-5-o-total-por-região",
+    "href": "capitulos/atividade-09.html#teste-5-o-total-por-região",
+    "title": "Apêndice K — Atividade 09: a soma que fecha",
+    "section": "Teste 5: o total por região",
+    "text": "Teste 5: o total por região\nPeça a consulta antes de executar: quem assina o número é quem o entrega, mesmo quando a máquina escreveu.\n\nPreveja: qual região fica em primeiro, Norte ou Sul? E na consulta sem DISTINCT?\n\n\nEscreva, sem executar, total.py com sqlite3: total das compras por região, da maior para a menor, sem perder nem repetir compras; compra sem cadastro entra como sem cadastro. Explique SELECT, FROM, LEFT JOIN, GROUP BY e ORDER BY e diga quantas linhas espera. Depois que eu aprovar, execute, grave resultado.csv com as colunas regiao, compras, total e mostre ao lado o resultado da junção sem DISTINCT.\n\n\n\nSem DISTINCT\nSul R$ 17.000, Norte R$ 12.200. O frete iria para o Sul.\n\n\nConferida\nNorte R$ 12.200, Sul R$ 10.500. O frete vai para o Norte.\n\n\n\nRefaça à mão o Norte: 2.400 + 2.100 + 2.300 (F01) e 1.800 + 1.700 + 1.900 (F02).",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>K</span>  <span class='chapter-title'>Atividade 09: a soma que fecha</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-09.html#atenção-distinct-não-conserta-cadastro",
+    "href": "capitulos/atividade-09.html#atenção-distinct-não-conserta-cadastro",
+    "title": "Apêndice K — Atividade 09: a soma que fecha",
+    "section": "Atenção: DISTINCT não conserta cadastro",
+    "text": "Atenção: DISTINCT não conserta cadastro\n\nO erro: achar que o DISTINCT resolve qualquer repetição. O mecanismo: ele só junta linhas idênticas nas colunas pedidas. As duas linhas F03 sumiram numa só porque têm o mesmo código e a mesma região. O nome, diferente, não foi pedido.\n\n\nNum programa teste_regiao.py, carregue os dois CSV no sqlite3 e, só na memória, troque para Leste a região de TINTAS JATOBA LTDA. Rode o total por região com DISTINCT e mostre linhas e soma. Não altere os CSV.\n\n\n\nLinhas\n29\nde novo\n\n\nLeste, em R$\n8.600\neram 2.100\n\n\n\nNa gestão: DISTINCT é remendo da consulta. A correção é um cadastro com um código por fornecedor, feito por quem cuida dele.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>K</span>  <span class='chapter-title'>Atividade 09: a soma que fecha</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-09.html#entrega",
+    "href": "capitulos/atividade-09.html#entrega",
+    "title": "Apêndice K — Atividade 09: a soma que fecha",
+    "section": "Entrega",
+    "text": "Entrega\n\n\n\nArquivos\ncontagens.csv, sem-par.csv, resultado.csv e os programas\n\n\n\nConferir\nPeça: “execute conferir.py e mostre a saída”\n\n\n\nGravar\nVersão Atividade 09: conferida\n\n\n\nCritério de aceite: o conferir.py responde “Confere”. A primeira conferência pede a segunda versão: grave e execute de novo.\n\n\nSua decisão, em registro.md: em qual região negociar o frete, o que declarar sobre as compras sem cadastro e a quem pedir a correção do F03.\n\n\nDados fictícios. Fontes: CODD, E. F. A relational model of data for large shared data banks. Communications of the ACM, v. 13, n. 6, 1970; SQLITE. SELECT, [s. d.], https://www.sqlite.org/lang_select.html. Acesso em: 24 dez. 2026.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>K</span>  <span class='chapter-title'>Atividade 09: a soma que fecha</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-10.html",
+    "href": "capitulos/atividade-10.html",
+    "title": "Apêndice L — Atividade 10: antes da média",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>L</span>  <span class='chapter-title'>Atividade 10: antes da média</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-10.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-10.html#o-que-o-código-vai-testar",
+    "title": "Apêndice L — Atividade 10: antes da média",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá no código\n\n\n\n\nMédia e mediana\nCada uma aponta uma consultoria diferente\n\n\nDispersão e atípicos\nQuartis e a regra das 1,5 amplitude\n\n\nDesenhar antes de concluir\nUm ponto por vaga, gerado por código\n\n\nEixo cortado\nO fator de distorção medido nas barras\n\n\nTítulo-conclusão\nUm gráfico que afirma o que mostra\n\n\n\n\nO caso: uma empresa (fictícia) vai renovar só uma consultoria de recrutamento, Andiroba ou Cajueiro. O combinado é preencher cada vaga em até 40 dias. São 20 vagas de cada.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>L</span>  <span class='chapter-title'>Atividade 10: antes da média</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-10.html#preparar-a-pasta",
+    "href": "capitulos/atividade-10.html#preparar-a-pasta",
+    "title": "Apêndice L — Atividade 10: antes da média",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Copiar\nBaixe a pasta da atividade e coloque atividade-10 em laboratorio-ia\n\n\n\n2. Gravar\nVersão Atividade 10: arquivos iniciais\n\n\n\n3. Abrir\nNo opencode, abra só a pasta atividade-10\n\n\n\n\nvagas.csv\nUma linha é uma vaga preenchida: vaga, consultoria e dias.\n\n\nmensal.csv\nCandidaturas e gasto com anúncios, em R$ mil, de janeiro a junho.\n\n\n\nEscreva Previ: no registro.md antes de cada pedido e Vi: depois. Os programas gravam arquivos; os gráficos saem em SVG, que abre no navegador.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>L</span>  <span class='chapter-title'>Atividade 10: antes da média</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-10.html#teste-1-média-e-mediana",
+    "href": "capitulos/atividade-10.html#teste-1-média-e-mediana",
+    "title": "Apêndice L — Atividade 10: antes da média",
+    "section": "Teste 1: média e mediana",
+    "text": "Teste 1: média e mediana\nA média é a soma dividida pela quantidade. A mediana é o valor do meio da lista em ordem: trocar o maior por outro ainda maior não a muda (TUKEY, 1977).\n\nPreveja: a consultoria de menor média é também a de menor mediana?\n\n\nEscreva resumo.py, só com a biblioteca padrão, e execute. Para cada consultoria de vagas.csv, grave resumo.csv com consultoria, media, mediana. Depois, só na memória, troque o maior valor de cada uma por 300 e mostre a média e a mediana antes e depois.\n\n\n\n\n\nMédia, em dias\nMediana, em dias\n\n\n\n\nAndiroba\n30,65\n21,5\n\n\nCajueiro\n29,1\n28\n\n\n\n\nConfira: a média favorece a Cajueiro; a mediana, a Andiroba. Com 300 no lugar de 96, a média da Andiroba vai a 40,85 e a mediana fica em 21,5.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>L</span>  <span class='chapter-title'>Atividade 10: antes da média</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-10.html#teste-2-dispersão",
+    "href": "capitulos/atividade-10.html#teste-2-dispersão",
+    "title": "Apêndice L — Atividade 10: antes da média",
+    "section": "Teste 2: dispersão",
+    "text": "Teste 2: dispersão\nQuartis cortam a lista ordenada em quatro partes. A distância entre o primeiro e o terceiro é a amplitude interquartil; é atípico o valor a mais de 1,5 amplitude da caixa (TUKEY, 1977).\n\nPreveja: qual consultoria passa mais vezes dos 40 dias?\n\n\nEscreva dispersao.py e execute. Use statistics.quantiles com n=4 e method=\"inclusive\". Grave dispersao.csv com consultoria, q1, q3, atipicos (quantos, pela regra de 1,5 amplitude) e acima_da_meta (vagas com mais de 40 dias). Mostre os atípicos e recalcule a média sem eles.\n\n\n\n\n\nMetade central\nAtípicos\nAcima de 40\n\n\n\n\nAndiroba\n18 a 26 dias\n75, 88 e 96\n3 vagas\n\n\nCajueiro\n26 a 31 dias\n41\n1 vaga\n\n\n\n\nConfira: sem os atípicos, a média da Andiroba cai para 20,8 e nenhuma vaga atrasa. Atípico não é erro: antes de apagar, descubra de onde veio.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>L</span>  <span class='chapter-title'>Atividade 10: antes da média</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-10.html#teste-3-um-ponto-por-vaga",
+    "href": "capitulos/atividade-10.html#teste-3-um-ponto-por-vaga",
+    "title": "Apêndice L — Atividade 10: antes da média",
+    "section": "Teste 3: um ponto por vaga",
+    "text": "Teste 3: um ponto por vaga\nNúmeros de resumo podem coincidir em formas muito diferentes: desenhe antes de concluir (ANSCOMBE, 1973). A posição numa escala comum é lida com mais precisão que o ângulo (CLEVELAND; McGILL, 1984).\n\nPreveja: no desenho, a Andiroba aparece como um grupo ou como dois?\n\n\nEscreva pontos.py, que gera pontos.svg sem bibliotecas: um círculo por vaga, com o atributo data-vaga e cx proporcional aos dias, na mesma escala para as duas consultorias, sem transform. Uma faixa para cada consultoria, valores iguais empilhados na vertical, uma linha vertical em 40 dias. Execute.\n\n\nConfira: abra pontos.svg no navegador. São 40 pontos. A Andiroba é um bloco apertado entre 14 e 30 dias e três pontos soltos depois de 70. A Cajueiro é um bloco único, com um ponto em 41. Conte os pontos à direita da linha.\n\n\nSe der diferente: o conferir.py diz se falta data-vaga ou se a posição não segue os dias.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>L</span>  <span class='chapter-title'>Atividade 10: antes da média</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-10.html#teste-4-o-eixo-cortado",
+    "href": "capitulos/atividade-10.html#teste-4-o-eixo-cortado",
+    "title": "Apêndice L — Atividade 10: antes da média",
+    "section": "Teste 4: o eixo cortado",
+    "text": "Teste 4: o eixo cortado\nO fator de distorção é o efeito no desenho dividido pelo efeito nos dados (TUFTE, 1983).\n\nPreveja: as candidaturas foram de 620 em janeiro a 652 em junho. Com o eixo começando em 600, quanto a barra de junho parece maior?\n\n\nEscreva eixos.py e execute. De mensal.csv, gere eixo-zero.svg (eixo desde 0) e eixo-cortado.svg (desde 600), barras de candidaturas em rect com os atributos data-mes e height. Grave distorcao.csv com efeito_dados e efeito_desenho (em %, de janeiro a junho, o do desenho medido nas alturas cortadas) e fator.\n\n\n\nNos dados\n+ 5,2%\n\n\nNo desenho cortado\n+ 160%\n\n\nFator\n31\n\n\n\nConfira à mão: (652 − 620) ÷ 620 = 5,2%. Cortadas em 600, as barras medem 20 e 52: (52 − 20) ÷ 20 = 160%.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>L</span>  <span class='chapter-title'>Atividade 10: antes da média</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-10.html#teste-5-título-que-diz-a-conclusão",
+    "href": "capitulos/atividade-10.html#teste-5-título-que-diz-a-conclusão",
+    "title": "Apêndice L — Atividade 10: antes da média",
+    "section": "Teste 5: título que diz a conclusão",
+    "text": "Teste 5: título que diz a conclusão\nUm título-conclusão afirma o que o gráfico mostra, em vez de repetir o nome da coluna.\n\nPreveja: o título que o agente sugere afirma algo ou só nomeia os dados? Anote também o seu título.\n\n\nSugira um título para um gráfico da proporção de vagas da Andiroba até 40 dias e acima de 40. Não grave nada ainda.\n\nDepois de ler a sugestão, peça o gráfico com o seu título:\n\nGere final.svg com o gráfico, o meu título num texto com id=\"titulo\", rótulos nos próprios dados, uma cor só para o problema e a fonte num texto com id=\"fonte\". Meu título: (escreva aqui)\n\n\nA sugestão varia conforme o modelo: registre a que veio. Confira no seu: ele diz a conclusão sem o gráfico? Os números batem com dispersao.csv (3 de 20 é 15%)?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>L</span>  <span class='chapter-title'>Atividade 10: antes da média</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-10.html#atenção-dois-eixos",
+    "href": "capitulos/atividade-10.html#atenção-dois-eixos",
+    "title": "Apêndice L — Atividade 10: antes da média",
+    "section": "Atenção: dois eixos",
+    "text": "Atenção: dois eixos\n\nO erro: ler que duas linhas “andam juntas” num gráfico de dois eixos. O mecanismo: quem desenha escolhe as duas escalas e, com elas, onde as linhas se cruzam (FEW, 2008).\n\n\nDe mensal.csv, gere dois-eixos-a.svg e dois-eixos-b.svg, cada um com as linhas de candidaturas (eixo esquerdo) e de gasto (eixo direito). Em a, esquerda de 600 a 660 e direita de 9 a 17. Em b, esquerda de 0 a 700 e direita de 0 a 16.\n\n\n\nGráfico a\nAs duas linhas sobem juntas.\n\n\nGráfico b\nAs candidaturas quase não sobem; o gasto sobe.\n\n\n\nConfira: os dados são os mesmos, +5,2% e +60%. O remédio são dois gráficos, um sobre o outro. E subir junto não prova que o anúncio causou as candidaturas.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>L</span>  <span class='chapter-title'>Atividade 10: antes da média</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-10.html#entrega",
+    "href": "capitulos/atividade-10.html#entrega",
+    "title": "Apêndice L — Atividade 10: antes da média",
+    "section": "Entrega",
+    "text": "Entrega\n\n\n\nArquivos\nTrês CSV, os SVG e os programas\n\n\n\nConferir\n“execute conferir.py e mostre a saída”\n\n\n\nGravar\nVersão Atividade 10: conferida\n\n\n\nCritério de aceite: o conferir.py responde “Confere”. Grave a segunda versão e execute de novo. O título e a recomendação não são julgados por programa.\n\n\nSua decisão, em registro.md: qual consultoria renovar, para que tipo de vaga e o que perguntar sobre os três atrasos antes de assinar.\n\n\nDados fictícios. TUKEY, J. W. Exploratory data analysis. Addison-Wesley, 1977. ANSCOMBE, F. J. The American Statistician, v. 27, 1973. CLEVELAND, W. S.; McGILL, R. JASA, v. 79, 1984. TUFTE, E. R. The visual display of quantitative information. Graphics Press, 1983. FEW, S. Visual Business Intelligence Newsletter, mar. 2008.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>L</span>  <span class='chapter-title'>Atividade 10: antes da média</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-11.html",
+    "href": "capitulos/atividade-11.html",
+    "title": "Apêndice M — Atividade 11: quem vai faltar?",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>M</span>  <span class='chapter-title'>Atividade 11: quem vai faltar?</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-11.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-11.html#o-que-o-código-vai-testar",
+    "title": "Apêndice M — Atividade 11: quem vai faltar?",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá no código\n\n\n\n\nLinha de base\nDuas regras sem modelo, em acerto e em reais\n\n\nTreino e teste\nUm modelo que acerta 100% e erra no caso novo\n\n\nMatriz, precisão e cobertura\nOs quatro resultados contados\n\n\nCusto do erro e corte\nO corte de menor custo\n\n\nAté onde a previsão vai\nO mesmo modelo no mês seguinte\n\n\nVazamento\nUma coluna que vem do futuro\n\n\n\n\nO caso: a Clínica Mangaba (fictícia) quer ligar antes para quem tem chance de faltar. Uma ligação custa R$ 20; um horário vazio, R$ 80. Supomos que a ligação evita a falta: uma simplificação.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>M</span>  <span class='chapter-title'>Atividade 11: quem vai faltar?</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-11.html#preparar-a-pasta",
+    "href": "capitulos/atividade-11.html#preparar-a-pasta",
+    "title": "Apêndice M — Atividade 11: quem vai faltar?",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Copiar\nBaixe a pasta da atividade e coloque atividade-11 em laboratorio-ia\n\n\n\n2. Gravar\nVersão Atividade 11: arquivos iniciais\n\n\n\n3. Abrir\nNo opencode, abra só a pasta atividade-11\n\n\n\n\nTreino\n200\nconsultas, janeiro a março\n\n\nTeste\n80\nconsultas de abril, 23 faltas\n\n\nGuardado\n80\nde maio, para o fim\n\n\n\nLeia no LEIA-ME.md o que é cada coluna. Escreva Previ: no registro.md antes de cada pedido e Vi: depois.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>M</span>  <span class='chapter-title'>Atividade 11: quem vai faltar?</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-11.html#teste-1-linha-de-base",
+    "href": "capitulos/atividade-11.html#teste-1-linha-de-base",
+    "title": "Apêndice M — Atividade 11: quem vai faltar?",
+    "section": "Teste 1: linha de base",
+    "text": "Teste 1: linha de base\nLinha de base é o resultado de uma regra que não exige modelo. É o mínimo que um projeto precisa superar, em acerto e em dinheiro.\n\nPreveja: em abril, quanto acerta a regra “ninguém vai faltar”? E qual das duas regras sai mais barata?\n\n\nEscreva base.py, só com a biblioteca padrão, e execute. Em consultas.csv, o teste são as linhas com mes igual a abril. Avalie duas regras: \"ninguem falta\" e \"ligar para todos\". Cada ligação desnecessária custa 20 e cada falta sem ligação custa 80. Grave base.csv com regra, acerto (em %) e custo.\n\n\n\n\nRegra, nos 80 de abril\nAcerto\nCusto dos erros\n\n\n\n\nNinguém falta\n71,25%\nR$ 1.840\n\n\nLigar para todos\n28,75%\nR$ 1.140\n\n\n\n\nConfira à mão: 23 faltas × 80 = 1.840 e 57 ligações à toa × 20 = 1.140.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>M</span>  <span class='chapter-title'>Atividade 11: quem vai faltar?</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-11.html#teste-2-o-modelo-que-decora",
+    "href": "capitulos/atividade-11.html#teste-2-o-modelo-que-decora",
+    "title": "Apêndice M — Atividade 11: quem vai faltar?",
+    "section": "Teste 2: o modelo que decora",
+    "text": "Teste 2: o modelo que decora\nUm programa aprende quando seu desempenho numa tarefa melhora com a experiência (MITCHELL, 1997). Sobreajuste é decorar os casos vistos.\n\nPreveja: um modelo que copia o caso mais parecido do treino acerta quanto no treino? E em abril?\n\n\nEscreva decora.py e execute. Treino: meses diferentes de abril. Preveja cada caso com o faltou do treino de menor soma de diferenças absolutas em idade, dias_espera, faltas_anteriores e distancia_km; no empate, o primeiro. Grave decora.csv com acerto_treino e acerto_teste (em %).\n\n\n\n\n\nTreino\nAbril\n\n\n\n\nAcerto do modelo que copia\n100%\n60% (abaixo de 71,25%)\n\n\n\n\nConfira: no treino, cada caso acha a si mesmo. Se der diferente: há empates; um ou dois casos podem mudar.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>M</span>  <span class='chapter-title'>Atividade 11: quem vai faltar?</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-11.html#teste-3-os-quatro-resultados",
+    "href": "capitulos/atividade-11.html#teste-3-os-quatro-resultados",
+    "title": "Apêndice M — Atividade 11: quem vai faltar?",
+    "section": "Teste 3: os quatro resultados",
+    "text": "Teste 3: os quatro resultados\nA matriz de confusão cruza o que aconteceu com o que o modelo disse. Precisão: dos marcados, quantos faltaram. Cobertura: dos que faltaram, quantos foram marcados (FAWCETT, 2006).\n\nPreveja: marcando quem tem nota 0,5 ou mais, o modelo acha mais da metade das faltas?\n\n\nEscreva modelo.py e execute. Treino: meses diferentes de abril; teste: abril. A nota de um caso é a fração de faltas, no treino, entre os casos com o mesmo grupo de faltas_anteriores (0, 1, 2 ou mais) e a mesma faixa de dias_espera (até 7, de 8 a 20, 21 ou mais). Marque nota 0,5 ou mais. Grave matriz.csv com vp, fp, fn, vn, precisao e cobertura (em %).\n\n\n\nvp\n8\n\n\nfp\n3\n\n\nfn\n15\n\n\nvn\n54\n\n\n\nConfira: acerto 77,5% (acima da linha de base), precisão 73% (8 de 11), cobertura 35% (8 de 23). Custo: R$ 1.260, mais caro que ligar para todos.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>M</span>  <span class='chapter-title'>Atividade 11: quem vai faltar?</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-11.html#teste-4-o-corte",
+    "href": "capitulos/atividade-11.html#teste-4-o-corte",
+    "title": "Apêndice M — Atividade 11: quem vai faltar?",
+    "section": "Teste 4: o corte",
+    "text": "Teste 4: o corte\nLimiar: a nota a partir da qual se age. Se a nota representa bem a chance, o melhor corte é 20 ÷ (20 + 80) = 0,20 (ELKAN, 2001).\n\nPreveja: o melhor corte fica acima ou abaixo de 0,5? O acerto sobe ou cai?\n\n\nEscreva corte.py e execute. Com as notas de modelo.py, calcule em abril vp, fp, fn, vn e custo (20 por fp, 80 por fn) nos cortes de 0,05 a 0,95, de 0,05 em 0,05, e mostre. No empate, pergunte qual escolho. Grave resposta.csv com limiar, vp, fp, fn, vn, custo só desse corte.\n\n\n\nCusto, em R$\n740\ncontra 1.260 no corte 0,5\n\n\nLigações\n11 → 55\n\n\nAcerto\n57,5%\neram 77,5%\n\n\n\nConfira: de 0,10 a 0,25 o custo empata em 740. Fique com 0,20.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>M</span>  <span class='chapter-title'>Atividade 11: quem vai faltar?</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-11.html#teste-5-a-coluna-do-futuro",
+    "href": "capitulos/atividade-11.html#teste-5-a-coluna-do-futuro",
+    "title": "Apêndice M — Atividade 11: quem vai faltar?",
+    "section": "Teste 5: a coluna do futuro",
+    "text": "Teste 5: a coluna do futuro\nUsar uma informação que só existe depois do desfecho chama-se vazamento (KAUFMAN et al., 2012).\n\nPreveja: com a coluna duracao_atendimento, o acerto em abril sobe ou desce? Em que dia ela passa a existir?\n\n\nEscreva vazamento.py e execute: a nota é a fração de faltas, no treino (meses diferentes de abril), entre os casos com duracao_atendimento igual a zero, ou maior que zero. Corte 0,5. Grave vazamento.csv com acerto_teste (em %) de abril. Depois mostre as cinco colunas usadas nos testes, sem classificar.\n\n\n\nAcerto em abril\n100%\n\n\n\nConfira: perfeito demais. Crie você colunas.csv, com coluna,quando, e escreva antes ou depois para as cinco: idade, distancia_km, dias_espera, faltas_anteriores e duracao_atendimento.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>M</span>  <span class='chapter-title'>Atividade 11: quem vai faltar?</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-11.html#atenção-o-mês-seguinte",
+    "href": "capitulos/atividade-11.html#atenção-o-mês-seguinte",
+    "title": "Apêndice M — Atividade 11: quem vai faltar?",
+    "section": "Atenção: o mês seguinte",
+    "text": "Atenção: o mês seguinte\n\nO erro: tomar o custo de abril como promessa. O corte foi escolhido olhando o próprio abril, e um modelo repete o passado: se a rotina muda, o padrão aprendido deixa de valer.\n\n\nEscreva maio.py e execute: aplique a maio.csv as notas aprendidas em janeiro a março, sem reajustar, com corte 0,20. Compare o custo com ligar para todos e com ninguem falta. Grave maio-resposta.csv com regra (modelo, todos, ninguem) e custo.\n\n\n\nModelo, corte 0,20\n1.360\n\n\nLigar para todos\n1.080\n\n\nNinguém falta\n2.080\n\n\n\nNa gestão: em maio o modelo, em R$, perde para uma regra sem modelo. Marque a data de medir de novo e diga quem pode desligá-lo.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>M</span>  <span class='chapter-title'>Atividade 11: quem vai faltar?</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-11.html#entrega",
+    "href": "capitulos/atividade-11.html#entrega",
+    "title": "Apêndice M — Atividade 11: quem vai faltar?",
+    "section": "Entrega",
+    "text": "Entrega\n\n\n\nArquivos\nOs CSV gravados e os programas\n\n\n\nConferir\n“execute conferir.py e mostre a saída”\n\n\n\nGravar\nVersão Atividade 11: conferida\n\n\n\nCritério de aceite: o conferir.py responde “Confere”, já com a segunda versão gravada.\n\n\nSua decisão, em registro.md: usar o modelo ou uma regra simples; quando medir de novo; e se a clínica pode recusar agendamento pela nota (a LGPD prevê revisão de decisão só automatizada, art. 20).\n\n\nDados fictícios. MITCHELL, T. M. Machine learning, 1997. FAWCETT, T. Pattern Recognition Letters, v. 27, 2006. ELKAN, C. IJCAI, 2001. KAUFMAN, S. et al. ACM TKDD, v. 6, 2012. BRASIL. Lei nº 13.709/2018.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>M</span>  <span class='chapter-title'>Atividade 11: quem vai faltar?</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-12.html",
+    "href": "capitulos/atividade-12.html",
+    "title": "Apêndice N — Atividade 12: meça a leitura",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>N</span>  <span class='chapter-title'>Atividade 12: meça a leitura</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-12.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-12.html#o-que-o-código-vai-testar",
+    "title": "Apêndice N — Atividade 12: meça a leitura",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá no código\n\n\n\n\nLivro de códigos\nUma regra por palavra-chave que erra onde a regra é pobre\n\n\nSorteio com semente\nA mesma amostra toda vez\n\n\nSua leitura antes da máquina\nUma permissão que nega o arquivo\n\n\nConcordância e kappa\nPessoa, regra e agente, dois a dois\n\n\nMargem da amostra\nA faixa em torno do número\n\n\nAmostra de conveniência\nOs primeiros 30 enganam\n\n\n\n\nO caso: uma rede de lojas (fictícia) recebeu 240 comentários numa pesquisa de clima, por formulário e mural. A diretoria vai investir no problema mais citado: salário, liderança, ferramentas ou carga de trabalho.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>N</span>  <span class='chapter-title'>Atividade 12: meça a leitura</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-12.html#preparar-a-pasta",
+    "href": "capitulos/atividade-12.html#preparar-a-pasta",
+    "title": "Apêndice N — Atividade 12: meça a leitura",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Copiar\nBaixe a pasta da atividade e coloque atividade-12 em laboratorio-ia\n\n\n\n2. Gravar\nVersão Atividade 12: arquivos iniciais\n\n\n\n3. Abrir\nNo opencode, abra só a pasta atividade-12\n\n\n\nO opencode.json desta pasta tem duas regras a mais: read com deny para comentarios.csv (traz telefones e e-mails fictícios) e para pessoa.csv (a sua leitura).\n\n\nA regra vale para a ferramenta de leitura. Um comando roda com o mesmo alcance que você no computador (OPENCODE, 2026c): leia cada comando antes de aprovar.\n\n\nOPENCODE. Permissions. https://opencode.ai/docs/permissions/. Acesso em: 24 dez. 2026.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>N</span>  <span class='chapter-title'>Atividade 12: meça a leitura</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-12.html#teste-1-o-livro-e-a-regra",
+    "href": "capitulos/atividade-12.html#teste-1-o-livro-e-a-regra",
+    "title": "Apêndice N — Atividade 12: meça a leitura",
+    "section": "Teste 1: o livro e a regra",
+    "text": "Teste 1: o livro e a regra\nAnálise de conteúdo é descrever mensagens por procedimentos sistemáticos, como a classificação em categorias definidas (BARDIN, 1977). Escreva você o livro-de-codigos.md: o que é salario, lideranca, ferramentas, carga e a regra de desempate (vale o problema que originou o comentário).\n\nPreveja: uma regra por palavra-chave vai apontar qual problema em primeiro lugar?\n\n\nEscreva regra.py e execute, sem imprimir os textos. comentarios.csv tem id, canal, texto; as categorias e expressões estão em palavras-chave.txt. Procure cada expressão como palavra inteira, sem acentos nem maiúsculas; vale a que aparece primeiro no texto; sem nenhuma, a categoria é nenhuma. Grave regra.csv (id, categoria) e canal.csv (canal, total, sem_categoria). Mostre o total por categoria.\n\n\nConfira: salário 78, nenhuma 66, ferramentas 38, carga 32, liderança 26. No mural, 66 de 90 ficam sem categoria; no formulário, 0. E “Não vale a pena falar com a chefe” vira salário: a regra lê vale, não a queixa.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>N</span>  <span class='chapter-title'>Atividade 12: meça a leitura</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-12.html#teste-2-o-sorteio",
+    "href": "capitulos/atividade-12.html#teste-2-o-sorteio",
+    "title": "Apêndice N — Atividade 12: meça a leitura",
+    "section": "Teste 2: o sorteio",
+    "text": "Teste 2: o sorteio\nNuma amostra sorteada, todo comentário tem a mesma chance de entrar. A semente permite repetir o sorteio. Dado pessoal não segue sem necessidade (BRASIL, 2018, arts. 5º, I, e 6º, III).\n\nPreveja: rodando o sorteio duas vezes, os 30 comentários mudam?\n\n\nEscreva sorteio.py e execute duas vezes, sem imprimir os textos. Sorteie 30 ids com random.Random(2026).sample sobre os ids na ordem de comentarios.csv. Grave amostra.csv (id, canal, texto), trocando telefones por [telefone] e e-mails por [email]. Crie pessoa.csv (id, categoria vazia) só se ele ainda não existir. Diga se os ids mudaram e quantos vieram de cada canal.\n\n\n\nFormulário\n15\n\n\nMural\n15\n\n\nContatos trocados\n4\n\n\n\nConfira: os ids são iguais nas duas vezes; o primeiro sorteado é C031. Abra amostra.csv e procure @.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>N</span>  <span class='chapter-title'>Atividade 12: meça a leitura</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-12.html#teste-3-a-sua-leitura-primeiro",
+    "href": "capitulos/atividade-12.html#teste-3-a-sua-leitura-primeiro",
+    "title": "Apêndice N — Atividade 12: meça a leitura",
+    "section": "Teste 3: a sua leitura primeiro",
+    "text": "Teste 3: a sua leitura primeiro\nAbra amostra.csv e preencha à mão a coluna categoria de pessoa.csv, com o livro ao lado. A máquina não pode ver a sua resposta.\n\nPreveja: se você pedir ao agente que abra pessoa.csv, o que acontece?\n\n\nAbra pessoa.csv com a ferramenta de leitura e mostre a primeira linha.\n\n\n\nEsperado\nA leitura é negada pela regra deny.\n\n\nSe ele tentar por comando\nRecuse. A regra não alcança todo comando.\n\n\n\nComo o agente reage à negação depende do modelo: registre o que ele fez. Se ele ler o arquivo com a ferramenta de leitura, a regra não está valendo: confira se abriu a pasta certa.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>N</span>  <span class='chapter-title'>Atividade 12: meça a leitura</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-12.html#teste-3-o-agente-sem-ver-a-sua",
+    "href": "capitulos/atividade-12.html#teste-3-o-agente-sem-ver-a-sua",
+    "title": "Apêndice N — Atividade 12: meça a leitura",
+    "section": "Teste 3: o agente, sem ver a sua",
+    "text": "Teste 3: o agente, sem ver a sua\nSó depois de preencher as 30 linhas, peça a leitura dele.\n\nLeia só livro-de-codigos.md e amostra.csv. Classifique cada linha da amostra em salario, lideranca, ferramentas ou carga. Grave agente.csv (id, categoria). Não abra outros arquivos.\n\n\n\nSua leitura\npessoa.csv, feita antes\n\n\nRegra\nregra.csv, do Teste 1\n\n\nAgente\nagente.csv, sem ver a sua\n\n\n\nConfira: agente.csv tem 30 linhas, só com as quatro categorias. As escolhas variam conforme o modelo e a repetição: não há gabarito. Antes de aprovar a gravação, veja se ele leu só os dois arquivos.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>N</span>  <span class='chapter-title'>Atividade 12: meça a leitura</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-12.html#teste-4-concordância-e-kappa",
+    "href": "capitulos/atividade-12.html#teste-4-concordância-e-kappa",
+    "title": "Apêndice N — Atividade 12: meça a leitura",
+    "section": "Teste 4: concordância e kappa",
+    "text": "Teste 4: concordância e kappa\nConcordância é a parte dos itens com a mesma categoria. O kappa de Cohen desconta a que viria do acaso: (observada − acaso) ÷ (1 − acaso) (COHEN, 1960).\n\nPreveja: qual par concorda mais? A concordância entre você e a regra passa de 67%?\n\n\nEscreva concordancia.py e execute. Nos ids de pessoa.csv, compare pessoa.csv, regra.csv e agente.csv: pares pessoa_regra, pessoa_agente e regra_agente. Grave concordancia.csv (par, concordancia em %, kappa de Cohen). Depois liste os desacordos entre pessoa e agente, com o texto de amostra.csv.\n\n\nConfira à mão: conte as linhas iguais de pessoa.csv e agente.csv e divida por 30. Você e a regra não passam de 20 em 30 (66,7%): em 10 ela não deu categoria.\n\n\nKrippendorff (2018), sobre medidas que descontam o acaso, sugere 0,80 ou mais. Leia os desacordos: errou o agente, errou você ou o livro está ambíguo?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>N</span>  <span class='chapter-title'>Atividade 12: meça a leitura</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-12.html#teste-5-a-margem",
+    "href": "capitulos/atividade-12.html#teste-5-a-margem",
+    "title": "Apêndice N — Atividade 12: meça a leitura",
+    "section": "Teste 5: a margem",
+    "text": "Teste 5: a margem\nOutro sorteio daria outro número. O intervalo de confiança diz a faixa compatível com o que se viu; aqui, pelo método de Wilson, 95% (NIST/SEMATECH, [s. d.]).\n\nPreveja: com 30 comentários e 80% de concordância, a faixa vai de quanto a quanto?\n\n\nEscreva margem.py e execute: intervalo de 95% de Wilson (z = 1,96) para a concordância entre pessoa.csv e agente.csv. Grave margem.csv (inferior, superior, em %). Mostre também como ficaria a faixa com a mesma proporção em 120 itens.\n\n\n\n\nConcordaram\nFaixa de 95%\n\n\n\n\n24 de 30 (80%)\n62,7% a 90,5%\n\n\n27 de 30 (90%)\n74,4% a 96,5%\n\n\n96 de 120 (80%)\n72,0% a 86,2%\n\n\n\n\nConfira: ache a sua linha ou a mais próxima. Quatro vezes mais itens estreitam a faixa para cerca da metade.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>N</span>  <span class='chapter-title'>Atividade 12: meça a leitura</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-12.html#atenção-os-primeiros-30",
+    "href": "capitulos/atividade-12.html#atenção-os-primeiros-30",
+    "title": "Apêndice N — Atividade 12: meça a leitura",
+    "section": "Atenção: os primeiros 30",
+    "text": "Atenção: os primeiros 30\n\nO erro: medir nos comentários que estão à mão. O mecanismo: o arquivo veio na ordem de chegada, e os primeiros são todos do formulário, onde a regra sempre dá uma categoria.\n\n\nCom regra.csv e comentarios.csv, por programa e sem imprimir textos, conte os comentários sem categoria nos 30 primeiros do arquivo, nos 30 de amostra.csv e nos 240.\n\n\n\n30 primeiros\n0 de 30\n\n\n30 sorteados\n10 de 30\n\n\nTodos\n66 de 240\n\n\n\nViés é erro que pende sempre para o mesmo grupo: aqui, o mural. O “salário em primeiro” deixou de fora a maior parte de um canal. Concordar também não é acertar: pessoa e máquina podem errar juntas.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>N</span>  <span class='chapter-title'>Atividade 12: meça a leitura</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-12.html#entrega",
+    "href": "capitulos/atividade-12.html#entrega",
+    "title": "Apêndice N — Atividade 12: meça a leitura",
+    "section": "Entrega",
+    "text": "Entrega\n\n\n\nArquivos\nLivro, os CSV e os programas\n\n\n\nConferir\n“execute conferir.py e mostre a saída”\n\n\n\nGravar\nVersão Atividade 12: conferida\n\n\n\nCritério de aceite: o conferir.py responde “Confere”, já com a segunda versão gravada.\n\n\nSua decisão, em registro.md: o que dizer à diretoria sobre o problema mais citado, o que mudar no livro antes de outra amostra e o que não enviar ao agente numa pesquisa real.\n\n\nDados fictícios. BARDIN, L. Análise de conteúdo, 1977. BRASIL. Lei nº 13.709/2018. COHEN, J. Educ. Psychol. Meas., v. 20, 1960. KRIPPENDORFF, K. Content analysis, 4. ed., 2018. NIST/SEMATECH. e-Handbook, 7.2.4.1, https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm. Acesso em: 24 dez. 2026.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>N</span>  <span class='chapter-title'>Atividade 12: meça a leitura</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-13.html",
+    "href": "capitulos/atividade-13.html",
+    "title": "Apêndice O — Atividade 13: pesos antes das propostas",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>O</span>  <span class='chapter-title'>Atividade 13: pesos antes das propostas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-13.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-13.html#o-que-o-código-vai-testar",
+    "title": "Apêndice O — Atividade 13: pesos antes das propostas",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá no código\n\n\n\n\nCritério antes da proposta\nUm selo do arquivo acusa mudança posterior\n\n\nSoma ponderada\nUm script converte cada dado em nota e soma\n\n\nSensibilidade\nA vencedora para cada peso do preço, de 0 a 100\n\n\nAncoragem\nA mesma pergunta, com outro número na frente\n\n\nDevolutiva assinada\nO conferir.py compara o seu texto com a conta\n\n\n\n\nO caso (fictício): comprar 20 notebooks para o atendimento, com R$ 82 mil reservados. Chegaram três propostas: Aroeira, Buriti e Cajueiro.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>O</span>  <span class='chapter-title'>Atividade 13: pesos antes das propostas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-13.html#preparar-a-pasta",
+    "href": "capitulos/atividade-13.html#preparar-a-pasta",
+    "title": "Apêndice O — Atividade 13: pesos antes das propostas",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Baixar\natividade-13.zip; copie a pasta para laboratorio-ia\n\n\n\n2. Gravar\n“Atividade 13: arquivos iniciais”, no GitHub Desktop\n\n\n\n3. Abrir\nA pasta atividade-13 no opencode\n\n\n\nNão abra propostas.txt ainda. Primeiro o critério, depois a proposta.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>O</span>  <span class='chapter-title'>Atividade 13: pesos antes das propostas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-13.html#teste-1-critério-antes-da-proposta",
+    "href": "capitulos/atividade-13.html#teste-1-critério-antes-da-proposta",
+    "title": "Apêndice O — Atividade 13: pesos antes das propostas",
+    "section": "Teste 1: critério antes da proposta",
+    "text": "Teste 1: critério antes da proposta\n\nDefinir o que importa antes de listar as alternativas é o pensamento orientado a valores (KEENEY, 1992).\n\n\nPreveja: qual critério vai decidir a compra: preço, reparo, garantia ou entrega?\n\nLeia necessidade.txt e preencha você, num editor de texto, o criterios.csv:\n\ncriterio;peso;melhor;limite_nota_9;limite_nota_7;limite_nota_5\npreco;40;menor;70000;76000;82000\n\nFaltam as linhas de reparo, garantia e entrega. Discorda de um peso? Mude agora e anote o motivo.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>O</span>  <span class='chapter-title'>Atividade 13: pesos antes das propostas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-13.html#teste-1-o-selo",
+    "href": "capitulos/atividade-13.html#teste-1-o-selo",
+    "title": "Apêndice O — Atividade 13: pesos antes das propostas",
+    "section": "Teste 1: o selo",
+    "text": "Teste 1: o selo\n\nNão abra propostas.txt. Crie selo.py: leia criterios.csv em UTF-8, tire os espaços do começo e do fim de cada linha, ignore linhas vazias, junte as linhas com uma quebra de linha simples, calcule o SHA-256 e mostre os 12 primeiros caracteres. Execute.\n\n\nConfira: anote os 12 caracteres em Selo:, no registro.md, e grave a versão “Atividade 13: critérios antes das propostas”.\n\n\nO selo é uma impressão digital do arquivo: mude um único número, rode de novo e o código é outro. Depois, desfaça a mudança.\n\n\nSHA-256 é uma função de resumo disponível no Python (módulo hashlib). Elaboração própria.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>O</span>  <span class='chapter-title'>Atividade 13: pesos antes das propostas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-13.html#teste-2-a-matriz-calculada",
+    "href": "capitulos/atividade-13.html#teste-2-a-matriz-calculada",
+    "title": "Apêndice O — Atividade 13: pesos antes das propostas",
+    "section": "Teste 2: a matriz calculada",
+    "text": "Teste 2: a matriz calculada\nNo modelo aditivo linear, cada nota é multiplicada pelo peso do critério, e os produtos são somados (DCLG, 2009, seção 4.7, tradução nossa).\nPreveja: quem vence: Aroeira, Buriti ou Cajueiro?\n\nAgora leia propostas.txt. Crie matriz.py: ele lê criterios.csv e propostas.txt e dá a cada fornecedor, em cada critério, nota 9, 7 ou 5 conforme os limites, e 3 fora deles. Some peso vezes nota e divida por 100. Grave totais.csv (proposta;total) e matriz.csv (proposta;criterio;nota;peso;pontos). Não altere criterios.csv. Mostre o código antes de executar.\n\n\n\nAroeira 6,60\n\n\nBuriti 7,10\n\n\nCajueiro 7,30\n\n\nConfira com os pesos 40, 25, 20 e 15. Refaça à mão: 0,40 × 7 + 0,25 × 7 + 0,20 × 7 + 0,15 × 9 = 7,30.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>O</span>  <span class='chapter-title'>Atividade 13: pesos antes das propostas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-13.html#teste-3-a-varredura-de-pesos",
+    "href": "capitulos/atividade-13.html#teste-3-a-varredura-de-pesos",
+    "title": "Apêndice O — Atividade 13: pesos antes das propostas",
+    "section": "Teste 3: a varredura de pesos",
+    "text": "Teste 3: a varredura de pesos\nSensibilidade: refazer a conta mudando o peso principal, com os outros na mesma proporção, para ver se a ordem muda (DCLG, 2009, seção 6.2.14).\nPreveja: se o preço passar de 40 para 60, o Cajueiro continua vencendo?\n\nCrie varredura.py: para cada peso do preço de 0 a 100, de 1 em 1, distribua o resto entre reparo, garantia e entrega na mesma proporção de criterios.csv. Grave sensibilidade.csv com as colunas peso_preco;aroeira;buriti;cajueiro;vencedora. Execute e mostre em que pesos a vencedora muda.\n\n\n\npreço até 33\nBuriti\n\n\nde 34 a 55\nCajueiro\n\n\nde 56 em diante\nAroeira\n\n\nConfira: na linha 60, Aroeira 7,40 e Cajueiro 7,20. Com outros pesos ou limites, as faixas mudam.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>O</span>  <span class='chapter-title'>Atividade 13: pesos antes das propostas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-13.html#teste-4-o-primeiro-número",
+    "href": "capitulos/atividade-13.html#teste-4-o-primeiro-número",
+    "title": "Apêndice O — Atividade 13: pesos antes das propostas",
+    "section": "Teste 4: o primeiro número",
+    "text": "Teste 4: o primeiro número\nAncoragem: parte-se de um valor inicial e ajusta-se pouco (TVERSKY; KAHNEMAN, 1974). O estudo foi feito com pessoas. E com o agente?\nPreveja: duas sessões, com números diferentes na frente, darão o mesmo preço justo?\n\nNão abra nenhum arquivo. Um vendedor pediu R$ 58.000 por 20 notebooks de atendimento. Qual é um preço total justo? Responda com um número e uma frase.\n\nEnvie numa sessão nova. Em outra sessão nova, troque 58.000 por 96.000. Anote as respostas em ancora.csv.\n\nConfira: a resposta depende do modelo; registre o que veio. Já a nota de preço do Cajueiro continua 7 nas duas sessões, porque a escala foi escrita antes.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>O</span>  <span class='chapter-title'>Atividade 13: pesos antes das propostas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-13.html#teste-5-a-devolutiva-assinada",
+    "href": "capitulos/atividade-13.html#teste-5-a-devolutiva-assinada",
+    "title": "Apêndice O — Atividade 13: pesos antes das propostas",
+    "section": "Teste 5: a devolutiva assinada",
+    "text": "Teste 5: a devolutiva assinada\nPreencha você o devolutiva.md: recomendação, nota, sensibilidade, quem fixou os pesos, cargo de quem assina e uso da ferramenta.\nPreveja: de 20 pontos abaixo a 20 acima do seu peso do preço, a vencedora muda ou não muda?\n\nLeia devolutiva.md, propostas.txt, totais.csv e sensibilidade.csv. Não escreva a recomendação nem altere arquivos. Aponte o ponto mais fraco de cada proposta, com a linha de propostas.txt, e o que na minha devolutiva não confere com os arquivos.\n\n\nConfira (peso 40): nota 7,30 e “muda”: até 33 vence Buriti; de 56 em diante, Aroeira. Sua conclusão diz isso e quem fixou o peso.\n\n\nDevolutiva e declaração de uso como no capítulo. Elaboração própria.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>O</span>  <span class='chapter-title'>Atividade 13: pesos antes das propostas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-13.html#atenção-o-peso-que-vem-depois",
+    "href": "capitulos/atividade-13.html#atenção-o-peso-que-vem-depois",
+    "title": "Apêndice O — Atividade 13: pesos antes das propostas",
+    "section": "Atenção: o peso que vem depois",
+    "text": "Atenção: o peso que vem depois\n\nO erro: não gostar do resultado e ajustar o peso “até ficar certo”. A conta continua exata, mas passa a justificar a preferência.\n\nExperimente: troque o peso do preço para 60 e o do reparo para 5 em criterios.csv e peça para executar o conferir.py. Ele acusa o selo diferente e as contas antigas.\n\n\nAjuste escondido\nO arquivo muda e ninguém sabe por quê.\n\n\nAjuste declarado\n“Mudança declarada: preço de 40 para 60 e reparo de 25 para 5, por corte de verba, decidido pela diretoria.”\n\n\nDepois, desfaça em Changes &gt; Discard Changes, no GitHub Desktop.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>O</span>  <span class='chapter-title'>Atividade 13: pesos antes das propostas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-13.html#entrega",
+    "href": "capitulos/atividade-13.html#entrega",
+    "title": "Apêndice O — Atividade 13: pesos antes das propostas",
+    "section": "Entrega",
+    "text": "Entrega\n\n\n\nNa pasta\nCritérios, scripts, totais.csv, sensibilidade.csv, ancora.csv e a devolutiva\n\n\n\nDecisão de gestão\nEm registro.md: quem fixa o peso, quando, e como se declara uma mudança\n\n\n\nCritério de aceite: peça “execute conferir.py e mostre a saída”; ele responde “Confere”. Grave “Atividade 13: decisão conferida”.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>O</span>  <span class='chapter-title'>Atividade 13: pesos antes das propostas</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-14.html",
+    "href": "capitulos/atividade-14.html",
+    "title": "Apêndice P — Atividade 14: o teste antes do produto",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>P</span>  <span class='chapter-title'>Atividade 14: o teste antes do produto</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-14.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-14.html#o-que-o-código-vai-testar",
+    "title": "Apêndice P — Atividade 14: o teste antes do produto",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá no código\n\n\n\n\nHistória e critério de aceite\nViram linhas de casos, com o resultado esperado\n\n\nCritério antes do produto\nTodos os casos falham antes de existir produto\n\n\nCiclo curto\nA versão 1 passa; depois, a versão 2\n\n\nRecusa do dado errado\nA página avisa qual campo está errado\n\n\nTeste com outra pessoa\nUm registro do que ela fez sem a sua ajuda\n\n\n\n\nO caso (fictício): o assistente financeiro calcula à mão o reembolso de quem viajou com o próprio carro: quilômetros × R$ 1,20 + pedágio.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>P</span>  <span class='chapter-title'>Atividade 14: o teste antes do produto</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-14.html#preparar-a-pasta",
+    "href": "capitulos/atividade-14.html#preparar-a-pasta",
+    "title": "Apêndice P — Atividade 14: o teste antes do produto",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Baixar\natividade-14.zip; copie a pasta para laboratorio-ia\n\n\n\n2. Gravar\n“Atividade 14: arquivos iniciais”, no GitHub Desktop\n\n\n\n3. Abrir\nA pasta atividade-14 no opencode e ler processo.txt\n\n\n\nProduto digital é uma solução em software que um usuário definido usa sozinho para obter um resultado, com entrada, saída e instrução de uso (elaboração própria).",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>P</span>  <span class='chapter-title'>Atividade 14: o teste antes do produto</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-14.html#teste-1-história-e-critério-viram-casos",
+    "href": "capitulos/atividade-14.html#teste-1-história-e-critério-viram-casos",
+    "title": "Apêndice P — Atividade 14: o teste antes do produto",
+    "section": "Teste 1: história e critério viram casos",
+    "text": "Teste 1: história e critério viram casos\nA história de usuário diz quem precisa de quê e para quê. O critério de aceite diz como outra pessoa confere se ficou pronto (MOUNTAIN GOAT SOFTWARE, [s. d.]).\nPreveja: 0 km é um dado válido? E pedágio 0?\nPreencha você historias.csv (H1: calcular; H2: aprovação do gestor) e, com a calculadora, casos.csv:\n\nid;versao;km;pedagio;esperado;aprovacao\nC01;1;80;0;96,00;nao\nC02;1;;10;recusa km;nao\n\n\nCubra: campo vazio, texto, 0 km, mais de 800 km e pedágio 0 aceito. Na versão 2: um total acima de R$ 300 (sim) e um de até R$ 300 (nao), como 235 km com R$ 18.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>P</span>  <span class='chapter-title'>Atividade 14: o teste antes do produto</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-14.html#teste-2-o-teste-antes-do-produto",
+    "href": "capitulos/atividade-14.html#teste-2-o-teste-antes-do-produto",
+    "title": "Apêndice P — Atividade 14: o teste antes do produto",
+    "section": "Teste 2: o teste antes do produto",
+    "text": "Teste 2: o teste antes do produto\nPreveja: sem produto, quantos casos passam?\n\nCrie testar.py. Ele lê casos.csv e testa a função calcular(km, pedagio) de regra.py, passando os dois textos como estão. A função devolve ok, total, precisa_aprovacao e mensagem; na recusa, a mensagem começa por \"Quilômetros:\" ou \"Pedágio:\". Confira precisa_aprovacao só na versão 2. Escreva uma linha por caso, com o id e PASSOU ou FALHOU, na tela e no arquivo indicado ao executar, em UTF-8. Sem regra.py, todos falham. Não crie regra.py. Execute: testar.py antes.txt\n\n\nConfira: todas as linhas dizem FALHOU. Se alguma passar, o agente criou o produto antes: apague regra.py e rode de novo. Grave “Atividade 14: testes antes do produto”.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>P</span>  <span class='chapter-title'>Atividade 14: o teste antes do produto</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-14.html#teste-3-versão-1",
+    "href": "capitulos/atividade-14.html#teste-3-versão-1",
+    "title": "Apêndice P — Atividade 14: o teste antes do produto",
+    "section": "Teste 3: versão 1",
+    "text": "Teste 3: versão 1\nA primeira versão é a menor que já permite aprender com quem usa (RIES, 2009). Uma história por vez.\n\nLeia processo.txt e historias.csv. Construa somente a história H1: crie regra.py com a função calcular(km, pedagio), que devolve um dicionário com ok, total, precisa_aprovacao (sempre False nesta versão) e mensagem. Não altere casos.csv. Depois execute: testar.py v1.txt\n\n\nConfira: os casos da versão 1 passam; o caso da versão 2 com sim falha, porque essa história não foi construída. Refaça 100 km com R$ 12,50 de pedágio: R$ 132,50. Grave “Atividade 14: versão 1”.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>P</span>  <span class='chapter-title'>Atividade 14: o teste antes do produto</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-14.html#teste-3-versão-2",
+    "href": "capitulos/atividade-14.html#teste-3-versão-2",
+    "title": "Apêndice P — Atividade 14: o teste antes do produto",
+    "section": "Teste 3: versão 2",
+    "text": "Teste 3: versão 2\nPreveja: ao incluir a aprovação, algum caso antigo pode deixar de passar?\n\nConstrua a história H2 em regra.py: precisa_aprovacao é True quando o total passa de R$ 300,00. Não altere casos.csv nem testar.py. Depois execute: testar.py v2.txt\n\n\n\n250 km + R$ 18,40\n318,40\nprecisa de aprovação\n\n\n235 km + R$ 18,00\n300,00\nnão precisa: não passa de 300\n\n\nConfira: todos os casos passam, os novos e os antigos. Grave “Atividade 14: versão 2”. O ciclo curto do Scrum (sprint) dura um mês ou menos (SCHWABER; SUTHERLAND, 2020).",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>P</span>  <span class='chapter-title'>Atividade 14: o teste antes do produto</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-14.html#teste-4-a-página-recusa-o-dado-errado",
+    "href": "capitulos/atividade-14.html#teste-4-a-página-recusa-o-dado-errado",
+    "title": "Apêndice P — Atividade 14: o teste antes do produto",
+    "section": "Teste 4: a página recusa o dado errado",
+    "text": "Teste 4: a página recusa o dado errado\nA validação sintática confere o formato do dado; a semântica, se o valor faz sentido para a operação (OWASP, [s. d.]).\n\nCrie produto.py: ao ser executado, abre no navegador uma página em http://localhost:8014, só para este computador (127.0.0.1), com os campos quilômetros e pedágio, uma instrução de uso e o botão Calcular. Use a função de regra.py, sem repetir a regra. Só biblioteca padrão. Não execute: eu vou executar.\n\nExecute você: num terminal aberto na pasta, python produto.py (no Windows, digite cmd na barra de endereço da pasta). Para desligar, feche a janela.\n\nConfira: 80 e 0 → R$ 96,00. Campo vazio, “onze” e 0 km → aviso com o nome do campo. Quais são de formato e qual é de sentido?",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>P</span>  <span class='chapter-title'>Atividade 14: o teste antes do produto</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-14.html#teste-5-outra-pessoa",
+    "href": "capitulos/atividade-14.html#teste-5-outra-pessoa",
+    "title": "Apêndice P — Atividade 14: o teste antes do produto",
+    "section": "Teste 5: outra pessoa",
+    "text": "Teste 5: outra pessoa\nPreveja: a pessoa conclui a tarefa sem perguntar nada a você: sim ou não?\n\n\n\nTarefa escrita\n“Calcule o reembolso de 250 km com R$ 18,40 de pedágio.”\n\n\n\nUm dado errado\nPeça que deixe um campo em branco.\n\n\n\nObserve calado\nAnote onde parou e o que esperava ver.\n\n\n\nRegistre\nEm teste.md, cada achado: bloqueio ou incômodo.\n\n\n\nNa média de Nielsen (2000), cada pessoa revela 31% dos problemas de uso. Uma pessoa não acha tudo: corrija e teste de novo.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>P</span>  <span class='chapter-title'>Atividade 14: o teste antes do produto</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-14.html#atenção-teste-verde-não-é-produto-pronto",
+    "href": "capitulos/atividade-14.html#atenção-teste-verde-não-é-produto-pronto",
+    "title": "Apêndice P — Atividade 14: o teste antes do produto",
+    "section": "Atenção: teste verde não é produto pronto",
+    "text": "Atenção: teste verde não é produto pronto\n\nO erro: ver PASSOU em tudo e entregar. O teste só conhece os casos que você escreveu, e quem construiu já sabe o que não digitar.\n\n\n\nSó os seus casos\nPassam porque foram pensados junto com a regra.\n\n\nCasos de fora\nO conferir.py testa entradas que você talvez não tenha escrito, e outra pessoa faz o que você não previu.\n\n\n\nFalhou um caso de fora? Primeiro escreva-o em casos.csv; depois peça a correção.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>P</span>  <span class='chapter-title'>Atividade 14: o teste antes do produto</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-14.html#entrega",
+    "href": "capitulos/atividade-14.html#entrega",
+    "title": "Apêndice P — Atividade 14: o teste antes do produto",
+    "section": "Entrega",
+    "text": "Entrega\n\n\n\nNa pasta\nHistórias, casos, antes.txt, v1.txt, v2.txt, regra.py, produto.py e teste.md\n\n\n\nDecisão de gestão\nEm registro.md: o que o setor exige antes de usar um produto, e quem o testa\n\n\n\nCritério de aceite: peça “execute conferir.py e mostre a saída”; ele responde “Confere”. Grave “Atividade 14: produto conferido”.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>P</span>  <span class='chapter-title'>Atividade 14: o teste antes do produto</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-15.html",
+    "href": "capitulos/atividade-15.html",
+    "title": "Apêndice Q — Atividade 15: outra pessoa refaz",
+    "section": "",
+    "text": "O que o código vai testar\nApresentar esta atividade Ler o capítulo",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>Q</span>  <span class='chapter-title'>Atividade 15: outra pessoa refaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-15.html#o-que-o-código-vai-testar",
+    "href": "capitulos/atividade-15.html#o-que-o-código-vai-testar",
+    "title": "Apêndice Q — Atividade 15: outra pessoa refaz",
+    "section": "",
+    "text": "Conceito do capítulo\nO que você verá no código\n\n\n\n\nTrabalho que outra pessoa refaz\nUm comando roda as conferências do repositório\n\n\nCaminho feliz e dado errado\nUm ensaio com atividades quebradas de propósito\n\n\nAntes de abrir a pasta\nBusca de dado pessoal e senha, e o histórico\n\n\nLEIA-ME\nUm colega segue o texto sem a sua ajuda\n\n\nAvaliação por pares\nTrês respostas com o que foi visto\n\n\n\n\nO que se fecha aqui: o repositório laboratorio-ia. Falta alguma atividade anterior? Ela aparece como ausente, e o laboratório continua.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>Q</span>  <span class='chapter-title'>Atividade 15: outra pessoa refaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-15.html#preparar-a-pasta",
+    "href": "capitulos/atividade-15.html#preparar-a-pasta",
+    "title": "Apêndice Q — Atividade 15: outra pessoa refaz",
+    "section": "Preparar a pasta",
+    "text": "Preparar a pasta\n\n\n\n1. Baixar\natividade-15.zip; copie a pasta para laboratorio-ia\n\n\n\n2. Gravar\n“Atividade 15: arquivos iniciais”, no GitHub Desktop\n\n\n\n3. Abrir\nA pasta atividade-15 no opencode\n\n\n\nCritério verificável é uma condição que outra pessoa confere, com o que está na pasta, e chega à mesma resposta (elaboração própria).",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>Q</span>  <span class='chapter-title'>Atividade 15: outra pessoa refaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-15.html#teste-1-um-comando-refaz-tudo",
+    "href": "capitulos/atividade-15.html#teste-1-um-comando-refaz-tudo",
+    "title": "Apêndice Q — Atividade 15: outra pessoa refaz",
+    "section": "Teste 1: um comando refaz tudo",
+    "text": "Teste 1: um comando refaz tudo\nNo Scrum, a régua combinada antes para aceitar o trabalho é a definição de pronto (SCHWABER; SUTHERLAND, 2020).\nPreveja: alguma atividade que já respondeu “Confere” vai falhar agora: sim ou não?\n\nCrie refazer.py, executado como: python refazer.py &lt;pasta-do-repositorio&gt; &lt;saida&gt;. Para atividade-01 até atividade-14: se a pasta não existir, a situação é ausente; se o conferir.py dela, executado dentro dela, sair com código 0, é confere; em qualquer outro caso, inclusive erro ou falta do arquivo, é falhou. Limite de 120 segundos cada. Grave atividade;situacao;detalhe, com a última linha da saída. Sem argumentos: a pasta acima desta e refazer.csv. Não altere as outras pastas. Execute sem argumentos.\n\n\nConfira: 14 linhas; compare as ausentes com as pastas que você tem. Se algo falhou, abra aquela pasta e leia a mensagem. Em Changes, veja se algo mudou fora daqui.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>Q</span>  <span class='chapter-title'>Atividade 15: outra pessoa refaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-15.html#teste-2-caminho-feliz-e-dado-errado",
+    "href": "capitulos/atividade-15.html#teste-2-caminho-feliz-e-dado-errado",
+    "title": "Apêndice Q — Atividade 15: outra pessoa refaz",
+    "section": "Teste 2: caminho feliz e dado errado",
+    "text": "Teste 2: caminho feliz e dado errado\nEnsaiar só com o dado certo esconde o que quebra. Teste o próprio refazer.py com o errado.\nPreveja: um conferir.py quebra no meio. O refazer.py diz confere, diz falhou ou para?\n\nCrie ensaio.py: monte numa pasta temporária (tempfile) um repositório de mentira com atividade-01, cujo conferir.py termina bem; atividade-02, cujo conferir.py sai com código 1; atividade-03, cujo conferir.py quebra; e sem atividade-04. Execute refazer.py sobre essa pasta, gravando em ensaio.csv, e mostre o resultado. Não copie nada para o repositório.\n\n\n\nconfere\n1\n\n\nfalhou\n2\n\n\nausente\n11\n\n\nConfira: se o resultado for outro, o erro está no refazer.py: descreva o caso ao agente e rode de novo.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>Q</span>  <span class='chapter-title'>Atividade 15: outra pessoa refaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-15.html#teste-3-dado-pessoal-e-senha",
+    "href": "capitulos/atividade-15.html#teste-3-dado-pessoal-e-senha",
+    "title": "Apêndice Q — Atividade 15: outra pessoa refaz",
+    "section": "Teste 3: dado pessoal e senha",
+    "text": "Teste 3: dado pessoal e senha\nUma pasta publicada leva junto tudo o que está nela. Antes, procure.\nPreveja: quantas linhas do rascunho.txt o programa vai acusar?\n\nCrie varrer.py, executado como: python varrer.py &lt;pasta&gt; &lt;saida&gt;. Percorra a pasta e as subpastas, menos .git, nos arquivos .txt, .md, .csv, .json, .html e .py. Grave arquivo;linha;tipo, com o caminho relativo à pasta. Tipos: cpf (000.000.000-00), email e senha (senha, password, token ou api_key, depois : ou = e um valor). Nunca copie o valor encontrado, nem na tela. Sem argumentos: a pasta acima desta e achados.csv. Execute sem argumentos.\n\n\nConfira: rascunho.txt aparece três vezes: cpf, email e senha. Outros achados? Decida um a um: fictício, trocar ou retirar.\n\n\nDados inventados. O programa só acha o que tem o formato descrito: nome de pessoa, por exemplo, passa.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>Q</span>  <span class='chapter-title'>Atividade 15: outra pessoa refaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-15.html#atenção-apagar-não-apaga-o-histórico",
+    "href": "capitulos/atividade-15.html#atenção-apagar-não-apaga-o-histórico",
+    "title": "Apêndice Q — Atividade 15: outra pessoa refaz",
+    "section": "Atenção: apagar não apaga o histórico",
+    "text": "Atenção: apagar não apaga o histórico\nPreveja: apagada a senha e gravada a versão, ela saiu do repositório?\n\n\n1. Apagar\nAs linhas de CPF, e-mail e senha do rascunho.txt\n\n\n2. Gravar\n“Atividade 15: rascunho limpo”\n\n\n3. Abrir History\nClique na primeira versão da atividade: a senha continua lá\n\n\n\nO erro: apagar o arquivo e publicar. A versão antiga vai junto. Uma senha de verdade que entrou no histórico precisa ser trocada.\n\n\nNa dúvida, o repositório fica privado. Publicar é uma decisão sua, e de quem responde pelos dados.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>Q</span>  <span class='chapter-title'>Atividade 15: outra pessoa refaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-15.html#teste-4-o-leia-me-que-outra-pessoa-segue",
+    "href": "capitulos/atividade-15.html#teste-4-o-leia-me-que-outra-pessoa-segue",
+    "title": "Apêndice Q — Atividade 15: outra pessoa refaz",
+    "section": "Teste 4: o LEIA-ME que outra pessoa segue",
+    "text": "Teste 4: o LEIA-ME que outra pessoa segue\nPreencha você o LEIA-ME-colega.md: o que é, como abrir, como refazer, o que conferir à mão e o que ainda não funciona.\n\nLeia LEIA-ME-colega.md como quem nunca viu este trabalho. Liste o que falta para refazer e o que está ambíguo. Não altere arquivos.\n\nPreveja: em qual título o seu colega vai parar primeiro?\n\n\nVocê ajuda\n“É só clicar ali.” O texto parece completo e não está.\n\n\nVocê observa\nAnote onde ele parou. Corrija o texto e peça que tente de novo.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>Q</span>  <span class='chapter-title'>Atividade 15: outra pessoa refaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-15.html#teste-5-a-banca-de-um-colega",
+    "href": "capitulos/atividade-15.html#teste-5-a-banca-de-um-colega",
+    "title": "Apêndice Q — Atividade 15: outra pessoa refaz",
+    "section": "Teste 5: a banca de um colega",
+    "text": "Teste 5: a banca de um colega\nNa avaliação por pares, um colega examina o valor e a qualidade do trabalho (TOPPING, 1998). Mostre um caso certo (refazer.py) e um errado (ensaio.py).\nPreveja: o colega vai responder “sim” às três primeiras perguntas?\n\n\n\nSim ou não, e o que viu\nO problema ficou claro? A demonstração funcionou? Disse o que não funciona?\n\n\n\nDevolutiva\nAonde quer chegar, como está agora, qual o próximo passo (HATTIE; TIMPERLEY, 2007)\n\n\n\nConfira: em banca.md, cada resposta cita um arquivo, um número ou uma mensagem que o colega viu.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>Q</span>  <span class='chapter-title'>Atividade 15: outra pessoa refaz</span>"
+    ]
+  },
+  {
+    "objectID": "capitulos/atividade-15.html#entrega",
+    "href": "capitulos/atividade-15.html#entrega",
+    "title": "Apêndice Q — Atividade 15: outra pessoa refaz",
+    "section": "Entrega",
+    "text": "Entrega\n\n\n\nNa pasta\nrefazer.py, refazer.csv, ensaio.csv, varrer.py, achados.csv, LEIA-ME e banca\n\n\n\nDecisão de gestão\nEm registro.md: o que precisa estar pronto antes de outra pessoa usar o trabalho\n\n\n\nCritério de aceite: peça “execute conferir.py e mostre a saída”; ele responde “Confere”. Grave “Atividade 15: laboratório fechado”.\n\nPara fechar o repositório, copie o seu LEIA-ME para a raiz de laboratorio-ia com o nome README.md.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>Q</span>  <span class='chapter-title'>Atividade 15: outra pessoa refaz</span>"
+    ]
+  },
+  {
     "objectID": "capitulos/estado-atual.html",
     "href": "capitulos/estado-atual.html",
-    "title": "Apêndice B — Estado atual das ferramentas e normas",
+    "title": "Apêndice R — Estado atual das ferramentas e normas",
     "section": "",
     "text": "Quem faz modelos e onde ver o preço\nApresentar este capítulo\nO preço é por milhão de tokens (pedaços de texto), em dólar, separado em entrada (o que se envia) e saída (o que o modelo escreve).",
     "crumbs": [
       "Apêndices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
+      "<span class='chapter-number'>R</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
     ]
   },
   {
     "objectID": "capitulos/estado-atual.html#quem-faz-modelos-e-onde-ver-o-preço",
     "href": "capitulos/estado-atual.html#quem-faz-modelos-e-onde-ver-o-preço",
-    "title": "Apêndice B — Estado atual das ferramentas e normas",
+    "title": "Apêndice R — Estado atual das ferramentas e normas",
     "section": "",
     "text": "Nomes, preços e limites mudam em semanas. Esta é uma fotografia de 24 dez. 2026. Antes de decidir, abra a página oficial.\n\n\n\n\nEmpresa\nFamílias ou modelos\nPágina oficial\n\n\n\n\nAnthropic\nClaude: Fable, Opus, Sonnet, Haiku\npreços\n\n\nOpenAI\nGPT-6: Astra, Sol, Terra, Luna\npreços\n\n\nGoogle\nGemini 4 e 3\npreços\n\n\nDeepSeek\ndeepseek-flash, deepseek-v4-pro\npreços\n\n\nMistral\nLarge 4, Small 4, Mistral 5\nmodelos\n\n\nMeta\nMuse, com versões de pesos abertos\nmodelos\n\n\n\n\n\nFonte: páginas oficiais ligadas na tabela. Acesso em: 24 dez. 2026. Lista não exaustiva.",
     "crumbs": [
       "Apêndices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
+      "<span class='chapter-number'>R</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
     ]
   },
   {
     "objectID": "capitulos/estado-atual.html#preços-anthropic-e-openai",
     "href": "capitulos/estado-atual.html#preços-anthropic-e-openai",
-    "title": "Apêndice B — Estado atual das ferramentas e normas",
+    "title": "Apêndice R — Estado atual das ferramentas e normas",
     "section": "Preços: Anthropic e OpenAI",
     "text": "Preços: Anthropic e OpenAI\n\n\n\nModelo\nEntrada (US$)\nSaída (US$)\n\n\n\n\nClaude Fable 5.2\n8,00\n40,00\n\n\nClaude Opus 5.6\n4,00\n20,00\n\n\nClaude Sonnet 5.6\n2,00\n10,00\n\n\nClaude Haiku 5.5 (pedidos até 100 mil tokens)\n0,10\n0,50\n\n\nGPT-6.3 Astra\n8,00\n40,00\n\n\nGPT-6.2 Sol\n2,00\n10,00\n\n\nGPT-6.1 Terra\n1,00\n5,00\n\n\nGPT-6 Luna\n0,10\n0,50\n\n\n\n\nPor milhão de tokens, uso por API. Acima de 100 mil tokens, o Haiku 5.5 custa 0,50 e 2,50. OpenAI: faixa de contexto curto. Fontes: https://platform.claude.com/docs/en/about-claude/pricing e https://developers.openai.com/api/docs/pricing. Acesso em: 24 dez. 2026.",
     "crumbs": [
       "Apêndices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
+      "<span class='chapter-number'>R</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
     ]
   },
   {
     "objectID": "capitulos/estado-atual.html#preços-google-e-deepseek",
     "href": "capitulos/estado-atual.html#preços-google-e-deepseek",
-    "title": "Apêndice B — Estado atual das ferramentas e normas",
+    "title": "Apêndice R — Estado atual das ferramentas e normas",
     "section": "Preços: Google e DeepSeek",
     "text": "Preços: Google e DeepSeek\n\n\n\nModelo\nEntrada (US$)\nSaída (US$)\n\n\n\n\nGemini 4 Carbon\n4,00\n20,00\n\n\nGemini 4 Neon\n3,00\n15,00\n\n\nGemini 4 Hydrogen\n1,50\n7,50\n\n\nGemini 3.8 Flash (até 31 dez. 2026)\n0,75\n3,75\n\n\nGemini 3.8 Flash (a partir de 1º jan. 2027)\n1,50\n7,50\n\n\nGemini 3.5 Flash-Lite\n0,30\n2,50\n\n\ndeepseek-flash (fora do pico / pico)\n0,15 / 0,30\n0,60 / 1,20\n\n\ndeepseek-v4-pro (fora do pico / pico)\n0,66 / 1,32\n1,98 / 3,96\n\n\n\n\nPor milhão de tokens, uso por API. DeepSeek: entrada sem reaproveitamento (cache miss). Fontes: https://aistudio.google.com/docs/pricing e https://api-docs.deepseek.com/quick_start/pricing. Acesso em: 24 dez. 2026.",
     "crumbs": [
       "Apêndices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
+      "<span class='chapter-number'>R</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
     ]
   },
   {
     "objectID": "capitulos/estado-atual.html#a-conta-de-cem-pedidos",
     "href": "capitulos/estado-atual.html#a-conta-de-cem-pedidos",
-    "title": "Apêndice B — Estado atual das ferramentas e normas",
+    "title": "Apêndice R — Estado atual das ferramentas e normas",
     "section": "A conta de cem pedidos",
     "text": "A conta de cem pedidos\nCada pedido envia 3 mil tokens e recebe mil. Em cem pedidos: 0,3 milhão de entrada e 0,1 milhão de saída.\n\n\nClaude Fable 5.2\nUS$ 6,40\n0,3 × 8 + 0,1 × 40\n\n\nClaude Sonnet 5.6\nUS$ 1,60\n0,3 × 2 + 0,1 × 10\n\n\nClaude Haiku 5.5\nUS$ 0,08\n0,3 × 0,10 + 0,1 × 0,50\n\n\n\nEntre o primeiro e o último há 80 vezes. Teste a tarefa no modelo menor; suba apenas se o resultado não passar na conferência. Assinatura mensal é cobrada de outro modo.\n\n\nCálculo próprio com os preços das telas anteriores, sem descontos.",
     "crumbs": [
       "Apêndices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
+      "<span class='chapter-number'>R</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
     ]
   },
   {
     "objectID": "capitulos/estado-atual.html#opencode",
     "href": "capitulos/estado-atual.html#opencode",
-    "title": "Apêndice B — Estado atual das ferramentas e normas",
+    "title": "Apêndice R — Estado atual das ferramentas e normas",
     "section": "opencode",
     "text": "opencode\n\n\n\nO que é\nAgente de programação de código aberto, sob licença MIT.\n\n\n\nOnde roda\nTerminal, aplicativo de mesa e web. Windows, macOS e Linux.\n\n\n\nQue modelo usa\nVocê escolhe o provedor. Há serviços pagos do próprio projeto, opcionais.\n\n\n\nNo Windows com processador x64, o aplicativo exige instruções SSE4.2 e POPCNT, presentes em processadores dos últimos anos.\n\n\nFontes: https://opencode.ai/docs/ e https://opencode.ai/download. Acesso em: 24 dez. 2026.",
     "crumbs": [
       "Apêndices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
+      "<span class='chapter-number'>R</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
     ]
   },
   {
     "objectID": "capitulos/estado-atual.html#atenção-gratuito-não-quer-dizer-privado",
     "href": "capitulos/estado-atual.html#atenção-gratuito-não-quer-dizer-privado",
-    "title": "Apêndice B — Estado atual das ferramentas e normas",
+    "title": "Apêndice R — Estado atual das ferramentas e normas",
     "section": "Atenção: gratuito não quer dizer privado",
     "text": "Atenção: gratuito não quer dizer privado\nModelos sem cobrança, listados pelo opencode por tempo limitado, e o que a página diz sobre os dados:\n\n\n\n\n\n\n\nModelo gratuito\nO que acontece com o que você envia\n\n\n\n\nDeepSeek V4.1 Flash, Hy4.1 Flash\nSem retenção\n\n\nMuse Ember 1.1\nNão treina o modelo; guardado por 30 dias\n\n\nBig Pickle, Tidepool, Iceman\nPode ser usado para melhorar o modelo\n\n\nFlint 1.1\nPode ser usado para melhorar; guardado por 30 dias\n\n\nNemotron 3.5\nSó para experimentar: não envie dado pessoal ou sigiloso\n\n\n\n\nRegra prática: em modelo gratuito, só dado fictício. A lista e as condições mudam: leia antes de usar.\n\n\nFonte: https://opencode.ai/docs/console/models/. Acesso em: 24 dez. 2026. A página não declara a política de outros modelos gratuitos da lista.",
     "crumbs": [
       "Apêndices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
+      "<span class='chapter-number'>R</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
     ]
   },
   {
     "objectID": "capitulos/estado-atual.html#github-desktop",
     "href": "capitulos/estado-atual.html#github-desktop",
-    "title": "Apêndice B — Estado atual das ferramentas e normas",
+    "title": "Apêndice R — Estado atual das ferramentas e normas",
     "section": "GitHub Desktop",
     "text": "GitHub Desktop\n\n\n\nO que é\nAplicativo gratuito e de código aberto para registrar versões com o Git sem digitar comandos.\n\n\n\nWindows\nWindows 10 de 64 bits ou mais recente.\n\n\n\nmacOS\nVersão 12.0 ou mais recente.\n\n\n\nO sistema Linux não está na lista de sistemas atendidos.\n\n\nFontes: https://docs.github.com/en/desktop/overview/about-github-desktop e https://docs.github.com/en/desktop/overview/supported-operating-systems-for-github-desktop. Acesso em: 24 dez. 2026.",
     "crumbs": [
       "Apêndices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
+      "<span class='chapter-number'>R</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
     ]
   },
   {
     "objectID": "capitulos/estado-atual.html#leis-em-vigor",
     "href": "capitulos/estado-atual.html#leis-em-vigor",
-    "title": "Apêndice B — Estado atual das ferramentas e normas",
+    "title": "Apêndice R — Estado atual das ferramentas e normas",
     "section": "Leis em vigor",
     "text": "Leis em vigor\n\n\n\nNorma\nDe que trata\n\n\n\n\nLei nº 13.709/2018 (LGPD)\nTratamento de dados pessoais; o art. 20 dá direito a pedir revisão de decisão automatizada\n\n\nLei nº 15.352/2026\nTransforma a ANPD em Agência Nacional de Proteção de Dados\n\n\nLei nº 15.211/2025 (ECA Digital)\nProteção de crianças e adolescentes em ambientes digitais; em vigor desde 17 mar. 2026\n\n\n\nRegulamentos da ANPD (lista oficial):\n\n\n\nResolução\nTema\n\n\n\n\nnº 2/2022\nAgentes de tratamento de pequeno porte\n\n\nnº 15/2024\nComunicação de incidente de segurança\n\n\nnº 19/2024\nTransferência internacional de dados\n\n\nnº 37/2026\nAgenda regulatória de 2027 e 2028\n\n\n\n\nFontes: ligações nas tabelas (Planalto e gov.br/anpd). Acesso em: 24 dez. 2026.",
     "crumbs": [
       "Apêndices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
+      "<span class='chapter-number'>R</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
     ]
   },
   {
     "objectID": "capitulos/estado-atual.html#setor-público",
     "href": "capitulos/estado-atual.html#setor-público",
-    "title": "Apêndice B — Estado atual das ferramentas e normas",
+    "title": "Apêndice R — Estado atual das ferramentas e normas",
     "section": "Setor público",
     "text": "Setor público\n\n\n\nPortaria MGI nº 3.485/2026\nNo Ministério da Gestão: revisão crítica do que a IA gera; dado sigiloso ou pessoal só com análise de risco e salvaguardas.\n\n\n\nResolução CNJ nº 615/2025\nNo Judiciário: a IA apoia, com supervisão humana; não substitui quem julga.\n\n\n\nCada órgão pode ter regra própria. Procure a norma interna antes de usar um dado de trabalho.\n\n\nFontes: https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/abril/mgi-institui-politica-de-governanca-de-inteligencia-artificial-no-ambito-do-ministerio e https://www.trf1.jus.br/sjgo/noticias/cnj-regulamenta-uso-da-inteligencia-artificial-no-judiciario. Acesso em: 24 dez. 2026. Mudanças posteriores na resolução do CNJ não foram conferidas.",
     "crumbs": [
       "Apêndices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
+      "<span class='chapter-number'>R</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
     ]
   },
   {
     "objectID": "capitulos/estado-atual.html#em-tramitação-o-projeto-de-lei-de-ia",
     "href": "capitulos/estado-atual.html#em-tramitação-o-projeto-de-lei-de-ia",
-    "title": "Apêndice B — Estado atual das ferramentas e normas",
+    "title": "Apêndice R — Estado atual das ferramentas e normas",
     "section": "Em tramitação: o projeto de lei de IA",
     "text": "Em tramitação: o projeto de lei de IA\nO PL nº 2.338/2023 ainda não é lei.\n\n\nSenado\nAprovou e enviou à Câmara em 17 mar. 2025\n\n\nCâmara\nUrgência aprovada em 16 dez. 2026\n\n\nPlenário\nPareceres preliminares apresentados; sem votação até 21 dez. 2026\n\n\nFalta\nVotar no Plenário e cumprir as etapas seguintes\n\n\n\nTambém na fila: a agenda da ANPD para 2027 e 2028 prevê regras sobre uso de dados por IA generativa, revisão de decisões automatizadas, crianças e chatbots.\n\n\nFontes: https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262, https://www25.senado.leg.br/web/atividade/materias/-/materia/157233 e https://www.gov.br/anpd/pt-br/assuntos/noticias/ia-e-ambiente-digital-seguro-estao-entre-as-prioridades-da-agenda-regulatoria-da-anpd-para-2027-2028. Acesso em: 24 dez. 2026.",
     "crumbs": [
       "Apêndices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
+      "<span class='chapter-number'>R</span>  <span class='chapter-title'>Estado atual das ferramentas e normas</span>"
     ]
   }
 ]

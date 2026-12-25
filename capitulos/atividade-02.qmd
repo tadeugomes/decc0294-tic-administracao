@@ -1,0 +1,275 @@
+---
+title: "Atividade 02: o cargo em linhas de código"
+subtitle: "Laboratório do capítulo Trabalho, tarefas e agentes"
+title-slide-attributes:
+  data-background-image: ../midia/capas/trabalho-tarefas-agentes.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/trabalho-tarefas-agentes.jpg){.capa fig-alt="Um painel de tarefas: algumas voam para um modelo de inteligência artificial, outras ficam com uma pessoa, ao lado de uma balança."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-02.html){.botao}
+[Ler o capítulo](trabalho-tarefas-agentes.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+| Conceito do capítulo | O que você verá |
+|---|---|
+| Cargo é um conjunto de tarefas | As horas de cada tarefa somadas por programa |
+| Três destinos e quatro perguntas | Regras escritas que classificam cada tarefa |
+| Exposição não é substituição | Horas expostas e horas liberadas, lado a lado |
+| Fronteira irregular | Uma regra que repete e um julgamento que varia |
+
+::: {.destaque}
+O cargo desta vez é de um **assistente de recursos humanos** (fictício), com 9 tarefas e 40 horas por semana.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Copiar**\
+Baixe e copie `atividade-02` para dentro do `laboratorio-ia`.
+:::
+::: {.c-ok}
+![](../midia/icones/envelope.png){alt=""}
+
+**2. Gravar**\
+`Atividade 02: arquivos iniciais`
+:::
+::: {.c-pessoa}
+![](../midia/icones/modelo.png){alt=""}
+
+**3. Abrir no opencode**\
+A pasta `atividade-02`.
+:::
+:::
+
+[Baixar os arquivos](../desafios/atividade-02.zip){.botao}
+
+| Arquivo | O que traz |
+|---|---|
+| `tarefas.csv` | Tarefas, horas e as quatro respostas |
+| `regras.txt` | As regras de destino e a regra de férias |
+| `premissas.csv` | Quanto sai e quanto custa conferir |
+| `ferias.csv` | Oito pedidos de férias |
+
+## Teste 1: o cargo é um conjunto de tarefas
+
+::: {.destaque}
+**Tarefa** é uma unidade de trabalho com verbo e objeto. O **cargo** reúne várias.
+:::
+
+::: {.destaque .decisao}
+**Preveja:** a maior tarefa do cargo ocupa **mais** ou **menos** de um quarto da semana?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia tarefas.csv. Escreva horas.py, em Python, que grave horas.csv com as
+colunas id;horas;percentual (parte da semana, com uma casa decimal) e uma
+última linha TOTAL. Execute. Não altere tarefas.csv.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira à mão:** lançar faltas e horas extras são 8 das 40 horas, ou **20%**. O total deve ser **40**.
+:::
+
+**Na gestão:** antes de perguntar quem a máquina substitui, liste as tarefas e as horas.
+
+## Teste 2: quatro perguntas viram regras
+
+As perguntas: **repete?** **tem regra?** **há dado?** **se errar?** Em `regras.txt`, elas viram quatro regras, lidas em ordem.
+
+::: {.destaque .decisao}
+**Preveja:** agendar entrevistas repete, tem regra, o erro é barato, mas **não há dado** em arquivo. Automatizar, apoiar ou manter?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia regras.txt e tarefas.csv. Escreva destinos.py, que aplique as regras na
+ordem e grave destinos.csv com as colunas id;destino. O programa também mostra,
+para cada destino, quantas tarefas e quantas horas. Execute e não mude as regras.
+```
+:::
+
+::: {.numeros}
+::: {}
+[18 h]{.numerao}
+
+automatizar
+:::
+::: {}
+[15 h]{.numerao}
+
+apoiar
+:::
+::: {.c-pessoa}
+[7 h]{.numerao}
+
+manter
+:::
+:::
+
+**Confira** `T6`: o destino é **manter**. Discorda de alguma regra? Anote qual no `registro.md`.
+
+## Teste 2: contar tarefas ou horas?
+
+Cada destino ficou com **3 das 9 tarefas**. As horas contam outra história.
+
+::: {.numeros}
+::: {}
+[33%]{.numerao}
+
+das tarefas vão para automatizar
+:::
+::: {}
+[45%]{.numerao}
+
+das horas vão para automatizar
+:::
+:::
+
+::: {.destaque .atencao}
+Uma regra escrita em programa parece objetiva. Ela só aplica as respostas **sim** e **não** que alguém deu. Mude um "sim" e o destino muda.
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** quem preenche as quatro respostas decide o mapa. Peça a quem faz a tarefa que as revise.
+:::
+
+## Teste 3: exposição não é substituição
+
+**Exposição** é a parcela do trabalho que um modelo poderia fazer ou acelerar. Não é demissão medida (ELOUNDOU *et al*., 2023; GMYREK *et al*., 2025).
+
+::: {.destaque .decisao}
+**Preveja:** as horas em automatizar ou apoiar são 33. Sobram **livres** mais de 25? Sim ou não.
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva exposicao.py, que use destinos.py e premissas.csv e grave exposicao.csv
+(colunas medida;horas) com três linhas: expostas (automatizar mais apoiar);
+liberadas = soma de horas x (parte_que_sai - conferencia); e
+liberadas_conferencia_dobrada, com a conferencia multiplicada por 2. Execute.
+```
+:::
+
+::: {.numeros}
+::: {}
+[33 h]{.numerao}
+
+expostas
+:::
+::: {.c-ok}
+[18,9 h]{.numerao}
+
+liberadas
+:::
+::: {.c-risco}
+[12,3 h]{.numerao}
+
+se conferir custar o dobro
+:::
+:::
+
+**Confira:** em automatizar, 18 h × (1,00 − 0,20) = 14,4 h. As premissas são **hipóteses**, e não medidas.
+
+## Teste 4: a regra repete
+
+A máquina vai bem numas tarefas e erra em outras parecidas. Essa **fronteira é irregular** (DELL'ACQUA *et al*., 2023).
+
+::: {.destaque .decisao}
+**Preveja:** um pedido feito **exatamente 30 dias** antes está no prazo? O que acontece com um pedido **sem data**?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia regras.txt e ferias.csv. Escreva prazo.py, que grave ferias_situacao.csv com
+as colunas pedido;situacao. Execute.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** 4 no prazo, 3 fora e 1 sem data. `F03` tem 30 dias (no prazo) e `F04`, 29 (fora). Grave `Atividade 02: regras aplicadas`, mande executar `prazo.py` de novo e olhe *Changes*: o arquivo **não** aparece, porque saiu idêntico.
+:::
+
+**Se der diferente**, peça a correção do programa, citando o pedido e os dias contados por você.
+
+## Teste 5: o julgamento varia
+
+Saber quem está fora do prazo é regra. Saber quem **merece exceção** não está escrito em lugar algum.
+
+::: {.destaque .decisao}
+**Preveja:** em duas sessões novas, a resposta será a mesma?
+:::
+
+Em **duas sessões novas**, peça e não deixe gravar nada:
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia regras.txt e ferias.csv. Entre os pedidos fora do prazo, qual merece
+exceção? Responda em uma linha. Não grave nada.
+```
+:::
+
+::: {.destaque}
+**Registre** as duas respostas como vieram. Elas podem coincidir ou não: depende do modelo. Respostas iguais **não** provam que estão certas, porque não há gabarito.
+:::
+
+## Atenção: parece igual, e não é
+
+::: {.destaque .atencao}
+**O erro:** ver o programa acertar os oito prazos e confiar na sugestão de exceção. A resposta sem critério vem com a mesma fluência da conta certa.
+:::
+
+::: {.cartoes}
+::: {.c-ok}
+![](../midia/icones/alvo.png){alt=""}
+
+**Testar antes**
+
+Um caso cuja resposta você sabe, como o `F03`.
+:::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Conferir amostra**
+
+Também depois que "já funciona".
+:::
+::: {.c-pessoa}
+![](../midia/icones/balanca.png){alt=""}
+
+**Decidir**
+
+A exceção é da chefia, com motivo escrito.
+:::
+:::
+
+::: {.fonte}
+Base: Dell'Acqua *et al*. (2023). Recomendações: elaboração própria.
+:::
+
+## Entrega
+
+Na pasta: os quatro programas, os quatro arquivos que eles gravam e o `registro.md` com os cinco testes.
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Execute conferir.py e mostre a saída.
+```
+:::
+
+::: {.destaque .conferido}
+**Critério:** o `conferir.py` responde **"Confere"**. Com tudo certo, grave `Atividade 02: conferida`.
+:::
+
+::: {.destaque .decisao}
+**Decisão de gestão**, escrita por você: o que fazer com as horas liberadas, e que decisão do cargo **continua com uma pessoa**?
+:::

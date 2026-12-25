@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/automatizar.jpg){.capa fig-alt="Uma esteira leva documentos por uma máquina com um modelo. Antes da saída, uma pessoa aprova."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/automatizar.html){.botao}
+[Atividade prática](atividade-07.qmd){.botao}
 :::
 
 ## Oitocentos pedidos por mês {#automatizar-caso}

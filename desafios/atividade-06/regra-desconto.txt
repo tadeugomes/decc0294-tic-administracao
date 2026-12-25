@@ -1,0 +1,19 @@
+Desconto no pedido (regra fictícia)
+
+Cada pedido tem: valor (em reais), inadimplente (sim ou nao) e a_vista (sim ou nao).
+
+Aplique na ordem e pare na primeira que valer:
+1. Cliente inadimplente: desconto 0.
+2. Valor a partir de R$ 5.000: desconto 8.
+3. Valor acima de R$ 1.000: desconto 4.
+4. Pagamento à vista: desconto 2.
+5. Nos demais casos: desconto 0.
+
+"A partir de" inclui o próprio número. "Acima de" não inclui.
+O desconto é um número em por cento: 0, 2, 4 ou 8.
+
+Formato dos casos (arquivo casos.csv, escrito por você):
+valor,inadimplente,a_vista,esperado
+
+Programa (arquivo .py): função desconto(valor, inadimplente, a_vista),
+com valor numérico e os outros dois como True ou False.

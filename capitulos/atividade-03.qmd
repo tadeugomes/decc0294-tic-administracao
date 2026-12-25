@@ -1,0 +1,247 @@
+---
+title: "Atividade 03: um modelo de brinquedo"
+subtitle: "Laboratório do capítulo Como um modelo de linguagem funciona"
+title-slide-attributes:
+  data-background-image: ../midia/capas/como-funciona.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/como-funciona.jpg){.capa fig-alt="Uma esteira leva pedaços de texto até um modelo de inteligência artificial, que mostra candidatos ao próximo pedaço com barras de probabilidade."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-03.html){.botao}
+[Ler o capítulo](como-funciona.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+Você vai montar um modelo **de brinquedo**: ele conta qual palavra vem depois de qual num texto curto.
+
+| Conceito do capítulo | O que você verá |
+|---|---|
+| Token | A frase cortada de dois jeitos e contada |
+| Próximo pedaço por probabilidade | Uma contagem que vira porcentagem |
+| Temperatura | 100 sorteios, três ajustes |
+| Treinamento | Outro texto, outra resposta |
+| Contexto e erro | "Banco" confundido e resposta sem ter visto |
+
+::: {.destaque .atencao}
+Um modelo de verdade não é uma tabela de pares: ele ajusta bilhões de números e pondera o texto inteiro.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Copiar**\
+`atividade-03` para dentro do `laboratorio-ia`.
+:::
+::: {.c-ok}
+![](../midia/icones/envelope.png){alt=""}
+
+**2. Gravar**\
+`Atividade 03: arquivos iniciais`
+:::
+::: {.c-pessoa}
+![](../midia/icones/modelo.png){alt=""}
+
+**3. Abrir no opencode**\
+A pasta `atividade-03`.
+:::
+:::
+
+[Baixar os arquivos](../desafios/atividade-03.zip){.botao}
+
+::: {.destaque}
+`corpus.txt` tem 15 frases, já em minúsculas, com o ponto separado. **Corpus** é o texto de onde o programa aprende. Abra o arquivo e leia antes de começar.
+:::
+
+## Teste 1: cortar em tokens
+
+**Token** é a unidade de texto que o modelo lê e produz: palavra, parte dela ou sinal (SENNRICH; HADDOW; BIRCH, 2016).
+
+::: {.destaque .decisao}
+**Preveja:** a frase de `frase.txt` tem 8 palavras. Em pedaços de até 4 letras, saem perto de 10, de 17 ou de 30?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva modelo.py, em Python, sem bibliotecas externas. Ele lê frase.txt,
+em minúsculas, e corta de dois jeitos: (a) palavras e sinais de pontuação;
+(b) cada palavra em pedaços de até 4 letras, contando os sinais. Mostre os
+pedaços e grave tokens.csv com as colunas corte;quantidade, nas linhas
+palavras_e_sinais e pedacos_de_4. Execute.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** **9** no primeiro corte e **17** no segundo. Conte à mão: `almoxarifado` vira `almo`, `xari`, `fado`.
+:::
+
+**Na gestão:** muitos serviços cobram por token. Cada modelo corta do seu jeito.
+
+## Teste 2: a próxima palavra
+
+O modelo lê o texto, estima a chance de cada **próximo pedaço**, escolhe um e recomeça.
+
+::: {.destaque .decisao}
+**Preveja:** no corpus, qual palavra vem mais vezes depois de **foi**? Com que porcentagem?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Acrescente a modelo.py: ler corpus.txt, separar as palavras por espaço e contar
+o que vem depois de cada palavra. Grave proximas.csv com as colunas
+palavra;vezes;probabilidade (em %) para o que vem depois de "foi". Execute.
+```
+:::
+
+::: {.numeros}
+::: {}
+[60%]{.numerao}
+
+aprovado (6 vezes)
+:::
+::: {}
+[30%]{.numerao}
+
+enviado (3 vezes)
+:::
+::: {}
+[10%]{.numerao}
+
+cancelado (1 vez)
+:::
+:::
+
+**Confira** no `corpus.txt`: conte as linhas com `foi` e separe pela palavra seguinte.
+
+## Teste 3: temperatura
+
+**Temperatura** ajusta o sorteio: baixa, concentra nos mais prováveis; alta, dá chance aos outros (HOLTZMAN *et al*., 2020).
+
+::: {.destaque .decisao}
+**Preveja:** com temperatura 0,1, quantas vezes em 100 sai **cancelado**?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Acrescente a modelo.py: sortear 100 vezes a palavra depois de "foi", com as
+temperaturas 0,1, 1 e 2, usando peso = vezes elevado a (1 / temperatura) e
+random.Random(42). Grave sorteios.csv com as colunas temperatura;palavra;vezes.
+Execute duas vezes.
+```
+:::
+
+| Temperatura | aprovado | enviado | cancelado |
+|---|---:|---:|---:|
+| 0,1 | 99,9% | 0,1% | 0% |
+| 1 | 60% | 30% | 10% |
+| 2 | 47% | 33% | 19% |
+
+**Confira:** os sorteios ficam perto dessas chances. A **semente** 42 fixa o sorteio: rodar de novo repete as contagens.
+
+## Teste 4: treinamento
+
+Sem documento nem ferramenta, o modelo tem só o que o treino trouxe.
+
+::: {.destaque .decisao}
+**Preveja:** juntando `corpus-novo.txt`, com 9 frases de cancelamento, o que passa a ser mais provável depois de **foi**?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Acrescente a modelo.py: repetir a contagem depois de "foi" com corpus.txt e
+corpus-novo.txt juntos. Grave treino.csv com as colunas
+treino;palavra;probabilidade, nas linhas antes e depois, só com a palavra mais
+provável e sua porcentagem. Execute.
+```
+:::
+
+::: {.numeros}
+::: {}
+[60%]{.numerao}
+
+antes: **aprovado**, 6 de 10
+:::
+::: {.c-pessoa}
+[53%]{.numerao}
+
+depois: **cancelado**, 10 de 19
+:::
+:::
+
+**Na gestão:** o programa é o mesmo, e a resposta mudou. Para fato interno ou recente, **entregue o documento** ou a fonte.
+
+## Teste 5: qual "banco"?
+
+O modelo precisa do contexto para escolher o sentido de uma palavra (VASWANI *et al*., 2017). O brinquedo só olha a **última**.
+
+::: {.destaque .decisao}
+**Preveja:** depois de "sentei no banco", o brinquedo pode continuar com **aprovou o crédito**?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Acrescente a modelo.py: contar o que vem depois de "banco", de "no banco" e de
+"o banco" em corpus.txt. Grave contexto.csv com as colunas
+contexto;palavra;vezes. Execute.
+```
+:::
+
+| Contexto | Continuações |
+|---|---|
+| banco | aprovou (2), da (2), liberou (1) |
+| no banco | da (2) |
+| o banco | aprovou (2), liberou (1) |
+
+**Confira:** com uma palavra, os dois sentidos se misturam. Com duas, separam-se.
+
+## Atenção: responde sem ter visto
+
+Perguntado sobre o que não está no texto, o programa pode responder assim mesmo.
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Acrescente a modelo.py uma função que continua uma frase olhando só a última
+palavra e responde NÃO CONSTA se ela nunca apareceu. Teste "a multa do
+fornecedor foi" e "a multa".
+```
+:::
+
+::: {.versus}
+::: {.lado-risco}
+**"a multa do fornecedor foi"**
+
+Responde **aprovado**, embora nenhuma frase fale de multa.
+:::
+::: {.lado-ok}
+**"a multa"**
+
+Responde **NÃO CONSTA**, porque a regra foi programada.
+:::
+:::
+
+::: {.destaque .atencao}
+**O erro:** tomar uma continuação provável por informação. Treino que só conta acertos premia o chute (KALAI *et al*., 2025).
+:::
+
+## Entrega
+
+Na pasta: `modelo.py`, os cinco arquivos `.csv` que ele grava e o `registro.md` com os cinco testes.
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Execute conferir.py e mostre a saída.
+```
+:::
+
+::: {.destaque .conferido}
+**Critério:** o `conferir.py` responde **"Confere"**. Com tudo certo, grave `Atividade 03: conferida`.
+:::
+
+::: {.destaque .decisao}
+**Decisão de gestão**, escrita por você: quando a resposta vem de um modelo, o que você **pede** (um documento, um "não consta") e o que **confere** antes de assinar?
+:::

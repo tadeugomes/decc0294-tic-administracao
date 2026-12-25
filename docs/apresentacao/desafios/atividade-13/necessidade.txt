@@ -1,0 +1,18 @@
+NECESSIDADE DE COMPRA (FICTÍCIA) - Setor de compras
+
+Objeto: 20 notebooks para o atendimento.
+Dinheiro reservado: R$ 82.000,00.
+
+Pesos fixados pela diretoria antes de chegarem as propostas (somam 100):
+preço 40, reparo 25, garantia 20, entrega 15.
+
+Escalas (nota de 0 a 10), combinadas antes:
+
+preco: preço total dos 20, em reais. Menor é melhor.
+       até 70000 = 9 | até 76000 = 7 | até 82000 = 5 | acima = 3
+reparo: dias úteis para devolver o aparelho consertado. Menor é melhor.
+       até 3 = 9 | até 7 = 7 | até 15 = 5 | acima = 3
+garantia: meses de garantia. Maior é melhor.
+       36 ou mais = 9 | 24 ou mais = 7 | 12 ou mais = 5 | abaixo = 3
+entrega: dias até a entrega. Menor é melhor.
+       até 10 = 9 | até 20 = 7 | até 30 = 5 | acima = 3

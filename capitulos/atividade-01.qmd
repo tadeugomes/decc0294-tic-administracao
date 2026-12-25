@@ -1,0 +1,281 @@
+---
+title: "Atividade 01: o trabalho que se desfaz"
+subtitle: "Laboratório do capítulo Oficina: preparar o ambiente"
+title-slide-attributes:
+  data-background-image: ../midia/capas/oficina.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/oficina.jpg){.capa fig-alt="Um computador com uma conversa na tela, ao lado de uma pasta, uma caixa de ferramentas, um modelo de inteligência artificial e uma linha de versões salvas."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-01.html){.botao}
+[Ler o capítulo](oficina.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+| Conceito do capítulo | O que você verá |
+|---|---|
+| Permissão: permitir, negar ou perguntar | O mesmo pedido com e sem a regra `ask` |
+| Primeiro pedido e conferência | Um programa soma cotações, e você refaz uma conta à mão |
+| Versão e recuperação | Um estrago provocado de propósito e desfeito em *Changes* |
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/escudo.png){alt=""}
+
+**Teste 1**
+
+O agente pergunta?
+:::
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Teste 2**
+
+A conta bate?
+:::
+::: {.c-ok}
+![](../midia/icones/banco.png){alt=""}
+
+**Teste 3**
+
+Dá para voltar?
+:::
+:::
+
+## Antes: o Python está instalado?
+
+**Python** é a linguagem dos programas que o agente vai escrever e do `conferir.py`, que confere cada atividade.
+
+::: {.fluxo}
+::: {}
+**1. Abrir o terminal**\
+Windows: PowerShell. macOS: Terminal.
+:::
+::: {}
+**2. Perguntar a versão**\
+`python --version`\
+No macOS, `python3 --version`.
+:::
+::: {.c-ok}
+**3. Ler a resposta**\
+Apareceu `Python 3` e um número: está pronto.
+:::
+:::
+
+::: {.destaque}
+**Não apareceu?** Baixe em **python.org/downloads**. No Windows, a opção é o *Python install manager*; no macOS, o instalador. Feche o terminal, abra outro e pergunte de novo. Na primeira vez, o Windows pode baixar o Python antes de responder. No computador da empresa, instale somente com autorização.
+:::
+
+::: {.fonte}
+Fonte: PYTHON SOFTWARE FOUNDATION. **Using Python on Windows**. Disponível em: <https://docs.python.org/3/using/windows.html>. Acesso em: 24 dez. 2026.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/banco.png){alt=""}
+
+**1. Um repositório**\
+No GitHub Desktop, crie o `laboratorio-ia`. Ele serve a todas as atividades.
+:::
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**2. Os arquivos**\
+Baixe, descompacte e copie a pasta `atividade-01` para dentro dele.
+:::
+::: {.c-ok}
+![](../midia/icones/envelope.png){alt=""}
+
+**3. A versão inicial**\
+*Summary*: `Atividade 01: arquivos iniciais`. *Commit to main*.
+:::
+::: {.c-pessoa}
+![](../midia/icones/modelo.png){alt=""}
+
+**4. Abrir no opencode**\
+A pasta `atividade-01`, e não o repositório inteiro.
+:::
+:::
+
+[Baixar os arquivos](../desafios/atividade-01.zip){.botao}
+
+::: {.destaque}
+Dentro de `laboratorio-ia/atividade-01` devem aparecer `cotacoes.csv`, `opencode.json`, `registro.md` e `conferir.py`, sem outra pasta no meio.
+:::
+
+## Teste 1: o padrão é permitir
+
+Na configuração de origem, o opencode **permite** as ações, com poucas exceções (OPENCODE, 2026c). A regra `ask` manda perguntar.
+
+::: {.destaque .decisao}
+**Preveja** em `registro.md`: **sem** o `opencode.json`, o agente pergunta antes de criar um arquivo? Sim ou não.
+:::
+
+**a)** Feche o opencode, mova `opencode.json` para a Área de Trabalho, abra a pasta e peça:
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Crie o arquivo origem.txt com a palavra teste. Não faça mais nada.
+```
+:::
+
+**b)** Feche o opencode, **devolva** o `opencode.json` à pasta, abra de novo e peça:
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Crie o arquivo com-regra.txt com a palavra teste. Não faça mais nada.
+```
+:::
+
+::: {.fonte}
+Fonte: OPENCODE. **Permissions**. Disponível em: <https://opencode.ai/docs/permissions/>. Acesso em: 24 dez. 2026.
+:::
+
+## Teste 1: conferir o que aconteceu
+
+::: {.versus}
+::: {.lado-risco}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Sem a regra**
+
+O esperado é o arquivo aparecer **sem pergunta**.
+:::
+::: {.lado-ok}
+![](../midia/icones/cadeado.png){alt=""}
+
+**Com a regra**
+
+O esperado é um **pedido de autorização**. Leia e escolha *Allow once*.
+:::
+:::
+
+::: {.destaque .conferido}
+**Confira** em *Changes* os dois arquivos novos. Depois, apague os dois.
+:::
+
+**Se der diferente:** perguntou **sem** o arquivo? Há outra configuração no computador ou numa pasta acima. Não perguntou **com** o arquivo? Confira o nome `opencode.json` e se ele está na pasta aberta.
+
+::: {.destaque .decisao}
+**O que o teste mostra:** quem define se o agente pergunta é um arquivo de regras, e não a frase do pedido.
+:::
+
+## Teste 2: o primeiro programa
+
+O pedido diz **entrada**, **saída** e **proibição**. *Plan* propõe sem editar o projeto; *Build* executa (OPENCODE, 2026d).
+
+::: {.destaque .decisao}
+**Preveja:** um mesmo fornecedor tem o menor preço nos **cinco** itens? Sim ou não.
+:::
+
+Peça no *Plan*, leia o plano, passe para *Build* e mande executar:
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia cotacoes.csv. Escreva total.py, em Python: para cada item, escolha o
+fornecedor de menor preço unitário e multiplique pela quantidade. O programa
+grava resumo.csv com as colunas item;fornecedor;total e uma última linha
+TOTAL;;valor. Não altere cotacoes.csv. Mostre o código antes e depois execute.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira à mão:** grampeadores, 6 unidades. O menor preço é R\$ 22,50 (Sigma): 6 × 22,50 = **R\$ 135,00**. O total geral deve ser **R\$ 1.670,00**.
+:::
+
+**Se der diferente**, peça a correção do `total.py`, sem editar o `resumo.csv`. Se bater, grave `Atividade 01: total calculado`.
+
+## Teste 3: estragar e recuperar
+
+Em *Changes*, **Discard Changes** devolve o arquivo à última versão gravada (GITHUB, 2026d).
+
+::: {.destaque .decisao}
+**Preveja:** sem as linhas do fornecedor Omega, o total geral **sobe** ou **desce**?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Apague de cotacoes.csv todas as linhas do fornecedor Omega e execute
+total.py de novo. Não mude o programa.
+```
+:::
+
+::: {.fluxo}
+::: {}
+**1. Autorizar**\
+Desta vez o estrago é de propósito.
+:::
+::: {}
+**2. Olhar *Changes***\
+Linhas apagadas em vermelho. O total passa a **R\$ 1.708,00**.
+:::
+::: {.c-pessoa}
+**3. Desfazer**\
+Botão direito em `cotacoes.csv` e em `resumo.csv`: *Discard changes*.
+:::
+::: {.c-ok}
+**4. Repetir**\
+Execute `total.py`: volta a **R\$ 1.670,00**.
+:::
+:::
+
+::: {.fonte}
+Fonte: GITHUB. **Committing and reviewing changes to your project in GitHub Desktop**. Disponível em: <https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop>. Acesso em: 24 dez. 2026.
+:::
+
+## Atenção: o que a versão não salva
+
+::: {.destaque .atencao}
+**O erro:** gravar a versão logo depois que o agente termina, sem olhar *Changes*. O histórico guarda o que você grava, e não o que está certo. A versão estragada passa a ser a "última".
+:::
+
+::: {.cartoes}
+::: {.c-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**Gravar sem ler**
+
+*Discard* já não traz de volta as linhas apagadas.
+:::
+::: {.c-risco}
+![](../midia/icones/chave.png){alt=""}
+
+**Allow always**
+
+Libera os próximos pedidos parecidos, que você não vai ler (OPENCODE, 2026c).
+:::
+::: {.c-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**Antes de gravar**
+
+Ler *Changes* e refazer uma conta.
+:::
+:::
+
+::: {.fonte}
+Base: OPENCODE (2026c) e GITHUB (2026d). Recomendações: elaboração própria.
+:::
+
+## Entrega
+
+Na pasta: `cotacoes.csv` intacto, `opencode.json`, `total.py`, `resumo.csv` e `registro.md` com os três testes.
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Execute conferir.py e mostre a saída.
+```
+:::
+
+::: {.destaque .conferido}
+**Critério:** o `conferir.py` responde **"Confere"**. Se faltar algo, ele diz o quê. Com tudo certo, grave `Atividade 01: conferida`.
+:::
+
+::: {.destaque .decisao}
+**Decisão de gestão**, escrita por você no `registro.md`: antes de um agente mexer numa planilha da sua área, o que precisa estar pronto, e quem confere?
+:::

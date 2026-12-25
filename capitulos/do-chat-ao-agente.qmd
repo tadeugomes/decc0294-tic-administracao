@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/do-chat-ao-agente.jpg){.capa fig-alt="Um modelo de inteligência artificial no centro de uma oficina, com pasta de arquivos, ferramentas e uma pessoa."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/do-chat-ao-agente.html){.botao}
+[Atividade prática](atividade-04.qmd){.botao}
 :::
 
 ## Três propostas e uma pergunta {#o-caso}

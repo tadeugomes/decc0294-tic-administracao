@@ -1,0 +1,10 @@
+Fornecedor: Bruma Tecnologia (fictício)
+Proposta de preços
+
+Quantidade | Item | Preço unitário (R$)
+4 | Projetor | 2.310,00
+4 | Suporte de teto | 210,00
+8 | Cabo de vídeo 10 m | 52,00
+
+Frete (R$): 310,00
+Total declarado (R$): 10.406,00

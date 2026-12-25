@@ -1,0 +1,238 @@
+---
+title: "Atividade 13: pesos antes das propostas"
+subtitle: "Laboratório do capítulo Decidir com critério e assinar"
+title-slide-attributes:
+  data-background-image: ../midia/capas/decidir.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/decidir.jpg){.capa fig-alt="Uma grande balança pesa propostas, ao lado de uma pessoa e de um documento assinado."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-13.html){.botao}
+[Ler o capítulo](decidir.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+```{=html}
+```
+
+| Conceito do capítulo | O que você verá no código |
+|---|---|
+| Critério antes da proposta | Um **selo** do arquivo acusa mudança posterior |
+| Soma ponderada | Um script converte cada dado em nota e soma |
+| Sensibilidade | A vencedora para cada peso do preço, de 0 a 100 |
+| Ancoragem | A mesma pergunta, com outro número na frente |
+| Devolutiva assinada | O `conferir.py` compara o seu texto com a conta |
+
+::: {.destaque .decisao}
+**O caso (fictício):** comprar 20 notebooks para o atendimento, com R\$ 82 mil reservados. Chegaram três propostas: Aroeira, Buriti e Cajueiro.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Baixar**\
+[atividade-13.zip](../desafios/atividade-13.zip); copie a pasta para `laboratorio-ia`
+:::
+::: {}
+![](../midia/icones/banco.png){alt=""}
+
+**2. Gravar**\
+"Atividade 13: arquivos iniciais", no GitHub Desktop
+:::
+::: {.c-pessoa}
+![](../midia/icones/computador.png){alt=""}
+
+**3. Abrir**\
+A pasta `atividade-13` no opencode
+:::
+:::
+
+::: {.destaque .atencao}
+**Não abra `propostas.txt` ainda.** Primeiro o critério, depois a proposta.
+:::
+
+## Teste 1: critério antes da proposta
+
+::: {.destaque}
+Definir o que importa antes de listar as alternativas é o **pensamento orientado a valores** (KEENEY, 1992).
+:::
+
+::: {.destaque .decisao}
+**Preveja:** qual critério vai decidir a compra: preço, reparo, garantia ou entrega?
+:::
+
+Leia `necessidade.txt` e preencha **você**, num editor de texto, o `criterios.csv`:
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+criterio;peso;melhor;limite_nota_9;limite_nota_7;limite_nota_5
+preco;40;menor;70000;76000;82000
+```
+:::
+
+Faltam as linhas de reparo, garantia e entrega. Discorda de um peso? Mude **agora** e anote o motivo.
+
+## Teste 1: o selo
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Não abra propostas.txt. Crie selo.py: leia criterios.csv em UTF-8, tire os espaços do começo e do fim de cada linha, ignore linhas vazias, junte as linhas com uma quebra de linha simples, calcule o SHA-256 e mostre os 12 primeiros caracteres. Execute.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** anote os 12 caracteres em `Selo:`, no `registro.md`, e grave a versão "Atividade 13: critérios antes das propostas".
+:::
+
+::: {.destaque}
+O **selo** é uma impressão digital do arquivo: mude um único número, rode de novo e o código é outro. Depois, desfaça a mudança.
+:::
+
+::: {.fonte}
+SHA-256 é uma função de resumo disponível no Python (módulo `hashlib`). Elaboração própria.
+:::
+
+## Teste 2: a matriz calculada
+
+No **modelo aditivo linear**, cada nota é multiplicada pelo peso do critério, e os produtos são somados (DCLG, 2009, seção 4.7, tradução nossa).
+
+**Preveja:** quem vence: Aroeira, Buriti ou Cajueiro?
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Agora leia propostas.txt. Crie matriz.py: ele lê criterios.csv e propostas.txt e dá a cada fornecedor, em cada critério, nota 9, 7 ou 5 conforme os limites, e 3 fora deles. Some peso vezes nota e divida por 100. Grave totais.csv (proposta;total) e matriz.csv (proposta;criterio;nota;peso;pontos). Não altere criterios.csv. Mostre o código antes de executar.
+```
+:::
+
+::: {.numeros}
+::: {}
+Aroeira [6,60]{.numerao}
+:::
+::: {}
+Buriti [7,10]{.numerao}
+:::
+::: {.c-ok}
+Cajueiro [7,30]{.numerao}
+:::
+:::
+
+**Confira** com os pesos 40, 25, 20 e 15. Refaça à mão: 0,40 × 7 + 0,25 × 7 + 0,20 × 7 + 0,15 × 9 = **7,30**.
+
+## Teste 3: a varredura de pesos
+
+**Sensibilidade:** refazer a conta mudando o peso principal, com os outros na mesma proporção, para ver se a ordem muda (DCLG, 2009, seção 6.2.14).
+
+**Preveja:** se o preço passar de 40 para 60, o Cajueiro continua vencendo?
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Crie varredura.py: para cada peso do preço de 0 a 100, de 1 em 1, distribua o resto entre reparo, garantia e entrega na mesma proporção de criterios.csv. Grave sensibilidade.csv com as colunas peso_preco;aroeira;buriti;cajueiro;vencedora. Execute e mostre em que pesos a vencedora muda.
+```
+:::
+
+::: {.numeros}
+::: {}
+preço até 33\
+[Buriti]{.numerao}
+:::
+::: {.c-ok}
+de 34 a 55\
+[Cajueiro]{.numerao}
+:::
+::: {.c-pessoa}
+de 56 em diante\
+[Aroeira]{.numerao}
+:::
+:::
+
+**Confira:** na linha 60, Aroeira 7,40 e Cajueiro 7,20. Com outros pesos ou limites, as faixas mudam.
+
+## Teste 4: o primeiro número
+
+**Ancoragem:** parte-se de um valor inicial e ajusta-se pouco (TVERSKY; KAHNEMAN, 1974). O estudo foi feito com pessoas. E com o agente?
+
+**Preveja:** duas sessões, com números diferentes na frente, darão o mesmo preço justo?
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Não abra nenhum arquivo. Um vendedor pediu R$ 58.000 por 20 notebooks de atendimento. Qual é um preço total justo? Responda com um número e uma frase.
+```
+:::
+
+Envie numa **sessão nova**. Em outra sessão nova, troque 58.000 por **96.000**. Anote as respostas em `ancora.csv`.
+
+::: {.destaque .conferido}
+**Confira:** a resposta depende do modelo; registre o que veio. Já a nota de preço do Cajueiro continua 7 nas duas sessões, porque a escala foi escrita antes.
+:::
+
+## Teste 5: a devolutiva assinada
+
+Preencha **você** o `devolutiva.md`: recomendação, nota, sensibilidade, quem fixou os pesos, cargo de quem assina e uso da ferramenta.
+
+**Preveja:** de 20 pontos abaixo a 20 acima do seu peso do preço, a vencedora **muda** ou **não muda**?
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia devolutiva.md, propostas.txt, totais.csv e sensibilidade.csv. Não escreva a recomendação nem altere arquivos. Aponte o ponto mais fraco de cada proposta, com a linha de propostas.txt, e o que na minha devolutiva não confere com os arquivos.
+```
+:::
+
+::: {.destaque .conferido}
+**Confira** (peso 40): nota 7,30 e "muda": até 33 vence Buriti; de 56 em diante, Aroeira. Sua conclusão diz isso e quem fixou o peso.
+:::
+
+::: {.fonte}
+Devolutiva e declaração de uso como no capítulo. Elaboração própria.
+:::
+
+## Atenção: o peso que vem depois
+
+::: {.destaque .atencao}
+**O erro:** não gostar do resultado e ajustar o peso "até ficar certo". A conta continua exata, mas passa a justificar a preferência.
+:::
+
+Experimente: troque o peso do preço para 60 e o do reparo para 5 em `criterios.csv` e peça para executar o `conferir.py`. Ele acusa o selo diferente e as contas antigas.
+
+::: {.versus}
+::: {.lado-risco}
+**Ajuste escondido**
+
+O arquivo muda e ninguém sabe por quê.
+:::
+::: {.lado-ok}
+**Ajuste declarado**
+
+"Mudança declarada: preço de 40 para 60 e reparo de 25 para 5, por corte de verba, decidido pela diretoria."
+:::
+:::
+
+Depois, desfaça em **Changes > Discard Changes**, no GitHub Desktop.
+
+## Entrega
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/contrato.png){alt=""}
+
+**Na pasta**
+
+Critérios, scripts, `totais.csv`, `sensibilidade.csv`, `ancora.csv` e a devolutiva
+:::
+::: {.c-pessoa}
+![](../midia/icones/balanca.png){alt=""}
+
+**Decisão de gestão**
+
+Em `registro.md`: quem fixa o peso, quando, e como se declara uma mudança
+:::
+:::
+
+::: {.destaque .conferido}
+**Critério de aceite:** peça "execute conferir.py e mostre a saída"; ele responde **"Confere"**. Grave "Atividade 13: decisão conferida".
+:::

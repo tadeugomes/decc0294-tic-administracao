@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Apêndice L — Atividade 10: antes da média – Tecnologia, dados e IA na gestão</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../capitulos/atividade-11.html" rel="next">
+<link href="../capitulos/atividade-09.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-14ce70422c28dbca6c1c9eba6553d470.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-03822c20b979e06c2f83ddd6dcefde0d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-14ce70422c28dbca6c1c9eba6553d470.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/oficina.html">Apêndices</a></li><li class="breadcrumb-item"><a href="../capitulos/atividade-10.html"><span class="chapter-title">Atividade 10: antes da média</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Tecnologia, dados e IA na gestão</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/tadeugomes/decc0294-tic-administracao" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sobre este livro</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Entender a máquina</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/trabalho-tarefas-agentes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Trabalho, tarefas e agentes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/como-funciona.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Como um modelo de linguagem funciona</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/do-chat-ao-agente.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do chat ao agente</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Trabalhar com agentes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/delegar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Delegar: contexto, instruções e habilidades</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/conferir.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conferir: erro, fonte e teste</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/automatizar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conectar e automatizar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/proteger.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Proteger dados e pessoas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Dados como evidência</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/consulta.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do registro à consulta</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/explorar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Explorar e mostrar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/prever.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Prever, e até onde</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/escala.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ler em escala</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Decidir e construir</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/decidir.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Decidir com critério e assinar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/produto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do processo ao produto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/integrar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Integrar e apresentar</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/oficina.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Oficina: preparar o ambiente</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividades.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividades práticas com o opencode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 01: o trabalho que se desfaz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 02: o cargo em linhas de código</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 03: um modelo de brinquedo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 04: por dentro do agente</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 05: delegar a cobrança</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 06: conferir o que a máquina fez</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 07: conectar e automatizar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 08: proteger dados e pessoas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 09: a soma que fecha</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-10.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Atividade 10: antes da média</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: quem vai faltar?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: meça a leitura</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: pesos antes das propostas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-14.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 14: o teste antes do produto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-15.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 15: outra pessoa refaz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/estado-atual.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Estado atual das ferramentas e normas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#o-que-o-código-vai-testar" id="toc-o-que-o-código-vai-testar" class="nav-link active" data-scroll-target="#o-que-o-código-vai-testar">O que o código vai testar</a></li>
+  <li><a href="#preparar-a-pasta" id="toc-preparar-a-pasta" class="nav-link" data-scroll-target="#preparar-a-pasta">Preparar a pasta</a></li>
+  <li><a href="#teste-1-média-e-mediana" id="toc-teste-1-média-e-mediana" class="nav-link" data-scroll-target="#teste-1-média-e-mediana">Teste 1: média e mediana</a></li>
+  <li><a href="#teste-2-dispersão" id="toc-teste-2-dispersão" class="nav-link" data-scroll-target="#teste-2-dispersão">Teste 2: dispersão</a></li>
+  <li><a href="#teste-3-um-ponto-por-vaga" id="toc-teste-3-um-ponto-por-vaga" class="nav-link" data-scroll-target="#teste-3-um-ponto-por-vaga">Teste 3: um ponto por vaga</a></li>
+  <li><a href="#teste-4-o-eixo-cortado" id="toc-teste-4-o-eixo-cortado" class="nav-link" data-scroll-target="#teste-4-o-eixo-cortado">Teste 4: o eixo cortado</a></li>
+  <li><a href="#teste-5-título-que-diz-a-conclusão" id="toc-teste-5-título-que-diz-a-conclusão" class="nav-link" data-scroll-target="#teste-5-título-que-diz-a-conclusão">Teste 5: título que diz a conclusão</a></li>
+  <li><a href="#atenção-dois-eixos" id="toc-atenção-dois-eixos" class="nav-link" data-scroll-target="#atenção-dois-eixos">Atenção: dois eixos</a></li>
+  <li><a href="#entrega" id="toc-entrega" class="nav-link" data-scroll-target="#entrega">Entrega</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/oficina.html">Apêndices</a></li><li class="breadcrumb-item"><a href="../capitulos/atividade-10.html"><span class="chapter-title">Atividade 10: antes da média</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Apêndice L — Atividade 10: antes da média</h1>
+<p class="subtitle lead">Laboratório do capítulo Explorar e mostrar</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../midia/capas/explorar.jpg" class="capa img-fluid" alt="Uma lupa sobre uma nuvem de pontos, ao lado de um gráfico de barras."></p>
+<p><a href="../apresentacao/capitulos/atividade-10.html" class="botao">Apresentar esta atividade</a> <a href="../capitulos/explorar.html" class="botao">Ler o capítulo</a></p>
+<section id="o-que-o-código-vai-testar" class="level2">
+<h2 class="anchored" data-anchor-id="o-que-o-código-vai-testar">O que o código vai testar</h2>
+
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Conceito do capítulo</th>
+<th>O que você verá no código</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Média e mediana</td>
+<td>Cada uma aponta uma consultoria diferente</td>
+</tr>
+<tr class="even">
+<td>Dispersão e atípicos</td>
+<td>Quartis e a regra das 1,5 amplitude</td>
+</tr>
+<tr class="odd">
+<td>Desenhar antes de concluir</td>
+<td>Um ponto por vaga, gerado por código</td>
+</tr>
+<tr class="even">
+<td>Eixo cortado</td>
+<td>O fator de distorção medido nas barras</td>
+</tr>
+<tr class="odd">
+<td>Título-conclusão</td>
+<td>Um gráfico que afirma o que mostra</td>
+</tr>
+</tbody>
+</table>
+<div class="destaque decisao">
+<p><strong>O caso:</strong> uma empresa (fictícia) vai renovar só uma consultoria de recrutamento, <strong>Andiroba</strong> ou <strong>Cajueiro</strong>. O combinado é preencher cada vaga em até <strong>40 dias</strong>. São 20 vagas de cada.</p>
+</div>
+</section>
+<section id="preparar-a-pasta" class="level2">
+<h2 class="anchored" data-anchor-id="preparar-a-pasta">Preparar a pasta</h2>
+<div class="fluxo" style="font-size:.86em">
+<div>
+<p><img src="../midia/icones/pasta.png" class="img-fluid" alt=""></p>
+<p><strong>1. Copiar</strong><br>
+Baixe a <a href="../desafios/atividade-10.zip">pasta da atividade</a> e coloque <code>atividade-10</code> em <code>laboratorio-ia</code></p>
+</div>
+<div>
+<p><img src="../midia/icones/banco.png" class="img-fluid" alt=""></p>
+<p><strong>2. Gravar</strong><br>
+Versão <code>Atividade 10: arquivos iniciais</code></p>
+</div>
+<div class="c-pessoa">
+<p><img src="../midia/icones/escudo.png" class="img-fluid" alt=""></p>
+<p><strong>3. Abrir</strong><br>
+No opencode, abra <strong>só</strong> a pasta <code>atividade-10</code></p>
+</div>
+</div>
+<div class="versus">
+<div>
+<p><strong>vagas.csv</strong></p>
+<p>Uma linha é uma vaga preenchida: <code>vaga</code>, <code>consultoria</code> e <code>dias</code>.</p>
+</div>
+<div class="lado-violeta">
+<p><strong>mensal.csv</strong></p>
+<p>Candidaturas e gasto com anúncios, em R$ mil, de janeiro a junho.</p>
+</div>
+</div>
+<div class="destaque">
+<p>Escreva <code>Previ:</code> no <code>registro.md</code> <strong>antes</strong> de cada pedido e <code>Vi:</code> depois. Os programas gravam arquivos; os gráficos saem em <strong>SVG</strong>, que abre no navegador.</p>
+</div>
+</section>
+<section id="teste-1-média-e-mediana" class="level2">
+<h2 class="anchored" data-anchor-id="teste-1-média-e-mediana">Teste 1: média e mediana</h2>
+<p>A <strong>média</strong> é a soma dividida pela quantidade. A <strong>mediana</strong> é o valor do meio da lista em ordem: trocar o maior por outro ainda maior não a muda (TUKEY, 1977).</p>
+<div class="destaque decisao">
+<p><strong>Preveja:</strong> a consultoria de menor <strong>média</strong> é também a de menor <strong>mediana</strong>?</p>
+</div>
+<div class="pedido">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Escreva resumo.py, só com a biblioteca padrão, e execute. Para cada consultoria de vagas.csv, grave resumo.csv com consultoria, media, mediana. Depois, só na memória, troque o maior valor de cada uma por 300 e mostre a média e a mediana antes e depois.</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Média, em dias</th>
+<th>Mediana, em dias</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Andiroba</td>
+<td>30,65</td>
+<td><strong>21,5</strong></td>
+</tr>
+<tr class="even">
+<td>Cajueiro</td>
+<td><strong>29,1</strong></td>
+<td>28</td>
+</tr>
+</tbody>
+</table>
+<div class="destaque conferido">
+<p><strong>Confira:</strong> a média favorece a Cajueiro; a mediana, a Andiroba. Com 300 no lugar de 96, a média da Andiroba vai a 40,85 e a mediana <strong>fica em 21,5</strong>.</p>
+</div>
+</section>
+<section id="teste-2-dispersão" class="level2">
+<h2 class="anchored" data-anchor-id="teste-2-dispersão">Teste 2: dispersão</h2>
+<p><strong>Quartis</strong> cortam a lista ordenada em quatro partes. A distância entre o primeiro e o terceiro é a <strong>amplitude interquartil</strong>; é <strong>atípico</strong> o valor a mais de 1,5 amplitude da caixa (TUKEY, 1977).</p>
+<div class="destaque decisao">
+<p><strong>Preveja:</strong> qual consultoria passa mais vezes dos 40 dias?</p>
+</div>
+<div class="pedido">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Escreva dispersao.py e execute. Use statistics.quantiles com n=4 e method="inclusive". Grave dispersao.csv com consultoria, q1, q3, atipicos (quantos, pela regra de 1,5 amplitude) e acima_da_meta (vagas com mais de 40 dias). Mostre os atípicos e recalcule a média sem eles.</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Metade central</th>
+<th>Atípicos</th>
+<th>Acima de 40</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Andiroba</td>
+<td>18 a 26 dias</td>
+<td>75, 88 e 96</td>
+<td>3 vagas</td>
+</tr>
+<tr class="even">
+<td>Cajueiro</td>
+<td>26 a 31 dias</td>
+<td>41</td>
+<td>1 vaga</td>
+</tr>
+</tbody>
+</table>
+<div class="destaque atencao">
+<p><strong>Confira:</strong> sem os atípicos, a média da Andiroba cai para 20,8 e <strong>nenhuma vaga atrasa</strong>. Atípico não é erro: antes de apagar, descubra de onde veio.</p>
+</div>
+</section>
+<section id="teste-3-um-ponto-por-vaga" class="level2">
+<h2 class="anchored" data-anchor-id="teste-3-um-ponto-por-vaga">Teste 3: um ponto por vaga</h2>
+<p>Números de resumo podem coincidir em formas muito diferentes: <strong>desenhe antes de concluir</strong> (ANSCOMBE, 1973). A posição numa escala comum é lida com mais precisão que o ângulo (CLEVELAND; McGILL, 1984).</p>
+<div class="destaque decisao">
+<p><strong>Preveja:</strong> no desenho, a Andiroba aparece como um grupo ou como dois?</p>
+</div>
+<div class="pedido">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Escreva pontos.py, que gera pontos.svg sem bibliotecas: um círculo por vaga, com o atributo data-vaga e cx proporcional aos dias, na mesma escala para as duas consultorias, sem transform. Uma faixa para cada consultoria, valores iguais empilhados na vertical, uma linha vertical em 40 dias. Execute.</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="destaque conferido">
+<p><strong>Confira:</strong> abra <code>pontos.svg</code> no navegador. São 40 pontos. A Andiroba é um bloco apertado entre 14 e 30 dias e <strong>três pontos soltos</strong> depois de 70. A Cajueiro é um bloco único, com um ponto em 41. Conte os pontos à direita da linha.</p>
+</div>
+<div class="destaque">
+<p><strong>Se der diferente:</strong> o <code>conferir.py</code> diz se falta <code>data-vaga</code> ou se a posição não segue os dias.</p>
+</div>
+</section>
+<section id="teste-4-o-eixo-cortado" class="level2">
+<h2 class="anchored" data-anchor-id="teste-4-o-eixo-cortado">Teste 4: o eixo cortado</h2>
+<p>O <strong>fator de distorção</strong> é o efeito no desenho dividido pelo efeito nos dados (TUFTE, 1983).</p>
+<div class="destaque decisao">
+<p><strong>Preveja:</strong> as candidaturas foram de 620 em janeiro a 652 em junho. Com o eixo começando em 600, quanto a barra de junho parece maior?</p>
+</div>
+<div class="pedido">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Escreva eixos.py e execute. De mensal.csv, gere eixo-zero.svg (eixo desde 0) e eixo-cortado.svg (desde 600), barras de candidaturas em rect com os atributos data-mes e height. Grave distorcao.csv com efeito_dados e efeito_desenho (em %, de janeiro a junho, o do desenho medido nas alturas cortadas) e fator.</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="numeros">
+<div class="c-ok">
+<p><strong>Nos dados</strong></p>
+<p><span class="numerao">+ 5,2%</span></p>
+</div>
+<div class="c-risco">
+<p><strong>No desenho cortado</strong></p>
+<p><span class="numerao">+ 160%</span></p>
+</div>
+<div class="c-risco">
+<p><strong>Fator</strong></p>
+<p><span class="numerao">31</span></p>
+</div>
+</div>
+<div class="destaque conferido">
+<p><strong>Confira à mão:</strong> (652 − 620) ÷ 620 = 5,2%. Cortadas em 600, as barras medem 20 e 52: (52 − 20) ÷ 20 = 160%.</p>
+</div>
+</section>
+<section id="teste-5-título-que-diz-a-conclusão" class="level2">
+<h2 class="anchored" data-anchor-id="teste-5-título-que-diz-a-conclusão">Teste 5: título que diz a conclusão</h2>
+<p>Um <strong>título-conclusão</strong> afirma o que o gráfico mostra, em vez de repetir o nome da coluna.</p>
+<div class="destaque decisao">
+<p><strong>Preveja:</strong> o título que o agente sugere afirma algo ou só nomeia os dados? Anote também o <strong>seu</strong> título.</p>
+</div>
+<div class="pedido">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Sugira um título para um gráfico da proporção de vagas da Andiroba até 40 dias e acima de 40. Não grave nada ainda.</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Depois de ler a sugestão, peça o gráfico com o <strong>seu</strong> título:</p>
+<div class="pedido">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Gere final.svg com o gráfico, o meu título num texto com id="titulo", rótulos nos próprios dados, uma cor só para o problema e a fonte num texto com id="fonte". Meu título: (escreva aqui)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="destaque">
+<p>A sugestão varia conforme o modelo: registre a que veio. <strong>Confira</strong> no seu: ele diz a conclusão sem o gráfico? Os números batem com <code>dispersao.csv</code> (3 de 20 é 15%)?</p>
+</div>
+</section>
+<section id="atenção-dois-eixos" class="level2">
+<h2 class="anchored" data-anchor-id="atenção-dois-eixos">Atenção: dois eixos</h2>
+<div class="destaque atencao">
+<p><strong>O erro:</strong> ler que duas linhas “andam juntas” num gráfico de dois eixos. O mecanismo: quem desenha escolhe as duas escalas e, com elas, onde as linhas se cruzam (FEW, 2008).</p>
+</div>
+<div class="pedido">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>De mensal.csv, gere dois-eixos-a.svg e dois-eixos-b.svg, cada um com as linhas de candidaturas (eixo esquerdo) e de gasto (eixo direito). Em a, esquerda de 600 a 660 e direita de 9 a 17. Em b, esquerda de 0 a 700 e direita de 0 a 16.</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="versus">
+<div class="lado-risco">
+<p><strong>Gráfico a</strong></p>
+<p>As duas linhas sobem juntas.</p>
+</div>
+<div class="lado-ok">
+<p><strong>Gráfico b</strong></p>
+<p>As candidaturas quase não sobem; o gasto sobe.</p>
+</div>
+</div>
+<div class="destaque decisao">
+<p><strong>Confira:</strong> os dados são os mesmos, +5,2% e +60%. O remédio são dois gráficos, um sobre o outro. E subir junto não prova que o anúncio <strong>causou</strong> as candidaturas.</p>
+</div>
+</section>
+<section id="entrega" class="level2">
+<h2 class="anchored" data-anchor-id="entrega">Entrega</h2>
+<div class="fluxo" style="font-size:.9em">
+<div>
+<p><img src="../midia/icones/folha.png" class="img-fluid" alt=""></p>
+<p><strong>Arquivos</strong><br>
+Três CSV, os SVG e os programas</p>
+</div>
+<div class="c-pessoa">
+<p><img src="../midia/icones/lupa.png" class="img-fluid" alt=""></p>
+<p><strong>Conferir</strong><br>
+“execute conferir.py e mostre a saída”</p>
+</div>
+<div class="c-ok">
+<p><img src="../midia/icones/banco.png" class="img-fluid" alt=""></p>
+<p><strong>Gravar</strong><br>
+Versão <code>Atividade 10: conferida</code></p>
+</div>
+</div>
+<div class="destaque">
+<p><strong>Critério de aceite:</strong> o <code>conferir.py</code> responde “Confere”. Grave a segunda versão e execute de novo. O título e a recomendação não são julgados por programa.</p>
+</div>
+<div class="destaque decisao">
+<p><strong>Sua decisão, em <code>registro.md</code>:</strong> qual consultoria renovar, para que tipo de vaga e o que perguntar sobre os três atrasos antes de assinar.</p>
+</div>
+<div class="fonte">
+<p>Dados fictícios. TUKEY, J. W. <strong>Exploratory data analysis</strong>. Addison-Wesley, 1977. ANSCOMBE, F. J. <strong>The American Statistician</strong>, v. 27, 1973. CLEVELAND, W. S.; McGILL, R. <strong>JASA</strong>, v. 79, 1984. TUFTE, E. R. <strong>The visual display of quantitative information</strong>. Graphics Press, 1983. FEW, S. <strong>Visual Business Intelligence Newsletter</strong>, mar. 2008.</p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+// Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+(function () {
+  const videos = [...document.querySelectorAll("video.cena")];
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    videos.forEach(v => v.removeAttribute("data-autoplay"));
+    return;
+  }
+  if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+  const olho = new IntersectionObserver(itens => itens.forEach(i => {
+    if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+  }), { threshold: 0.5 });
+  videos.forEach(v => olho.observe(v));
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../capitulos/atividade-09.html" class="pagination-link" aria-label="Atividade 09: a soma que fecha">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Atividade 09: a soma que fecha</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../capitulos/atividade-11.html" class="pagination-link" aria-label="Atividade 11: quem vai faltar?">
+        <span class="nav-page-text"><span class="chapter-title">Atividade 11: quem vai faltar?</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -21,7 +21,7 @@ python ferramentas/conferir_capitulo.py <capitulo> <pasta-temporaria>   # telas,
 | `dados/`, `desafios/` | arquivos fictícios dos casos e dos desafios |
 | `tema/` | cores, tipografia e ajustes da apresentação |
 | `proposta/` | proposta didática e divisão dos capítulos |
-| `ferramentas/` | conferências e o guia de autoria dos capítulos |
+| `ferramentas/` | conferências, guia de autoria dos capítulos e guia das atividades práticas |
 
 ## Regras de escrita
 
@@ -33,6 +33,11 @@ python ferramentas/conferir_capitulo.py <capitulo> <pasta-temporaria>   # telas,
 
 `ferramentas/verificar.py` confere a segunda e a terceira regras; `conferir_capitulo.py`, a primeira.
 O padrão completo está em [`ferramentas/guia-de-autoria.md`](ferramentas/guia-de-autoria.md).
+
+## Atividades práticas
+
+O apêndice tem quinze laboratórios (`capitulos/atividade-NN.qmd`), um por capítulo e um para a oficina, com os
+arquivos em `desafios/atividade-NN/`. Padrão em [`ferramentas/guia-de-atividades.md`](ferramentas/guia-de-atividades.md).
 
 ## Material anterior
 

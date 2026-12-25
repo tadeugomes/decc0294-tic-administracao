@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/delegar.jpg){.capa fig-alt="Uma pessoa entrega um pedido a um modelo sentado a uma mesa com documentos. Outros documentos ficaram no chão, fora da mesa."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/delegar.html){.botao}
+[Atividade prática](atividade-05.qmd){.botao}
 :::
 
 ## O café acabou {#delegar-caso}

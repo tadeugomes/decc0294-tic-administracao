@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/decidir.jpg){.capa fig-alt="Uma grande balança pesa propostas, ao lado de uma pessoa e de um documento assinado."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/decidir.html){.botao}
+[Atividade prática](atividade-13.qmd){.botao}
 :::
 
 ## Três propostas, um contrato {#o-caso}

@@ -1,0 +1,19 @@
+PROPOSTAS (FICTÍCIAS). Abra só depois de gravar a versão com os critérios.
+
+FORNECEDOR AROEIRA
+Preço total: R$ 69.400,00
+Dias úteis para reparo: 12
+Meses de garantia: 12
+Dias para entrega: 25
+
+FORNECEDOR BURITI
+Preço total: R$ 79.800,00
+Dias úteis para reparo: 2
+Meses de garantia: 36
+Dias para entrega: 20
+
+FORNECEDOR CAJUEIRO
+Preço total: R$ 74.900,00
+Dias úteis para reparo: 6
+Meses de garantia: 24
+Dias para entrega: 8

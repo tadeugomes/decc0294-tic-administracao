@@ -35,6 +35,22 @@ book:
         - capitulos/integrar.qmd
   appendices:
     - capitulos/oficina.qmd
+    - capitulos/atividades.qmd
+    - capitulos/atividade-01.qmd
+    - capitulos/atividade-02.qmd
+    - capitulos/atividade-03.qmd
+    - capitulos/atividade-04.qmd
+    - capitulos/atividade-05.qmd
+    - capitulos/atividade-06.qmd
+    - capitulos/atividade-07.qmd
+    - capitulos/atividade-08.qmd
+    - capitulos/atividade-09.qmd
+    - capitulos/atividade-10.qmd
+    - capitulos/atividade-11.qmd
+    - capitulos/atividade-12.qmd
+    - capitulos/atividade-13.qmd
+    - capitulos/atividade-14.qmd
+    - capitulos/atividade-15.qmd
     - capitulos/estado-atual.qmd
   search: true
   repo-url: https://github.com/tadeugomes/decc0294-tic-administracao

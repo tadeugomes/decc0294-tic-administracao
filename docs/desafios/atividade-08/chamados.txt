@@ -1,0 +1,9 @@
+Chamados do atendimento (dados fictícios)
+
+101. Cliente ligou para pedir a segunda via. Conferido pelo CPF 000.000.000-14.
+102. Troca de produto autorizada. Sem pendências.
+103. Pediu para mandar a nota para o e-mail novo, edna.casa@exemplo.com.
+104. Reclamação sobre atraso na entrega. Retorno combinado para sexta.
+105. Filha ligou pelo pai: CPF do titular 000.000.000-22, e-mail da filha filha.lauro@exemplo.com.
+106. Dúvida sobre garantia respondida.
+107. Cadastro duplicado: manter o do CPF 000.000.000-25.

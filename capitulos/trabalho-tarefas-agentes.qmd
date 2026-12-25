@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/trabalho-tarefas-agentes.jpg){.capa fig-alt="Um painel de tarefas: algumas voam para um modelo de inteligência artificial, outras ficam com uma pessoa, ao lado de uma balança."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/trabalho-tarefas-agentes.html){.botao}
+[Atividade prática](atividade-02.qmd){.botao}
 :::
 
 ## A pergunta da diretora {#o-caso}

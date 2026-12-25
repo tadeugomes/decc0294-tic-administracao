@@ -1,0 +1,234 @@
+---
+title: "Atividade 14: o teste antes do produto"
+subtitle: "Laboratório do capítulo Do processo ao produto"
+title-slide-attributes:
+  data-background-image: ../midia/capas/produto.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/produto.jpg){.capa fig-alt="Folhas e engrenagens de um processo seguem até um celular com a primeira versão de um produto, usado por outra pessoa."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-14.html){.botao}
+[Ler o capítulo](produto.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+```{=html}
+```
+
+| Conceito do capítulo | O que você verá no código |
+|---|---|
+| História e critério de aceite | Viram linhas de casos, com o resultado esperado |
+| Critério antes do produto | Todos os casos falham antes de existir produto |
+| Ciclo curto | A versão 1 passa; depois, a versão 2 |
+| Recusa do dado errado | A página avisa qual campo está errado |
+| Teste com outra pessoa | Um registro do que ela fez sem a sua ajuda |
+
+::: {.destaque .decisao}
+**O caso (fictício):** o assistente financeiro calcula à mão o reembolso de quem viajou com o próprio carro: quilômetros × R\$ 1,20 + pedágio.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Baixar**\
+[atividade-14.zip](../desafios/atividade-14.zip); copie a pasta para `laboratorio-ia`
+:::
+::: {}
+![](../midia/icones/banco.png){alt=""}
+
+**2. Gravar**\
+"Atividade 14: arquivos iniciais", no GitHub Desktop
+:::
+::: {.c-pessoa}
+![](../midia/icones/computador.png){alt=""}
+
+**3. Abrir**\
+A pasta `atividade-14` no opencode e ler `processo.txt`
+:::
+:::
+
+::: {.destaque}
+**Produto digital** é uma solução em software que um usuário definido usa sozinho para obter um resultado, com entrada, saída e instrução de uso (elaboração própria).
+:::
+
+## Teste 1: história e critério viram casos
+
+A **história de usuário** diz quem precisa de quê e para quê. O **critério de aceite** diz como outra pessoa confere se ficou pronto (MOUNTAIN GOAT SOFTWARE, [s. d.]).
+
+**Preveja:** 0 km é um dado válido? E pedágio 0?
+
+Preencha **você** `historias.csv` (H1: calcular; H2: aprovação do gestor) e, com a calculadora, `casos.csv`:
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+id;versao;km;pedagio;esperado;aprovacao
+C01;1;80;0;96,00;nao
+C02;1;;10;recusa km;nao
+```
+:::
+
+::: {.destaque .conferido}
+**Cubra:** campo vazio, texto, 0 km, mais de 800 km e pedágio 0 aceito. Na versão 2: um total acima de R\$ 300 (`sim`) e um de até R\$ 300 (`nao`), como 235 km com R\$ 18.
+:::
+
+## Teste 2: o teste antes do produto
+
+**Preveja:** sem produto, quantos casos passam?
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Crie testar.py. Ele lê casos.csv e testa a função calcular(km, pedagio) de regra.py, passando os dois textos como estão. A função devolve ok, total, precisa_aprovacao e mensagem; na recusa, a mensagem começa por "Quilômetros:" ou "Pedágio:". Confira precisa_aprovacao só na versão 2. Escreva uma linha por caso, com o id e PASSOU ou FALHOU, na tela e no arquivo indicado ao executar, em UTF-8. Sem regra.py, todos falham. Não crie regra.py. Execute: testar.py antes.txt
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** todas as linhas dizem FALHOU. Se alguma passar, o agente criou o produto antes: apague `regra.py` e rode de novo. Grave "Atividade 14: testes antes do produto".
+:::
+
+## Teste 3: versão 1
+
+A primeira versão é a menor que já permite aprender com quem usa (RIES, 2009). Uma história por vez.
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Leia processo.txt e historias.csv. Construa somente a história H1: crie regra.py com a função calcular(km, pedagio), que devolve um dicionário com ok, total, precisa_aprovacao (sempre False nesta versão) e mensagem. Não altere casos.csv. Depois execute: testar.py v1.txt
+```
+:::
+
+::: {.destaque .conferido}
+**Confira:** os casos da versão 1 passam; o caso da versão 2 com `sim` falha, porque essa história não foi construída. Refaça 100 km com R\$ 12,50 de pedágio: **R\$ 132,50**. Grave "Atividade 14: versão 1".
+:::
+
+## Teste 3: versão 2
+
+**Preveja:** ao incluir a aprovação, algum caso antigo pode deixar de passar?
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Construa a história H2 em regra.py: precisa_aprovacao é True quando o total passa de R$ 300,00. Não altere casos.csv nem testar.py. Depois execute: testar.py v2.txt
+```
+:::
+
+::: {.numeros}
+::: {.c-pessoa}
+250 km + R\$ 18,40\
+[318,40]{.numerao}
+
+precisa de aprovação
+:::
+::: {.c-ok}
+235 km + R\$ 18,00\
+[300,00]{.numerao}
+
+não precisa: não passa de 300
+:::
+:::
+
+**Confira:** todos os casos passam, os novos e os antigos. Grave "Atividade 14: versão 2". O ciclo curto do Scrum (*sprint*) dura um mês ou menos (SCHWABER; SUTHERLAND, 2020).
+
+## Teste 4: a página recusa o dado errado
+
+A **validação sintática** confere o formato do dado; a **semântica**, se o valor faz sentido para a operação (OWASP, [s. d.]).
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Crie produto.py: ao ser executado, abre no navegador uma página em http://localhost:8014, só para este computador (127.0.0.1), com os campos quilômetros e pedágio, uma instrução de uso e o botão Calcular. Use a função de regra.py, sem repetir a regra. Só biblioteca padrão. Não execute: eu vou executar.
+```
+:::
+
+Execute **você**: num terminal aberto na pasta, `python produto.py` (no Windows, digite `cmd` na barra de endereço da pasta). Para desligar, feche a janela.
+
+::: {.destaque .conferido}
+**Confira:** 80 e 0 → R\$ 96,00. Campo vazio, "onze" e 0 km → aviso com o nome do campo. Quais são de formato e qual é de sentido?
+:::
+
+## Teste 5: outra pessoa
+
+**Preveja:** a pessoa conclui a tarefa sem perguntar nada a você: sim ou não?
+
+::: {.cartoes .quatro}
+::: {.c-pessoa}
+![](../midia/icones/folha.png){alt=""}
+
+**Tarefa escrita**
+
+"Calcule o reembolso de 250 km com R\$ 18,40 de pedágio."
+:::
+::: {.c-risco}
+![](../midia/icones/alerta.png){alt=""}
+
+**Um dado errado**
+
+Peça que deixe um campo em branco.
+:::
+::: {.c-violeta}
+![](../midia/icones/lupa.png){alt=""}
+
+**Observe calado**
+
+Anote onde parou e o que esperava ver.
+:::
+::: {.c-ok}
+![](../midia/icones/contrato.png){alt=""}
+
+**Registre**
+
+Em `teste.md`, cada achado: *bloqueio* ou *incômodo*.
+:::
+:::
+
+::: {.destaque}
+Na média de Nielsen (2000), cada pessoa revela **31%** dos problemas de uso. Uma pessoa não acha tudo: corrija e teste de novo.
+:::
+
+## Atenção: teste verde não é produto pronto
+
+::: {.destaque .atencao}
+**O erro:** ver PASSOU em tudo e entregar. O teste só conhece os casos que **você** escreveu, e quem construiu já sabe o que não digitar.
+:::
+
+::: {.versus}
+::: {.lado-risco}
+**Só os seus casos**
+
+Passam porque foram pensados junto com a regra.
+:::
+::: {.lado-ok}
+**Casos de fora**
+
+O `conferir.py` testa entradas que você talvez não tenha escrito, e outra pessoa faz o que você não previu.
+:::
+:::
+
+::: {.destaque .decisao}
+**Falhou um caso de fora?** Primeiro escreva-o em `casos.csv`; depois peça a correção.
+:::
+
+## Entrega
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/produto.png){alt=""}
+
+**Na pasta**
+
+Histórias, casos, `antes.txt`, `v1.txt`, `v2.txt`, `regra.py`, `produto.py` e `teste.md`
+:::
+::: {.c-pessoa}
+![](../midia/icones/balanca.png){alt=""}
+
+**Decisão de gestão**
+
+Em `registro.md`: o que o setor exige antes de usar um produto, e quem o testa
+:::
+:::
+
+::: {.destaque .conferido}
+**Critério de aceite:** peça "execute conferir.py e mostre a saída"; ele responde **"Confere"**. Grave "Atividade 14: produto conferido".
+:::

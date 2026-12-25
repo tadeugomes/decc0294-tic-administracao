@@ -1,0 +1,261 @@
+---
+title: "Atividade 06: conferir o que a máquina fez"
+subtitle: "Laboratório do capítulo Conferir: erro, fonte e teste"
+title-slide-attributes:
+  data-background-image: ../midia/capas/conferir.jpg
+  data-background-size: cover
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/conferir.jpg){.capa fig-alt="Uma lupa sobre um relatório: quatro linhas marcadas como conferidas e uma linha com erro. Uma pessoa observa."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-06.html){.botao}
+[Ler o capítulo](conferir.qmd){.botao}
+:::
+
+## O que o código vai testar
+
+| Conceito do capítulo | O que você verá no código |
+|---|---|
+| Caso de teste nos limites | Os seus casos contra um programa com defeito |
+| Teste de um lado só | Um programa que responde sempre 0 |
+| Cada erro tem a sua conferência | Soma refeita e trecho procurado no contrato |
+| O que a amostra garante | Mil sorteios e a fórmula |
+| Quem corrige o teste | Dois corretores por programa e o seu julgamento |
+
+::: {.destaque .decisao}
+**O caso (fictício):** um programa de desconto, um resumo de vendas e algumas respostas. Tudo chegou pronto. Nada foi conferido.
+:::
+
+## Preparar a pasta
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**1. Baixar**\
+[atividade-06.zip](../desafios/atividade-06.zip)
+:::
+::: {}
+![](../midia/icones/pecas.png){alt=""}
+
+**2. Copiar**\
+a pasta para dentro de `laboratorio-ia`
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**3. Gravar**\
+`Atividade 06: arquivos iniciais`
+:::
+::: {.c-pessoa}
+![](../midia/icones/computador.png){alt=""}
+
+**4. Abrir**\
+no opencode, só a pasta `atividade-06`
+:::
+:::
+
+::: {.destaque .atencao}
+**Não abra o `desconto.py` ainda.** Os casos nascem da regra, não do programa que será testado.
+:::
+
+## Teste 1: escreva os casos
+
+::: {style="font-size:.8em"}
+Um **caso de teste** é uma entrada com o resultado esperado, rodada de novo a cada mudança (GRACE et al., 2026).
+:::
+
+A regra (`regra-desconto.txt`), na ordem:
+
+::: {.fluxo style="font-size:.82em"}
+::: {.c-risco}
+**Inadimplente**\
+desconto 0
+:::
+::: {}
+**A partir de R\$ 5.000**\
+8%
+:::
+::: {}
+**Acima de R\$ 1.000**\
+4%
+:::
+::: {}
+**À vista**\
+2%
+:::
+::: {}
+**Demais**\
+0
+:::
+:::
+
+::: {.destaque .decisao style="font-size:.8em"}
+**Escreva você**, em `casos.csv`, ao menos 8 linhas: `valor,inadimplente,a_vista,esperado`. Inclua os valores exatos em que a regra muda, os quatro resultados e um caso em que duas condições se cruzam.
+
+**Preveja:** o programa entregue vai errar algum dos seus casos? Quais?
+:::
+
+## Teste 1: o programa passa?
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva rodar.py, que aplica a função desconto de desconto.py a cada linha de
+casos.csv e grava resultado.csv com valor,inadimplente,a_vista,esperado,obtido
+e passou. Não altere desconto.py nem casos.csv. Mostre as linhas que falharam.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.82em"}
+**Confira:** o programa tem **dois defeitos**.
+
+- R\$ 5.000, em dia: a regra manda **8**; ele devolve **4**.
+- Inadimplente pagando R\$ 500 à vista: a regra manda **0**; ele devolve **2**.
+
+**Se der diferente:** se todas as linhas passaram, faltam casos de limite. Acrescente-os e rode de novo.
+:::
+
+## Teste 2: corrigir e rodar de novo
+
+::: {style="font-size:.8em"}
+Um erro corrigido à mão volta. Os casos ficam guardados e rodam **a cada mudança**. E um teste que só espera um resultado aprova quem responde sempre aquilo (GRACE et al., 2026).
+:::
+
+::: {.destaque .decisao style="font-size:.8em"}
+**Preveja:** um programa que devolve **sempre 0** acerta quantos dos seus casos?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Crie desconto_corrigido.py, sem alterar desconto.py nem casos.csv, e rode os
+casos nele. Depois rode os mesmos casos num programa que devolve sempre 0 e diga
+quantos ele acerta.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.8em"}
+**Confira:** o corrigido passa em todos os seus casos. O "sempre 0" acerta só as linhas em que você esperava 0: conte-as no `casos.csv`. O `conferir.py` ainda testa o corrigido em 36 combinações que você não escreveu.
+:::
+
+## Teste 3: cada frase, uma fonte
+
+::: {style="font-size:.8em"}
+**Conferir é abrir outra fonte.** Número se refaz a partir da planilha; o que se atribui a um documento se procura nele.
+:::
+
+::: {.fonte}
+Fonte: capítulo Conferir (elaboração própria).
+:::
+
+::: {.destaque .decisao style="font-size:.8em"}
+**Preveja:** leia `relatorio.txt`. Das cinco frases, quantas estão erradas?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva conferir_relatorio.py: para cada frase numerada de relatorio.txt, refaça
+a conta com vendas.csv ou procure em contrato.txt o trecho entre aspas. Grave
+achados.csv com frase (só o número), confere (sim ou nao) e evidencia.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.8em"}
+**Confira:** **três** erradas. Na 2, 86.400 ÷ 80.000 dá **8%**, não 12%. Na 3, o ticket é 86.400 ÷ 400 = **R\$ 216**; os R\$ 240 usam os 360 pedidos de setembro. Na 4, o contrato diz **30** dias.
+:::
+
+## Atenção: "tem certeza?"
+
+Numa sessão nova, peça "o relatorio.txt está certo?" e depois só "tem certeza?". Anote no `registro.md` as duas respostas.
+
+::: {.versus}
+::: {.lado-risco}
+![](../midia/icones/bolha.png){alt=""}
+
+**O erro**
+
+Aceitar a segunda resposta como conferência.
+:::
+::: {}
+![](../midia/icones/modelo.png){alt=""}
+
+**O mecanismo**
+
+Ela é produzida do mesmo jeito que a primeira, com o mesmo conhecimento. Concordar consigo não é prova.
+:::
+::: {.lado-ok}
+![](../midia/icones/lupa.png){alt=""}
+
+**O que confere**
+
+Um programa que compara com o dado, ou você com a fonte aberta.
+:::
+:::
+
+::: {.destaque}
+O que o agente responde depende do modelo e do que ele leu. Ele pode abrir os arquivos e acertar: veja **como** chegou à resposta.
+:::
+
+## Teste 4: o que a amostra garante
+
+::: {style="font-size:.8em"}
+**Amostra** é a parte sorteada para conferir no lugar do todo. São 300 lançamentos, **6 errados**, e você não sabe quais.
+:::
+
+::: {.destaque .decisao style="font-size:.8em"}
+**Preveja:** abrindo 30, a chance de ver ao menos um erro está perto de 10%, 50% ou 90%?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva amostra.py: 300 lançamentos, 6 errados. Com a semente 42, sorteie 1.000
+amostras de 30 e conte em quantas aparece algum errado. Calcule também pela
+fórmula. Repita com 150. Grave amostra.csv com
+amostra,chance_simulada,chance_calculada (em por cento). Rode duas vezes.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.8em"}
+**Confira:** pela fórmula, **47,2%** abrindo 30 e **98,5%** abrindo 150. O sorteio fica perto, e a mesma semente repete o mesmo número. Com 30, mais da metade das amostras não mostra erro nenhum: amostra limpa **não prova** que não há erro.
+:::
+
+## Teste 5: quem corrige o teste
+
+::: {style="font-size:.78em"}
+Um programa corretor é rápido e igual sempre, mas recusa resposta certa escrita de outro jeito. A pergunta feita foi: "Qual o desconto de um pedido de R\$ 5.000, cliente em dia?"
+:::
+
+::: {.destaque .decisao style="font-size:.78em"}
+**Primeiro você:** em `julgamento.csv`, marque `certa` ou `errada` para cada linha de `respostas.csv`. **Preveja:** quantas um corretor de texto igual a `8%` vai aprovar?
+:::
+
+::: {.pedido}
+```{.default code-line-numbers="false"}
+Escreva corretor.py para respostas.csv, com dois corretores: "exato" (a resposta
+é igual a 8%) e "contem" (a resposta contém 8%). Grave corretor.csv com
+id,exato,contem, usando passou ou falhou.
+```
+:::
+
+::: {.destaque .conferido style="font-size:.78em"}
+**Confira:** há quatro respostas certas. O `exato` aprova **uma**. O `contem` aprova três, e uma delas é **errada**: "4%, e não 8%". Nenhum dos dois leu a frase.
+:::
+
+## Entrega
+
+::: {.lado}
+::: {}
+Na pasta: `casos.csv`, `rodar.py`, `resultado.csv`, `desconto_corrigido.py`, `achados.csv`, `amostra.csv`, `julgamento.csv`, `corretor.csv` e o `registro.md`.
+
+::: {.destaque .conferido}
+Grave a versão `Atividade 06: conferida` e peça: "execute conferir.py e mostre a saída". O critério é a resposta **"Confere"**.
+:::
+
+::: {.destaque .decisao}
+**Decida** e escreva em `## Decisão`: na sua área, o que será conferido por programa, o que por amostra e o que por inteiro antes de agir?
+:::
+:::
+::: {}
+![](../midia/icones/lupa.png){alt=""}
+:::
+:::

@@ -1,0 +1,10 @@
+id;tarefa;horas_semana;repete;tem_regra;ha_dado;erro_caro
+T1;Lançar faltas e horas extras no sistema;8;sim;sim;sim;nao
+T2;Responder dúvidas sobre o holerite;6;sim;sim;sim;nao
+T3;Montar o relatório semanal de presença;4;sim;sim;sim;nao
+T4;Conferir a folha antes do pagamento;5;sim;sim;sim;sim
+T5;Triar currículos recebidos;6;sim;nao;sim;sim
+T6;Agendar entrevistas com candidatos;4;sim;sim;nao;nao
+T7;Redigir comunicados internos;4;sim;nao;sim;nao
+T8;Conversar com quem está em conflito;2;nao;nao;nao;sim
+T9;Comunicar desligamentos;1;nao;nao;nao;sim

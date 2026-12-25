@@ -10,6 +10,7 @@ title-slide-attributes:
 ![](../midia/capas/prever.jpg){.capa fig-alt="Esferas de duas cores separadas por uma linha de corte dourada."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/prever.html){.botao}
+[Atividade prática](atividade-11.qmd){.botao}
 :::
 
 ## Quem vai cancelar? {#o-caso}
